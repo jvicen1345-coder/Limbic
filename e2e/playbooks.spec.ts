@@ -9,7 +9,7 @@ import {
   type PlaybookBlock,
 } from "@/lib/playbook-content";
 import { parsePlaybookInline } from "@/lib/playbook-inline";
-import { GUIDES, canReadGuide, guideHref, isKnownGuide } from "@/lib/guides";
+import { GUIDES, canReadGuide, guideHref, guideItemsLabel, isKnownGuide, type Guide } from "@/lib/guides";
 import { grantLimbicStudent, signUpAndEnterApp } from "./helpers";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -332,6 +332,12 @@ test.describe("Playbook access", () => {
   });
 });
 
+/** What a guide's `items` count counts in its document: the checklist's tick boxes, or a
+ *  visit-flow guide's step cards. */
+function itemSelector(guide: Guide): string {
+  return guide.layout === "visit-flow" ? "article.step" : "input[data-ck]";
+}
+
 /** Every guide's document, checked against the card that describes it — including the ones
  *  still marked coming soon, which the served-guides suite below cannot reach because the
  *  route deliberately 404s them.
@@ -354,7 +360,7 @@ test.describe("Every guide document, published or not", () => {
       await page.setContent(html, { waitUntil: "load" });
 
       await expect(page.locator("main section[id]"), `${guide.slug} sections`).toHaveCount(guide.sections);
-      await expect(page.locator("input[data-ck]"), `${guide.slug} exam items`).toHaveCount(guide.items);
+      await expect(page.locator(itemSelector(guide)), `${guide.slug} ${guideItemsLabel(guide)}`).toHaveCount(guide.items);
       await expect(page.locator("#refs li"), `${guide.slug} references`).toHaveCount(guide.references);
 
       // The citation linker runs on load and records what it could not resolve. This is the
@@ -366,7 +372,9 @@ test.describe("Every guide document, published or not", () => {
       expect(cites?.unlinked, `${guide.slug} has citations resolving to nothing`).toEqual([]);
 
       // Storage keys are per-guide: served from one origin, two guides sharing a key would
-      // share check-off state, recall state and the reader's own taught lines.
+      // share check-off state, recall state and the reader's own taught lines. A visit-flow
+      // guide has no checklist, recall or taught state, so it carries none of these keys.
+      if (guide.layout === "visit-flow") return;
       const keys = html.match(/'[a-z0-9-]+-(?:comp|recall|missed|add)-v\d'/g) ?? [];
       const prefixes = new Set(keys.map((k) => k.replace(/^'/, "").split("-")[0]));
       expect(prefixes.size, `${guide.slug} mixes storage-key prefixes: ${[...prefixes]}`).toBe(1);
@@ -571,7 +579,7 @@ test.describe("Served guides", () => {
       await page.goto(guideHref(guide));
       // The card's numbers are the document's numbers, or the card is lying.
       await expect(page.locator("main section[id]"), `${guide.slug} sections`).toHaveCount(guide.sections);
-      await expect(page.locator("input[data-ck]"), `${guide.slug} exam items`).toHaveCount(guide.items);
+      await expect(page.locator(itemSelector(guide)), `${guide.slug} ${guideItemsLabel(guide)}`).toHaveCount(guide.items);
       await expect(page.locator("#refs li"), `${guide.slug} references`).toHaveCount(guide.references);
 
       // Every citation resolves to a reference entry. This is the whole reason these four
@@ -581,6 +589,9 @@ test.describe("Served guides", () => {
       );
       expect(cites?.unlinked, `${guide.slug} has citations resolving to nothing`).toEqual([]);
       expect(cites?.linked, `${guide.slug} linked citations`).toBeGreaterThan(100);
+
+      // A visit-flow guide has no checklist to tick; its steps were counted above.
+      if (guide.layout === "visit-flow") continue;
 
       // The checklist ticks and the progress bar counts them — it reads "0 / 0" and sets a
       // NaN width if the checkbox column is ever dropped from the markup again.

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getCurrentUser, hasStudentAccess, hasPlaybookAccess } from "@/lib/session";
 import { PLAYBOOKS, playbookChecklist } from "@/lib/playbook-content";
-import { GUIDES, guideHref } from "@/lib/guides";
+import { GUIDES, guideHref, guideItemsLabel } from "@/lib/guides";
 import { isSiteAdmin } from "@/lib/admin";
 import { ChevronRightIcon, LockIcon } from "@/components/icons";
 import { StudentGate } from "@/components/student/StudentGate";
@@ -95,7 +95,7 @@ export default async function PlaybooksHubPage() {
               <h2 className="playbook-hub-card-name">{guide.name}</h2>
               <p className="playbook-hub-card-desc">{guide.description}</p>
               <span className="playbook-hub-card-meta">
-                {guide.sections} sections · {guide.items} exam items · {guide.references} references
+                {guide.sections} sections · {guide.items} {guideItemsLabel(guide)} · {guide.references} references
               </span>
               {/* A guide that isn't ready keeps its card and its counts — those are real —
                   and loses only the way in. The route 404s the slug too, so the card is not
