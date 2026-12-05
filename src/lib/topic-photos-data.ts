@@ -23,19 +23,6 @@ export const BUNDLED_TOPIC_PHOTOS: BundledTopicPhoto[] = [
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Physical_Therapy_Session_Aboard_the_USS_George_Washington_DVIDS387343.jpg"
   },
   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Child_receiving_physical_therapy_treatment_for_back_pain_in_a_comfortable_clinic_setting_during_the_day.jpg/1280px-Child_receiving_physical_therapy_treatment_for_back_pain_in_a_comfortable_clinic_setting_during_the_day.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "width": 1280,
-    "height": 852,
-    "tags": [
-      "pediatric",
-      "back pain",
-      "low back",
-      "spine"
-    ],
-    "credit": "Shixart1985 — CC BY 2.0, via Wikimedia Commons",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Child_receiving_physical_therapy_treatment_for_back_pain_in_a_comfortable_clinic_setting_during_the_day.jpg"
-  },
-  {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Kinesio_taping.jpg/1280px-Kinesio_taping.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
     "height": 966,
