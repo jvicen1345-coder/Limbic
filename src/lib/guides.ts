@@ -37,6 +37,11 @@ export type Guide = {
    *  card per step (`article.step`) from screen to document, with no checklist to tick. Its
    *  `items` counts those step cards, and its cards say "steps" rather than "exam items". */
   layout?: "visit-flow";
+  /** Opens inside Limbic's own shell — sidebar, top bar and bottom nav kept — at
+   *  /student/playbooks/<slug>, which frames the document (see GuideFrame) instead of
+   *  replacing the whole window with it. The document itself is still served whole at
+   *  /student/guides/<slug>, and that is what the frame loads. */
+  inShell?: true;
   /** Listed on the hub and the Boards tab, but not yet published: an ordinary reader sees a
    *  "Coming soon" marker instead of a way in, and the route 404s the slug for them.
    *
@@ -149,6 +154,7 @@ export const GUIDES: Guide[] = [
     items: 17,
     references: 18,
     layout: "visit-flow",
+    inShell: true,
   },
 ];
 
@@ -157,8 +163,22 @@ export function guideItemsLabel(guide: Pick<Guide, "layout">): string {
   return guide.layout === "visit-flow" ? "steps" : "exam items";
 }
 
-export function guideHref(guide: Guide): string {
+/** Where a reader opens this guide: inside the shell for an `inShell` guide, otherwise the
+ *  document itself. Library search appends a `#section` to this, which the in-shell page
+ *  passes through to the frame. */
+export function guideHref(guide: Pick<Guide, "slug" | "inShell">): string {
+  return guide.inShell ? `/student/playbooks/${guide.slug}` : guideDocumentHref(guide);
+}
+
+/** The document's own bytes, served whole by the guide route — what an in-shell guide's frame
+ *  loads, and where every other guide opens. */
+export function guideDocumentHref(guide: Pick<Guide, "slug">): string {
   return `/student/guides/${guide.slug}`;
+}
+
+/** The guide an in-shell page at /student/playbooks/<slug> should frame, if any. */
+export function inShellGuide(slug: string): Guide | undefined {
+  return GUIDES.find((guide) => guide.slug === slug && guide.inShell);
 }
 
 /** Whether this slug is in the registry at all. Separate from canReadGuide below because an

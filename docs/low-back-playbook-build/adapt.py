@@ -52,6 +52,11 @@ sub1('</style></head>',
 # The how-to line names the Full detail bar by its colour, which is now Limbic's blue.
 sub1("the green Full detail bar", "the blue Full detail bar")
 
+# Inside Limbic's shell (lib/guides.ts inShell) the page already has the app's breadcrumb and
+# navigation around the frame, so the back link is hidden there; opened on its own it stays.
+sub1('</style></head>', '.in-limbic .limbic-back{display:none}\n</style></head>')
+sub1('</head>', '<script>if (window.top !== window.self) document.documentElement.classList.add("in-limbic");</script>\n</head>')
+
 # 4. The sections live in <main>, which is what the guide checks count.
 sub1('<section id="flow" class="sec">', '<main id="main">\n<section id="flow" class="sec">')
 sub1('<footer class="foot">', '</main>\n<footer class="foot">')

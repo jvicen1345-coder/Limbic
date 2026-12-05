@@ -9,7 +9,7 @@ import {
   type PlaybookBlock,
 } from "@/lib/playbook-content";
 import { parsePlaybookInline } from "@/lib/playbook-inline";
-import { GUIDES, canReadGuide, guideHref, guideItemsLabel, isKnownGuide, type Guide } from "@/lib/guides";
+import { GUIDES, canReadGuide, guideDocumentHref, guideHref, guideItemsLabel, isKnownGuide, type Guide } from "@/lib/guides";
 import { grantLimbicStudent, signUpAndEnterApp } from "./helpers";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -551,7 +551,7 @@ test.describe("Served guides", () => {
     // A .edu sign-in alone is not enough, and the miss is a 404 rather than a redirect —
     // there is nothing here to upsell, the hub does that.
     for (const guide of GUIDES) {
-      const locked = await page.request.get(guideHref(guide));
+      const locked = await page.request.get(guideDocumentHref(guide));
       expect(locked.status(), `${guide.slug} is readable without a subscription`).toBe(404);
     }
 
@@ -565,18 +565,18 @@ test.describe("Served guides", () => {
     // A guide still marked comingSoon is a known slug that must not be readable yet — the
     // hub shows its card without a way in, and the route has to agree.
     for (const guide of GUIDES.filter((g) => g.comingSoon)) {
-      const soon = await page.request.get(guideHref(guide));
+      const soon = await page.request.get(guideDocumentHref(guide));
       expect(soon.status(), `${guide.slug} is marked coming soon but is readable`).toBe(404);
     }
 
     for (const guide of GUIDES.filter((g) => !g.comingSoon)) {
-      const open = await page.request.get(guideHref(guide));
+      const open = await page.request.get(guideDocumentHref(guide));
       expect(open.status(), `${guide.slug} does not open for a subscriber`).toBe(200);
       expect(open.headers()["content-type"]).toContain("text/html");
       // Entitlement is per-request, so no shared cache may hold a copy.
       expect(open.headers()["cache-control"]).toContain("no-store");
 
-      await page.goto(guideHref(guide));
+      await page.goto(guideDocumentHref(guide));
       // The card's numbers are the document's numbers, or the card is lying.
       await expect(page.locator("main section[id]"), `${guide.slug} sections`).toHaveCount(guide.sections);
       await expect(page.locator(itemSelector(guide)), `${guide.slug} ${guideItemsLabel(guide)}`).toHaveCount(guide.items);
@@ -620,3 +620,42 @@ test.describe("Served guides", () => {
     await expect(page.getByRole("link", { name: "Open" })).toHaveCount(GUIDES.length - soon.length);
   });
 });
+
+/** A guide marked `inShell` opens inside Limbic's own shell, framing its document, rather
+ *  than replacing the window with it. The regressions worth catching: the hub sending the
+ *  reader to the bare document instead, the frame loading nothing (or a 404 page), and the
+ *  page framing a paid guide for a reader who has not unlocked it. */
+test.describe("In-shell guides", () => {
+  const inShell = GUIDES.filter((g) => g.inShell && !g.comingSoon);
+
+  test("open inside the shell, framing the whole document", async ({ page }) => {
+    expect(inShell.length, "no guide opens in the shell").toBeGreaterThan(0);
+    const email = `pw-inshell-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@school.edu`;
+    await signUpAndEnterApp(page, email);
+
+    // Locked: the page offers the free pick instead of a frame.
+    for (const guide of inShell) {
+      await page.goto(guideHref(guide));
+      await expect(page.getByRole("button", { name: "Get this one free" })).toBeVisible();
+      await expect(page.locator("iframe.guide-frame-doc")).toHaveCount(0);
+    }
+
+    await grantLimbicStudent(email);
+    for (const guide of inShell) {
+      expect(guideHref(guide)).toBe(`/student/playbooks/${guide.slug}`);
+      await page.goto("/student/playbooks");
+      const card = page.locator(".playbook-hub-card", { hasText: guide.name });
+      await expect(card.getByRole("link", { name: "Open" })).toHaveAttribute("href", guideHref(guide));
+
+      await page.goto(guideHref(guide));
+      // The shell is still there around it, with the way back.
+      await expect(page.locator(".guide-frame-bar").getByRole("link", { name: "Playbooks" })).toBeVisible();
+      const frame = page.frameLocator("iframe.guide-frame-doc");
+      await expect(frame.locator("main section[id]")).toHaveCount(guide.sections);
+      await expect(frame.locator(itemSelector(guide))).toHaveCount(guide.items);
+      // The document's own back link is redundant inside the shell, and hidden there.
+      await expect(frame.locator(".limbic-back")).toBeHidden();
+    }
+  });
+});
+

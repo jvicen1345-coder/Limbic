@@ -18,6 +18,9 @@ What the script changes, and nothing else:
 - **Fonts.** Plus Jakarta Sans for headings, the system UI stack for body, the system mono for
   labels. Literata and IBM Plex are no longer loaded.
 - **A way back.** `← Limbic` at the start of the sticky bar, linking to `/student/playbooks`.
+  Readers normally open the guide inside Limbic's shell at `/student/playbooks/low-back`
+  (`inShell` in `src/lib/guides.ts`, framed by `src/components/guide/GuideFrame.tsx`), where the
+  app's own breadcrumb and navigation surround it, so the link hides itself when framed.
 - **Hooks for the guide checks.** The sections sit inside `<main>`, and a small script sets
   `window.playbookCites` (linked / unlinked `#ref-` citations) like every other guide.
 - `noindex` on the page.
