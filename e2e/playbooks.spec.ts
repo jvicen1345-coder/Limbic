@@ -493,7 +493,11 @@ test("the served guide links back into Limbic", async ({ page }) => {
   await grantLimbicStudent(email);
 
   await page.goto("/student/playbooks");
-  await page.getByRole("link", { name: "Open" }).first().click();
+  // Picked by its card rather than by position: the hub's order is editorial (see GUIDES).
+  await page
+    .locator(".playbook-hub-card", { hasText: "Shoulder Examination" })
+    .getByRole("link", { name: "Open" })
+    .click();
   await page.waitForURL(/\/student\/guides\/shoulder-examination$/);
 
   await page.getByRole("link", { name: /Limbic/ }).first().click();
