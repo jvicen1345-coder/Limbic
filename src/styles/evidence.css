@@ -270,37 +270,6 @@
 .study-feedback-btn:focus-visible { outline: 2px solid var(--color-accent-500); outline-offset: 2px; }
 .study-feedback-counts { margin: 0; font-size: 12.5px; color: var(--color-neutral-700); }
 
-/* — Home "Evidence by condition" strip — */
-.evidence-strip {
-  width: 100%;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 24px 44px 0;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.evidence-strip-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.evidence-strip-title {
-  margin: 0;
-  font-size: var(--fs-11);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-accent-700);
-}
-.evidence-strip-all { font-size: 13px; font-weight: 600; color: var(--color-accent-700); text-decoration: none; }
-.evidence-strip-chips {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  padding-bottom: 4px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-accent-600) transparent;
-}
-
 @media (max-width: 640px) {
   .evidence-header { padding: 10px 16px; }
   .evidence-header-nav { gap: 10px; font-size: 13px; }
@@ -310,5 +279,4 @@
   .evidence-topic-header h1 { font-size: 26px; }
   .evidence-study-header h1 { font-size: 22px; }
   .evidence-audience-tabs { flex-basis: 100%; }
-  .evidence-strip { padding: 16px 16px 0; }
 }

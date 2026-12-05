@@ -1,7 +1,7 @@
 /**
  * The conditions Limbic organizes its evidence around — one record per condition, shared by
- * the public condition pages (app/evidence/topics/[slug]), the practice links under each
- * study (lib/practice-links.ts), and the Home "Evidence by condition" strip.
+ * the public condition pages (app/evidence/topics/[slug]) and the practice links under each
+ * study (lib/practice-links.ts).
  *
  * A single study is rarely the right unit for a reader who wants to know "what works for
  * knee pain?". These records are what let the app answer at the level of the condition:
