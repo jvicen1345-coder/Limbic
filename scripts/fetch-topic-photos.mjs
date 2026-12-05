@@ -45,7 +45,6 @@ const MAX_ASPECT = 0.9;
 // tagged-acl/knee photos before falling back to the whole pool.
 const TITLES = [
   { title: "File:Physical Therapy Session Aboard the USS George Washington DVIDS387343.jpg", tags: ["general", "gait"] },
-  { title: "File:Child receiving physical therapy treatment for back pain in a comfortable clinic setting during the day.jpg", tags: ["pediatric", "back pain", "low back", "spine"] },
   { title: "File:Kinesio taping.jpg", tags: ["ankle", "sports injury", "general"] },
   { title: "File:Physical therapy clinic receives new equipment 130103-F-ES880-430.jpg", tags: ["equipment", "gait"] },
   { title: "File:On the frontlines against COVID- Physical Therapy Assistant (6559676).jpg", tags: ["general"] },

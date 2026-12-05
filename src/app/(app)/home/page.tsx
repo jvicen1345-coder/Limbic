@@ -28,7 +28,6 @@ import { getTimeZone } from "@/lib/user-time-zone";
 import { pickContinueReading } from "@/lib/reading-progress";
 import { getUsefulCounts } from "@/lib/study-feedback";
 import { withTrustSignals } from "@/lib/trust-signals";
-import { EvidenceTopicStrip } from "@/components/evidence/EvidenceTopicStrip";
 
 export const metadata: Metadata = {
   title: "Home",
@@ -296,8 +295,6 @@ export default async function HomePage({
   };
 
   return (
-    <>
-    <EvidenceTopicStrip />
     <HomeFeed
       articles={decorated}
       calendarWidget={
@@ -339,6 +336,5 @@ export default async function HomePage({
       getTheAppDismissed={user.getTheAppDismissed}
       topicParam={topicParam}
     />
-    </>
   );
 }
