@@ -57,7 +57,48 @@ export type Guide = {
   comingSoon?: true;
 };
 
+/** In the order the hub and the Boards tab list them: the two whole-body references first
+ *  (muscle OINA and MMT, then joint mobilization), then the regions from the top of the body
+ *  down — the neurologic screen, which starts at the cranial nerves, then shoulder, low back,
+ *  hip, knee and ankle. */
 export const GUIDES: Guide[] = [
+  {
+    // Not a region or a technique but the whole muscular system, so its "exam items" are the
+    // groups to know cold rather than steps of an examination. Built by
+    // docs/oina-guide-build/build.py and published. The adversarial row check is
+    // docs/oina-guide-build/verification.md.
+    slug: "muscle-oina",
+    name: "Muscle OINA & Manual Muscle Testing",
+    description:
+      "Origin, insertion, nerve and action for 177 muscles and muscle groups, head to foot, each with the manual muscle test that grades it and the substitution that fakes it. Then the same muscles the way they are actually discussed: named groups and force couples, every joint movement with its prime movers and antagonists, and every motor nerve with the picture its loss produces. Recall mode turns every table into an OINA quiz.",
+    short:
+      "Origin, insertion, nerve, action and the manual muscle test for 177 muscles, plus the groups, force couples and movements they work in.",
+    sections: 21,
+    items: 34,
+    references: 101,
+  },
+  {
+    slug: "joint-mobilization",
+    name: "Joint Mobilization",
+    description:
+      "Not a region but a decision: whether to mobilise, where, how hard, and how you’d know it worked. Three of the conventions that decide how a mobilization is performed — the grading systems, packed positions, and the concave-convex rule — could not be traced to any reachable source. The one dose vocabulary that is defined has different outcomes at each level.",
+    short:
+      "Not a region but a decision. Three of the conventions behind how a mobilization is performed could not be traced to any reachable source.",
+    sections: 12,
+    items: 10,
+    references: 18,
+  },
+  {
+    slug: "neuro-examination",
+    name: "Neurologic Examination",
+    description:
+      "The adult neurologic screen in the order it is performed \u2014 an order set by dependency, since each phase decides whether the next one can be believed. Carries the sensory and motor scoring the international standards actually define, the reflex scale and the Babinski\u2019s real accuracy, and 18 values flagged as untraceable rather than filled in, because much of this examination is taught everywhere and measured nowhere.",
+    short:
+      "The adult neurologic screen in dependency order, with 18 values flagged as untraceable rather than filled in.",
+    sections: 15,
+    items: 39,
+    references: 12,
+  },
   {
     slug: "shoulder-examination",
     name: "Shoulder Examination",
@@ -70,15 +111,21 @@ export const GUIDES: Guide[] = [
     references: 83,
   },
   {
-    slug: "neuro-examination",
-    name: "Neurologic Examination",
+    // An eval and follow-up flow rather than an examination checklist, so it carries the
+    // visit-flow layout above. Served as authored except for Limbic's palette, fonts, a link
+    // back to the hub and the citation check every guide exposes — the build script and its
+    // notes are in docs/low-back-playbook-build/.
+    slug: "low-back",
+    name: "Low Back Playbook",
     description:
-      "The adult neurologic screen in the order it is performed \u2014 an order set by dependency, since each phase decides whether the next one can be believed. Carries the sensory and motor scoring the international standards actually define, the reflex scale and the Babinski\u2019s real accuracy, and 18 values flagged as untraceable rather than filled in, because much of this examination is taught everywhere and measured nowhere.",
+      "The low back visit as you run it: an initial eval and a follow-up, filtered by presentation \u2014 acute LBP, leg pain past the gluteal fold, recurring movement faults, buttock and PSIS pain, or a possible serious cause. Each step says what to do, what to say, what gets missed and when to stop and refer, then routes into six treatment patterns with their progression ladders, home-program handouts and a note skeleton.",
     short:
-      "The adult neurologic screen in dependency order, with 18 values flagged as untraceable rather than filled in.",
-    sections: 15,
-    items: 39,
-    references: 12,
+      "The low back eval and follow-up, filtered by presentation, with stop-and-refer lines and six treatment patterns.",
+    sections: 10,
+    items: 17,
+    references: 18,
+    layout: "visit-flow",
+    inShell: true,
   },
   {
     slug: "hip-examination",
@@ -112,49 +159,6 @@ export const GUIDES: Guide[] = [
     sections: 12,
     items: 13,
     references: 6,
-  },
-  {
-    slug: "joint-mobilization",
-    name: "Joint Mobilization",
-    description:
-      "Not a region but a decision: whether to mobilise, where, how hard, and how you’d know it worked. Three of the conventions that decide how a mobilization is performed — the grading systems, packed positions, and the concave-convex rule — could not be traced to any reachable source. The one dose vocabulary that is defined has different outcomes at each level.",
-    short:
-      "Not a region but a decision. Three of the conventions behind how a mobilization is performed could not be traced to any reachable source.",
-    sections: 12,
-    items: 10,
-    references: 18,
-  },
-  {
-    // Not a region or a technique but the whole muscular system, so its "exam items" are the
-    // groups to know cold rather than steps of an examination. Built by
-    // docs/oina-guide-build/build.py and published. The adversarial row check is
-    // docs/oina-guide-build/verification.md.
-    slug: "muscle-oina",
-    name: "Muscle OINA & Manual Muscle Testing",
-    description:
-      "Origin, insertion, nerve and action for 177 muscles and muscle groups, head to foot, each with the manual muscle test that grades it and the substitution that fakes it. Then the same muscles the way they are actually discussed: named groups and force couples, every joint movement with its prime movers and antagonists, and every motor nerve with the picture its loss produces. Recall mode turns every table into an OINA quiz.",
-    short:
-      "Origin, insertion, nerve, action and the manual muscle test for 177 muscles, plus the groups, force couples and movements they work in.",
-    sections: 21,
-    items: 34,
-    references: 101,
-  },
-  {
-    // An eval and follow-up flow rather than an examination checklist, so it carries the
-    // visit-flow layout above. Served as authored except for Limbic's palette, fonts, a link
-    // back to the hub and the citation check every guide exposes — the build script and its
-    // notes are in docs/low-back-playbook-build/.
-    slug: "low-back",
-    name: "Low Back Playbook",
-    description:
-      "The low back visit as you run it: an initial eval and a follow-up, filtered by presentation \u2014 acute LBP, leg pain past the gluteal fold, recurring movement faults, buttock and PSIS pain, or a possible serious cause. Each step says what to do, what to say, what gets missed and when to stop and refer, then routes into six treatment patterns with their progression ladders, home-program handouts and a note skeleton.",
-    short:
-      "The low back eval and follow-up, filtered by presentation, with stop-and-refer lines and six treatment patterns.",
-    sections: 10,
-    items: 17,
-    references: 18,
-    layout: "visit-flow",
-    inShell: true,
   },
 ];
 
