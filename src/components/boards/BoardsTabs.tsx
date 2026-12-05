@@ -11,7 +11,7 @@ import { MissedQuestionsReview } from "@/components/boards/MissedQuestionsReview
 import { NPTE_DOMAIN_WEIGHTS, domainSlug, type BoardQuestion, type BoardTerm, type NpteDomain } from "@/lib/board-content";
 import type { BoardsProgress } from "@/lib/boards-progress";
 import type { PlaybookSummary } from "@/lib/playbook-content";
-import { GUIDES, guideHref } from "@/lib/guides";
+import { GUIDES, guideHref, guideItemsLabel } from "@/lib/guides";
 import type { DailyCase } from "@/lib/cases-static";
 
 /** The 5 scored systems, as the FSBPT content outline names them. `domain` ties each one
@@ -390,7 +390,7 @@ export function BoardsTabs({
                   </span>
                   <span className="boards-guide-card-desc">{guide.short}</span>
                   <span className="boards-guide-card-meta">
-                    {guide.sections} sections · {guide.items} exam items · {guide.references} references
+                    {guide.sections} sections · {guide.items} {guideItemsLabel(guide)} · {guide.references} references
                   </span>
                 </div>
               ) : (
@@ -401,7 +401,7 @@ export function BoardsTabs({
                   </span>
                   <span className="boards-guide-card-desc">{guide.short}</span>
                   <span className="boards-guide-card-meta">
-                    {guide.sections} sections · {guide.items} exam items · {guide.references} references
+                    {guide.sections} sections · {guide.items} {guideItemsLabel(guide)} · {guide.references} references
                   </span>
                 </Link>
               ),

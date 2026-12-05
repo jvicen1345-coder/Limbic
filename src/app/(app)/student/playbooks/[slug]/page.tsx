@@ -6,6 +6,10 @@ import { getPlaybook } from "@/lib/playbook-content";
 import { PlaybookPage } from "@/components/playbook/PlaybookPage";
 import { LimbicStudentGate } from "@/components/student/LimbicStudentGate";
 import { ChooseFreePlaybookButton } from "@/components/playbook/ChooseFreePlaybookButton";
+import { Breadcrumb } from "@/components/Breadcrumb";
+import { GuideFrame } from "@/components/guide/GuideFrame";
+import { canReadGuide, guideDocumentHref, inShellGuide } from "@/lib/guides";
+import { isSiteAdmin } from "@/lib/admin";
 
 /** Retired: every value in the served guide is traced to a source, and the ported
  *  playbook that carried this slug was built from an older draft that was not. */
@@ -19,6 +23,8 @@ const RETIRED_SHOULDER_SLUG = "shoulder";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  const guide = inShellGuide(slug);
+  if (guide) return { title: guide.name, description: guide.short };
   const playbook = getPlaybook(slug);
   return playbook ? { title: playbook.name, description: playbook.summary } : { title: "Playbook" };
 }
@@ -44,6 +50,9 @@ export default async function PlaybookDetailPage({ params }: { params: Promise<{
   // content/playbooks (see student/guides/shoulder-examination/route.ts). Anyone holding a
   // link to the old one gets the real thing rather than a 404.
   if (slug === RETIRED_SHOULDER_SLUG) redirect("/student/guides/shoulder-examination");
+
+  const guide = inShellGuide(slug);
+  if (guide) return <InShellGuidePage slug={slug} />;
 
   const playbook = getPlaybook(slug);
   if (!playbook) notFound();
@@ -79,5 +88,53 @@ export default async function PlaybookDetailPage({ params }: { params: Promise<{
         { label: playbook.name },
       ]}
     />
+  );
+}
+
+/** A served guide marked `inShell` (see lib/guides.ts), opened inside Limbic's shell rather
+ *  than in place of it. The gate is the guide route's own — publication, student access and
+ *  this slug's entitlement — checked here too so the page offers the free pick or the plan
+ *  instead of framing a 404. The route still checks again on the frame's request. */
+async function InShellGuidePage({ slug }: { slug: string }) {
+  const guide = inShellGuide(slug);
+  const user = await getCurrentUser();
+  const admin = await isSiteAdmin();
+  if (!guide || !user || !hasStudentAccess(user) || !canReadGuide(slug, { admin })) notFound();
+
+  if (!hasPlaybookAccess(user, slug)) {
+    return (
+      <div className="screen-pad atrium-page" style={{ maxWidth: 960 }}>
+        <h1 style={{ fontSize: 26, margin: "0 0 6px" }}>{guide.name}</h1>
+        <p style={{ fontSize: 14, color: "var(--color-neutral-700)", maxWidth: 640, lineHeight: 1.5, margin: 0 }}>
+          {guide.short}
+        </p>
+        {user.freePlaybookSlug == null ? (
+          <div className="pro-locked">
+            <p style={{ fontSize: 13, color: "var(--color-neutral-700)", margin: "0 0 14px", maxWidth: 380 }}>
+              You haven&rsquo;t spent your one free playbook yet — make it this one, or{" "}
+              <Link href="/profile/membership">subscribe to Limbic Student</Link> for every playbook.
+            </p>
+            <ChooseFreePlaybookButton slug={slug} name={guide.name} className="btn btn-primary" />
+          </div>
+        ) : (
+          <LimbicStudentGate toolName="Playbooks" />
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className="guide-frame-page">
+      <div className="guide-frame-bar">
+        <Breadcrumb
+          items={[
+            { label: "Student", href: "/student" },
+            { label: "Playbooks", href: "/student/playbooks" },
+            { label: guide.name },
+          ]}
+        />
+      </div>
+      <GuideFrame src={guideDocumentHref(guide)} title={guide.name} />
+    </div>
   );
 }

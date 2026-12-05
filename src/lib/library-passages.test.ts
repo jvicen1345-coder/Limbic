@@ -33,7 +33,7 @@ function passagesFor(slug: string): LibraryPassage[] {
 }
 
 /** Lowest plausible passage count per document. Observed counts at the time of writing, in
- *  the same order: 422, 231, 181, 224, 160, 202, 560 | 362, 212, 186. */
+ *  the same order: 422, 231, 181, 224, 160, 202, 560, 292 | 362, 212, 186. */
 const FLOOR: Record<string, number> = {
   "shoulder-examination": 300,
   "neuro-examination": 160,
@@ -42,6 +42,7 @@ const FLOOR: Record<string, number> = {
   "ankle-examination": 110,
   "joint-mobilization": 140,
   "muscle-oina": 400,
+  "low-back": 200,
   "neuro-exam-prep": 250,
   "cervical-exam-prep": 150,
   "motor-control-exam-prep": 130,

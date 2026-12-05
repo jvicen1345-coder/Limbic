@@ -9,7 +9,7 @@ import {
   type PlaybookBlock,
 } from "@/lib/playbook-content";
 import { parsePlaybookInline } from "@/lib/playbook-inline";
-import { GUIDES, canReadGuide, guideHref, isKnownGuide } from "@/lib/guides";
+import { GUIDES, canReadGuide, guideDocumentHref, guideHref, guideItemsLabel, isKnownGuide, type Guide } from "@/lib/guides";
 import { grantLimbicStudent, signUpAndEnterApp } from "./helpers";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -332,6 +332,12 @@ test.describe("Playbook access", () => {
   });
 });
 
+/** What a guide's `items` count counts in its document: the checklist's tick boxes, or a
+ *  visit-flow guide's step cards. */
+function itemSelector(guide: Guide): string {
+  return guide.layout === "visit-flow" ? "article.step" : "input[data-ck]";
+}
+
 /** Every guide's document, checked against the card that describes it — including the ones
  *  still marked coming soon, which the served-guides suite below cannot reach because the
  *  route deliberately 404s them.
@@ -354,7 +360,7 @@ test.describe("Every guide document, published or not", () => {
       await page.setContent(html, { waitUntil: "load" });
 
       await expect(page.locator("main section[id]"), `${guide.slug} sections`).toHaveCount(guide.sections);
-      await expect(page.locator("input[data-ck]"), `${guide.slug} exam items`).toHaveCount(guide.items);
+      await expect(page.locator(itemSelector(guide)), `${guide.slug} ${guideItemsLabel(guide)}`).toHaveCount(guide.items);
       await expect(page.locator("#refs li"), `${guide.slug} references`).toHaveCount(guide.references);
 
       // The citation linker runs on load and records what it could not resolve. This is the
@@ -366,7 +372,9 @@ test.describe("Every guide document, published or not", () => {
       expect(cites?.unlinked, `${guide.slug} has citations resolving to nothing`).toEqual([]);
 
       // Storage keys are per-guide: served from one origin, two guides sharing a key would
-      // share check-off state, recall state and the reader's own taught lines.
+      // share check-off state, recall state and the reader's own taught lines. A visit-flow
+      // guide has no checklist, recall or taught state, so it carries none of these keys.
+      if (guide.layout === "visit-flow") return;
       const keys = html.match(/'[a-z0-9-]+-(?:comp|recall|missed|add)-v\d'/g) ?? [];
       const prefixes = new Set(keys.map((k) => k.replace(/^'/, "").split("-")[0]));
       expect(prefixes.size, `${guide.slug} mixes storage-key prefixes: ${[...prefixes]}`).toBe(1);
@@ -543,7 +551,7 @@ test.describe("Served guides", () => {
     // A .edu sign-in alone is not enough, and the miss is a 404 rather than a redirect —
     // there is nothing here to upsell, the hub does that.
     for (const guide of GUIDES) {
-      const locked = await page.request.get(guideHref(guide));
+      const locked = await page.request.get(guideDocumentHref(guide));
       expect(locked.status(), `${guide.slug} is readable without a subscription`).toBe(404);
     }
 
@@ -557,21 +565,21 @@ test.describe("Served guides", () => {
     // A guide still marked comingSoon is a known slug that must not be readable yet — the
     // hub shows its card without a way in, and the route has to agree.
     for (const guide of GUIDES.filter((g) => g.comingSoon)) {
-      const soon = await page.request.get(guideHref(guide));
+      const soon = await page.request.get(guideDocumentHref(guide));
       expect(soon.status(), `${guide.slug} is marked coming soon but is readable`).toBe(404);
     }
 
     for (const guide of GUIDES.filter((g) => !g.comingSoon)) {
-      const open = await page.request.get(guideHref(guide));
+      const open = await page.request.get(guideDocumentHref(guide));
       expect(open.status(), `${guide.slug} does not open for a subscriber`).toBe(200);
       expect(open.headers()["content-type"]).toContain("text/html");
       // Entitlement is per-request, so no shared cache may hold a copy.
       expect(open.headers()["cache-control"]).toContain("no-store");
 
-      await page.goto(guideHref(guide));
+      await page.goto(guideDocumentHref(guide));
       // The card's numbers are the document's numbers, or the card is lying.
       await expect(page.locator("main section[id]"), `${guide.slug} sections`).toHaveCount(guide.sections);
-      await expect(page.locator("input[data-ck]"), `${guide.slug} exam items`).toHaveCount(guide.items);
+      await expect(page.locator(itemSelector(guide)), `${guide.slug} ${guideItemsLabel(guide)}`).toHaveCount(guide.items);
       await expect(page.locator("#refs li"), `${guide.slug} references`).toHaveCount(guide.references);
 
       // Every citation resolves to a reference entry. This is the whole reason these four
@@ -581,6 +589,9 @@ test.describe("Served guides", () => {
       );
       expect(cites?.unlinked, `${guide.slug} has citations resolving to nothing`).toEqual([]);
       expect(cites?.linked, `${guide.slug} linked citations`).toBeGreaterThan(100);
+
+      // A visit-flow guide has no checklist to tick; its steps were counted above.
+      if (guide.layout === "visit-flow") continue;
 
       // The checklist ticks and the progress bar counts them — it reads "0 / 0" and sets a
       // NaN width if the checkbox column is ever dropped from the markup again.
@@ -609,3 +620,42 @@ test.describe("Served guides", () => {
     await expect(page.getByRole("link", { name: "Open" })).toHaveCount(GUIDES.length - soon.length);
   });
 });
+
+/** A guide marked `inShell` opens inside Limbic's own shell, framing its document, rather
+ *  than replacing the window with it. The regressions worth catching: the hub sending the
+ *  reader to the bare document instead, the frame loading nothing (or a 404 page), and the
+ *  page framing a paid guide for a reader who has not unlocked it. */
+test.describe("In-shell guides", () => {
+  const inShell = GUIDES.filter((g) => g.inShell && !g.comingSoon);
+
+  test("open inside the shell, framing the whole document", async ({ page }) => {
+    expect(inShell.length, "no guide opens in the shell").toBeGreaterThan(0);
+    const email = `pw-inshell-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@school.edu`;
+    await signUpAndEnterApp(page, email);
+
+    // Locked: the page offers the free pick instead of a frame.
+    for (const guide of inShell) {
+      await page.goto(guideHref(guide));
+      await expect(page.getByRole("button", { name: "Get this one free" })).toBeVisible();
+      await expect(page.locator("iframe.guide-frame-doc")).toHaveCount(0);
+    }
+
+    await grantLimbicStudent(email);
+    for (const guide of inShell) {
+      expect(guideHref(guide)).toBe(`/student/playbooks/${guide.slug}`);
+      await page.goto("/student/playbooks");
+      const card = page.locator(".playbook-hub-card", { hasText: guide.name });
+      await expect(card.getByRole("link", { name: "Open" })).toHaveAttribute("href", guideHref(guide));
+
+      await page.goto(guideHref(guide));
+      // The shell is still there around it, with the way back.
+      await expect(page.locator(".guide-frame-bar").getByRole("link", { name: "Playbooks" })).toBeVisible();
+      const frame = page.frameLocator("iframe.guide-frame-doc");
+      await expect(frame.locator("main section[id]")).toHaveCount(guide.sections);
+      await expect(frame.locator(itemSelector(guide))).toHaveCount(guide.items);
+      // The document's own back link is redundant inside the shell, and hidden there.
+      await expect(frame.locator(".limbic-back")).toBeHidden();
+    }
+  });
+});
+

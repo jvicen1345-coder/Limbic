@@ -29,6 +29,19 @@ export type Guide = {
   sections: number;
   items: number;
   references: number;
+  /** How the document is laid out. Omitted for the examination guides, which open on a
+   *  tickable competency checklist (`input[data-ck]`) and keep check-off, recall and taught
+   *  state in localStorage.
+   *
+   *  "visit-flow" is the eval/follow-up layout: a visit toggle, a presentation filter and one
+   *  card per step (`article.step`) from screen to document, with no checklist to tick. Its
+   *  `items` counts those step cards, and its cards say "steps" rather than "exam items". */
+  layout?: "visit-flow";
+  /** Opens inside Limbic's own shell — sidebar, top bar and bottom nav kept — at
+   *  /student/playbooks/<slug>, which frames the document (see GuideFrame) instead of
+   *  replacing the whole window with it. The document itself is still served whole at
+   *  /student/guides/<slug>, and that is what the frame loads. */
+  inShell?: true;
   /** Listed on the hub and the Boards tab, but not yet published: an ordinary reader sees a
    *  "Coming soon" marker instead of a way in, and the route 404s the slug for them.
    *
@@ -126,10 +139,46 @@ export const GUIDES: Guide[] = [
     items: 34,
     references: 101,
   },
+  {
+    // An eval and follow-up flow rather than an examination checklist, so it carries the
+    // visit-flow layout above. Served as authored except for Limbic's palette, fonts, a link
+    // back to the hub and the citation check every guide exposes — the build script and its
+    // notes are in docs/low-back-playbook-build/.
+    slug: "low-back",
+    name: "Low Back Playbook",
+    description:
+      "The low back visit as you run it: an initial eval and a follow-up, filtered by presentation \u2014 acute LBP, leg pain past the gluteal fold, recurring movement faults, buttock and PSIS pain, or a possible serious cause. Each step says what to do, what to say, what gets missed and when to stop and refer, then routes into six treatment patterns with their progression ladders, home-program handouts and a note skeleton.",
+    short:
+      "The low back eval and follow-up, filtered by presentation, with stop-and-refer lines and six treatment patterns.",
+    sections: 10,
+    items: 17,
+    references: 18,
+    layout: "visit-flow",
+    inShell: true,
+  },
 ];
 
-export function guideHref(guide: Guide): string {
+/** What a guide's `items` count is called on its card. */
+export function guideItemsLabel(guide: Pick<Guide, "layout">): string {
+  return guide.layout === "visit-flow" ? "steps" : "exam items";
+}
+
+/** Where a reader opens this guide: inside the shell for an `inShell` guide, otherwise the
+ *  document itself. Library search appends a `#section` to this, which the in-shell page
+ *  passes through to the frame. */
+export function guideHref(guide: Pick<Guide, "slug" | "inShell">): string {
+  return guide.inShell ? `/student/playbooks/${guide.slug}` : guideDocumentHref(guide);
+}
+
+/** The document's own bytes, served whole by the guide route — what an in-shell guide's frame
+ *  loads, and where every other guide opens. */
+export function guideDocumentHref(guide: Pick<Guide, "slug">): string {
   return `/student/guides/${guide.slug}`;
+}
+
+/** The guide an in-shell page at /student/playbooks/<slug> should frame, if any. */
+export function inShellGuide(slug: string): Guide | undefined {
+  return GUIDES.find((guide) => guide.slug === slug && guide.inShell);
 }
 
 /** Whether this slug is in the registry at all. Separate from canReadGuide below because an

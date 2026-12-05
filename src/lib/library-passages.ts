@@ -266,10 +266,19 @@ export function extractPassages(
 
   // Prose last among the text units, and only where no unit already carries it — the
   // paragraphs inside a callout, a drill case or a key point are that unit's text.
+  //
+  // A paragraph the document repeats word for word is indexed once, where it first appears.
+  // The visit-flow playbook (low-back) restates each treatment pattern's "Tell them" line and
+  // patient cues in a summary panel and again in the full card; two results with the same
+  // text would only push a different answer off the page.
+  const seenProse = new Set<string>();
   for (const paragraph of root.querySelectorAll("section p")) {
     if (claimed.has(paragraph)) continue;
     if (hasAncestor(paragraph, (el) => claimed.has(el) || tag(el) === "table")) continue;
-    push(paragraph, "prose", textOf(paragraph));
+    const text = collapse(textOf(paragraph));
+    if (seenProse.has(text)) continue;
+    seenProse.add(text);
+    push(paragraph, "prose", text);
   }
 
   // Headings last: a section's own title is the strongest signal that the section is about
