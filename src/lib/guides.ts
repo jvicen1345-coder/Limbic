@@ -61,6 +61,10 @@ export type Guide = {
  *  (muscle OINA and MMT, then joint mobilization), then the regions from the top of the body
  *  down — the neurologic screen, which starts at the cranial nerves, then shoulder, low back,
  *  hip, knee and ankle. */
+/* A regional guide's `name` is the region alone ("Hip", "Low Back"): the hub sits under
+ * "Playbooks", so "Hip Examination Playbook" said the same thing three times. The guides
+ * that are not a region — the neurologic screen, joint mobilization, muscle OINA — keep
+ * names that say what they are. */
 export const GUIDES: Guide[] = [
   {
     // Not a region or a technique but the whole muscular system, so its "exam items" are the
@@ -101,7 +105,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "shoulder-examination",
-    name: "Shoulder Examination",
+    name: "Shoulder",
     description:
       "A full shoulder screen in the order you’d perform it. Every value says where it came from — what the literature measured, what is only convention, and what the studies still argue about — with 83 sources linked, a taught lane for what your own program says, and a practice plan built from what you miss.",
     short:
@@ -116,7 +120,7 @@ export const GUIDES: Guide[] = [
     // back to the hub and the citation check every guide exposes — the build script and its
     // notes are in docs/low-back-playbook-build/.
     slug: "low-back",
-    name: "Low Back Playbook",
+    name: "Low Back",
     description:
       "The low back visit as you run it: an initial eval and a follow-up, filtered by presentation \u2014 acute LBP, leg pain past the gluteal fold, recurring movement faults, buttock and PSIS pain, or a possible serious cause. Each step says what to do, what to say, what gets missed and when to stop and refer, then routes into six treatment patterns with their progression ladders, home-program handouts and a note skeleton.",
     short:
@@ -129,7 +133,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "hip-examination",
-    name: "Hip Examination",
+    name: "Hip",
     description:
       "The hip screen in sequence, from the lumbar and SI clearing tests to the syndromes. Includes what the FADIR test’s sensitivity does and does not buy you, and why the capsular pattern fails as a diagnostic — 22 values are flagged as having no traceable source rather than filled in.",
     short:
@@ -140,7 +144,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "knee-examination",
-    name: "Knee Examination",
+    name: "Knee",
     description:
       "The knee screen, built on the openly published guideline rather than around it. Covers why a test’s headline accuracy depends on who performed it and on whom, and why the Ottawa knee rule’s “high diagnostic performance” sits beside an AUC of 0.54.",
     short:
@@ -151,7 +155,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "ankle-examination",
-    name: "Ankle Examination",
+    name: "Ankle",
     description:
       "The best-evidenced joint in the series — two graded guidelines carry 34 current recommendations between them — and the one with the worst honest prognosis: two in five people who seek care for a first sprain develop chronic instability. The special tests are recommended without any published accuracy, which the guide says rather than filling in.",
     short:

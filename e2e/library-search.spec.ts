@@ -41,7 +41,7 @@ test.describe("Library search", () => {
     // Thessaly is a knee test and appears in no other guide, so every hit must be the knee's.
     const guides = await page.locator(".libsearch-hit-guide").allTextContents();
     expect(guides.length).toBeGreaterThan(0);
-    for (const guide of guides) expect(guide).toBe("Knee Examination");
+    for (const guide of guides) expect(guide).toBe("Knee");
 
     // The result has to land on a section, not the top of a quarter-megabyte document.
     const href = await hits.first().locator("a").getAttribute("href");
@@ -64,7 +64,7 @@ test.describe("Library search", () => {
 
     const first = page.locator(".libsearch-hit").first();
     await expect(first).toBeVisible({ timeout: 15000 });
-    await expect(first.locator(".libsearch-hit-guide")).toHaveText("Knee Examination");
+    await expect(first.locator(".libsearch-hit-guide")).toHaveText("Knee");
     await expect(first.locator("a")).toHaveAttribute("href", "/student/guides/knee-examination#special");
     await expect(first.locator(".libsearch-hit-kind")).toHaveText(/stat note/i);
   });
@@ -83,7 +83,7 @@ test.describe("Library search", () => {
 
     const locked = page.locator(".libsearch-locked");
     await expect(locked).toBeVisible({ timeout: 15000 });
-    await expect(locked).toContainText("Shoulder Examination");
+    await expect(locked).toContainText("Shoulder");
 
     // The guide may be named and counted. Its content may not appear at all.
     await expect(page.locator(".libsearch-hit")).toHaveCount(0);
@@ -94,7 +94,7 @@ test.describe("Library search", () => {
     // Their own guide still answers.
     await page.locator(BOX).fill("Thessaly");
     await expect(page.locator(".libsearch-hit").first()).toBeVisible({ timeout: 15000 });
-    await expect(page.locator(".libsearch-hit-guide").first()).toHaveText("Knee Examination");
+    await expect(page.locator(".libsearch-hit-guide").first()).toHaveText("Knee");
   });
 
   test("says so plainly when the library has no answer", async ({ page }) => {
