@@ -163,12 +163,11 @@ that domain.
 
 ### Scheduled jobs
 
-[`vercel.json`](vercel.json) registers seven daily Vercel Cron hits, each a `GET` under
+[`vercel.json`](vercel.json) registers six daily Vercel Cron hits, each a `GET` under
 `src/app/api/cron/` that requires `Authorization: Bearer <CRON_SECRET>`:
 
 | Path | What it warms |
 |---|---|
-| `/api/cron/refresh-daily-insights` | per-reader daily insights |
 | `/api/cron/refresh-live-feeds` | Google News, PubMed, APTA, and wellness aggregations |
 | `/api/cron/migration-reminders` | account-migration reminder email |
 | `/api/cron/refresh-interest-profiles` | LLM interest profiles used in feed ranking |

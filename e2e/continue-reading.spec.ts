@@ -64,7 +64,7 @@ async function scrollProgressFor(email: string, articleId: string): Promise<numb
 }
 
 function continueCard(page: import("@playwright/test").Page) {
-  return page.locator(".home-aside-scroll > .card").filter({ hasText: "Continue reading" });
+  return page.locator(".home-agent-card a.home-agent-continue");
 }
 
 test.describe("Continue Reading", () => {
@@ -85,8 +85,8 @@ test.describe("Continue Reading", () => {
     await expect(card).toHaveCount(1);
     await expect(card).toContainText(BACK.title);
     await expect(card).toContainText("40% read");
-    await expect(card.locator(".progress-bar-fill")).toHaveAttribute("style", /width:\s*40%/);
-    await expect(card.getByRole("link", { name: "Continue Reading" })).toBeVisible();
+    await expect(card).toHaveAttribute("href", `/article/${BACK.id}`);
+    await expect(card).toBeVisible();
 
     await upsertRead(email, HIP.id, 0.2, new Date(t0 + 60_000));
     await page.goto("/home");
@@ -172,7 +172,7 @@ test.describe("Continue Reading", () => {
     await expect(card).toHaveCount(1);
     await expect(card).toContainText(NECK.title);
     await expect(card).toContainText("% read");
-    const label = await card.locator("div").filter({ hasText: /% read/ }).last().textContent();
+    const label = await card.locator(".home-agent-continue-progress").textContent();
     const pct = Number(label?.replace("% read", "").trim());
     expect(pct).toBeGreaterThanOrEqual(20);
     expect(pct).toBeLessThan(95);

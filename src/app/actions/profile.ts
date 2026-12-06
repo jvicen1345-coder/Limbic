@@ -28,7 +28,7 @@ export async function toggleTopicAction(topic: string) {
   revalidatePath("/", "layout");
 }
 
-/** Toggles one Home sidebar widget's visibility (see components/HomeFeed.tsx
+/** Toggles one Home widget's visibility (see lib/home-widgets.ts
  *  HOME_WIDGETS) — stored as which ones are *hidden*, not which are shown, so the default
  *  empty array means "show everything", matching every account's behavior before this
  *  preference existed. */

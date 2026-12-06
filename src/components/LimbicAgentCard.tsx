@@ -3,31 +3,46 @@ import { NetworkIcon, ChevronRightIcon, LockIcon } from "@/components/icons";
 import { slugifyTopic } from "@/lib/topic-slug";
 import type { LimbicAgentInsights } from "@/lib/limbic-agent-insights";
 
-/** "...reviewed Orthopedic today" / "...in 1 day" / "...in 4 days" — 0 and 1 need their
- *  own phrasing since "in today" and "in 1 days" both read wrong. */
-function gapTrailer(days: number): string {
-  if (days === 0) return "today";
-  if (days === 1) return "in 1 day";
-  return `in ${days} days`;
+export interface ContinueReadingData {
+  articleId: string;
+  title: string;
+  /** 0-1 fraction scrolled, from ReadArticle.scrollProgress. */
+  progress: number;
+  /** Precomputed on the server — e.g. "62% read" — so this component stays purely
+   *  presentational. */
+  progressLabel: string;
 }
 
-/** Home main-feed card, right under the Daily PT Dashboard — a personalized nudge back
- *  toward whatever the reader's been neglecting, built from ReadArticle history rather
- *  than anything generic. See lib/limbic-agent-insights.ts for how the two pieces
- *  (recent topics, neglected topics + their recommended articles) get computed; this
- *  component is pure presentation. "Ask Limbic Agent" links to the real /agent chat,
- *  which is isPro-gated at the page and Server Action level too (see
- *  app/(app)/agent/page.tsx, app/actions/agent.ts) — free users still get a working
- *  link, just to /pro instead. */
-export function LimbicAgentCard({ insights, isPro }: { insights: LimbicAgentInsights; isPro: boolean }) {
+/** "Sports · 118 days" / "· today" / "· 1 day" — 0 and 1 need their own phrasing. */
+function gapLabel(days: number): string {
+  if (days === 0) return "today";
+  if (days === 1) return "1 day";
+  return `${days} days`;
+}
+
+/** Home's top-left card — a personalized nudge back toward whatever the reader's been
+ *  neglecting, built from ReadArticle history rather than anything generic. See
+ *  lib/limbic-agent-insights.ts for how recent topics, neglected topics and their
+ *  recommended articles get computed; this component is pure presentation.
+ *
+ *  The footer holds "Ask Limbic Agent" (the real /agent chat, isPro-gated at the page and
+ *  Server Action level too — free users get a working link to /pro instead) and, when the
+ *  reader has an unfinished read, a "Continue:" button straight back into it. */
+export function LimbicAgentCard({
+  insights,
+  isPro,
+  continueReading,
+}: {
+  insights: LimbicAgentInsights;
+  isPro: boolean;
+  /** null when there is no unfinished read, or the reader has hidden Continue Reading. */
+  continueReading: ContinueReadingData | null;
+}) {
   const hasHistory = insights.recentTopics.length > 0 || insights.neglectedTopics.length > 0;
 
   return (
-    <div
-      className="card elev-sm"
-      style={{ background: "var(--color-accent-100)", border: "1px solid var(--color-accent-300)" }}
-    >
-      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+    <div className="card elev-sm home-agent-card">
+      <div className="home-agent-head">
         <NetworkIcon size={18} style={{ color: "var(--color-accent)" }} />
         <div className="card-title" style={{ fontSize: 15 }}>
           Limbic Agent
@@ -35,13 +50,11 @@ export function LimbicAgentCard({ insights, isPro }: { insights: LimbicAgentInsi
       </div>
 
       {!hasHistory ? (
-        <p className="card-body">Start reading to unlock your personalized insights.</p>
+        <p className="home-agent-text">Start reading to unlock your personalized insights.</p>
       ) : (
         <>
           <div className="home-agent-week">
-            <p className="card-body" style={{ marginBottom: 2 }}>
-              Based on your reading history this week:
-            </p>
+            <p className="home-agent-text">Based on your reading history this week:</p>
             {insights.recentTopics.length > 0 ? (
               <div className="home-agent-tags">
                 {insights.recentTopics.map((t) => (
@@ -58,41 +71,52 @@ export function LimbicAgentCard({ insights, isPro }: { insights: LimbicAgentInsi
           {insights.neglectedTopics.length > 0 && (
             <div className="home-agent-gaps">
               <div className="home-agent-gaps-label">Topics you haven&rsquo;t touched</div>
-              {insights.neglectedTopics.map((n) =>
-                n.recommendedArticle ? (
-                  <Link key={n.topic} href={`/home?topic=${slugifyTopic(n.topic)}`} className="home-agent-topic">
-                    <span className="home-agent-topic-label">
+              <div className="home-agent-topics">
+                {insights.neglectedTopics.map((n) => {
+                  const content = (
+                    <>
                       <strong>{n.topic}</strong>
-                      <span className="home-agent-topic-meta">, {gapTrailer(n.gapDays)}</span>
+                      <span className="home-agent-topic-meta"> · {gapLabel(n.gapDays)}</span>
+                    </>
+                  );
+                  return n.recommendedArticle ? (
+                    <Link key={n.topic} href={`/home?topic=${slugifyTopic(n.topic)}`} className="home-agent-topic">
+                      {content}
+                    </Link>
+                  ) : (
+                    <span key={n.topic} className="home-agent-topic">
+                      {content}
                     </span>
-                    <ChevronRightIcon size={14} className="home-agent-topic-chevron" />
-                  </Link>
-                ) : (
-                  <div key={n.topic} className="home-agent-topic">
-                    <span className="home-agent-topic-label">
-                      <strong>{n.topic}</strong>
-                      <span className="home-agent-topic-meta">, {gapTrailer(n.gapDays)}</span>
-                    </span>
-                  </div>
-                )
-              )}
+                  );
+                })}
+              </div>
             </div>
           )}
-
-          <div className="home-agent-footer">
-            <Link href={isPro ? "/agent" : "/pro"} className="btn btn-primary" style={{ fontSize: 12.5 }}>
-              Ask Limbic Agent
-              <ChevronRightIcon size={14} />
-              {!isPro && (
-                <span className="tag tag-accent" style={{ background: "var(--color-bg)", display: "inline-flex", alignItems: "center", gap: 3 }}>
-                  <LockIcon size={10} />
-                  PRO
-                </span>
-              )}
-            </Link>
-          </div>
         </>
       )}
+
+      <div className="home-agent-footer">
+        <Link href={isPro ? "/agent" : "/pro"} className="btn btn-primary home-agent-ask">
+          Ask Limbic Agent
+          {!isPro && (
+            <span className="tag tag-accent" style={{ background: "var(--color-bg)", display: "inline-flex", alignItems: "center", gap: 3 }}>
+              <LockIcon size={10} />
+              PRO
+            </span>
+          )}
+        </Link>
+        {continueReading && (
+          <Link
+            href={`/article/${continueReading.articleId}`}
+            className="btn btn-secondary home-agent-continue"
+            title={`${continueReading.title} (${continueReading.progressLabel})`}
+          >
+            <span className="home-agent-continue-title">Continue: {continueReading.title}</span>
+            <span className="home-agent-continue-progress">{continueReading.progressLabel}</span>
+            <ChevronRightIcon size={14} />
+          </Link>
+        )}
+      </div>
     </div>
   );
 }

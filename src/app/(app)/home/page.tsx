@@ -1,28 +1,21 @@
 import type { Metadata } from "next";
 import { after } from "next/server";
-import { getCurrentUser, recordHomeVisit, hasBackupSigninFlag, isAdminEmail } from "@/lib/session";
+import { getCurrentUser, recordHomeVisit, hasBackupSigninFlag } from "@/lib/session";
 import { hasMigrationBannerDismissed } from "@/app/actions/account-migration";
 import { GRADUATION_TRANSITION_SNOOZE_DAYS } from "@/lib/migration-reminder";
 import { prisma } from "@/lib/db";
 import { getArticles } from "@/lib/articles";
-import { decorateArticle, rankFeed, type DecoratedArticle } from "@/lib/feed";
+import { decorateArticle, rankFeed } from "@/lib/feed";
 import { firstName as firstNameOf, timeOfDayGreeting, credentialFromName } from "@/lib/meta";
 import { prepareHomeImages, refreshHomeImageCache } from "@/lib/article-image-cache";
 import { buildLicenseView } from "@/lib/license";
-import { ensureNexusSeedData } from "@/lib/nexus-seed";
-import { getConnectionStates } from "@/lib/nexus";
-import { nexusVisibleTo } from "@/lib/nexus-visibility";
 import { buildLimbicAgentInsights } from "@/lib/limbic-agent-insights";
-import { fallbackInsight, pickInsightArticle, readerLevelOf, storedInsightFor, type DailyInsight } from "@/lib/daily-insight";
 import { parseInterestProfile } from "@/lib/llm-interest-profile";
-import { todayLocalDateStr } from "@/lib/today";
 import { todayDateKey } from "@/lib/wordle-words";
 import { homeQuestionForDate } from "@/lib/home-questions-static";
 import { HomeFeed } from "@/components/HomeFeed";
-import { LimbicCalendarWidget } from "@/components/LimbicCalendarWidget";
 import { getFoundingFunderStatus } from "@/lib/founding-funders";
 import { visitorHourOfDay } from "@/lib/timezone";
-import type { NexusSuggestion } from "@/components/NexusSuggestionsCard";
 import type { CeCategory, Specialty } from "@/lib/types";
 import { getTimeZone } from "@/lib/user-time-zone";
 import { pickContinueReading } from "@/lib/reading-progress";
@@ -32,14 +25,6 @@ import { withTrustSignals } from "@/lib/trust-signals";
 export const metadata: Metadata = {
   title: "Home",
 };
-
-// How many people to suggest connecting with in the Home aside — enough to fill the
-// card without turning it into a second directory.
-const NEXUS_SUGGESTIONS_SIZE = 3;
-
-// How many saved-but-unread articles to resurface in the sidebar — oldest saved first,
-// since those are the ones most overdue.
-const SAVED_UNREAD_SIZE = 3;
 
 // Keep background work deliberately small: this covers the visible Home cards plus a hero
 // rotation pool without returning to the old behavior of scraping as many as 96 publisher
@@ -61,34 +46,6 @@ export default async function HomePage({
   // (same after() pattern as the image-cache warmer below).
   const previousVisit = user.lastVisitedAt;
   after(() => recordHomeVisit(user));
-
-  const isAdminUser = isAdminEmail(user.email) || isAdminEmail(user.licenseEmail);
-
-  // Suggestions are only meaningful (and only shown) once the viewer has opted into
-  // Nexus themselves — otherwise the aside offers a join prompt instead (see HomeFeed).
-  // Nexus itself is gated to admins only for now (see app/(app)/nexus/layout.tsx) — a
-  // non-admin's nexusOptIn just means "on the waitlist," so real suggested-people data
-  // (names, headlines, working Connect buttons) must not reach the Home sidebar for them
-  // the way it does for an admin, even though the flag is set the same way for both.
-  const nexusSuggestionsPromise: Promise<NexusSuggestion[] | null> =
-    user.nexusOptIn && isAdminUser
-      ? (async () => {
-          await ensureNexusSeedData();
-          const [nexusCandidates, connectionStates] = await Promise.all([
-            prisma.user.findMany({
-              where: { id: { not: user.id }, isGuest: false, nexusOptIn: true },
-              select: { id: true, name: true, headline: true },
-              orderBy: { createdAt: "asc" },
-              take: 25,
-            }),
-            getConnectionStates(user.id),
-          ]);
-          return nexusCandidates
-            .filter((p) => (connectionStates.get(p.id) ?? { status: "none" as const }).status === "none")
-            .slice(0, NEXUS_SUGGESTIONS_SIZE)
-            .map((p) => ({ id: p.id, name: p.name, headline: p.headline, state: { status: "none" } }));
-        })()
-      : Promise.resolve(null);
 
   const articlesPromise = getArticles();
   const savedRowsPromise = prisma.savedArticle.findMany({
@@ -157,7 +114,6 @@ export default async function HomePage({
     migrationBannerDismissed,
     visitorHour,
     homeQuestionState,
-    nexusSuggestions,
     foundingFunderStatus,
     homeImages,
   ] = await Promise.all([
@@ -168,12 +124,11 @@ export default async function HomePage({
     hasMigrationBannerDismissed(),
     visitorHourOfDay(),
     homeQuestionPromise,
-    nexusSuggestionsPromise,
     getFoundingFunderStatus(user.id),
     homeImagesPromise,
   ]);
 
-  // Same server-clock snapshot DailyDashboard's greeting/date use further down — one `now`
+  // One server-clock snapshot for the greeting/date and the banner checks below — one `now`
   // for the whole render rather than separate Date.now() calls scattered through it.
   const now = new Date();
 
@@ -193,7 +148,6 @@ export default async function HomePage({
       now.getTime() - user.graduationTransitionShownAt.getTime() >= GRADUATION_TRANSITION_SNOOZE_DAYS * 24 * 60 * 60 * 1000);
   const savedIds = savedRows.map((r) => r.articleId);
   const readIds = readRows.map((r) => r.articleId);
-  const readIdSet = new Set(readIds);
   const limbicAgentInsights = buildLimbicAgentInsights(
     readRows,
     articles,
@@ -201,53 +155,20 @@ export default async function HomePage({
     user.createdAt
   );
 
-  // Daily PT Dashboard (see components/DailyDashboard.tsx) — dateLabel/todayStr stay on the
-  // server's local clock, same as every other "today" concept in this app (see
-  // lib/reading-calendar.ts, components/CalendarCard.tsx — none of them track a per-user
-  // timezone either). The greeting is the one exception — see lib/timezone.ts for why.
-  const todayStr = todayLocalDateStr(now);
-
-  // Today's insight for the sidebar. Read-only on this path: the agent-written version is
-  // produced by app/api/cron/refresh-daily-insights, never here, so Home never waits on a
-  // model. When there is no stored insight for today, fall back to a deterministic pick
-  // made the same personalized way — a real article, matched to this reader, carrying its
-  // own publisher link — so the card is always true and always sourced, and the cron only
-  // ever improves the writing. See lib/daily-insight.ts.
-  const dailyInsight: DailyInsight | null = (() => {
-    const stored = storedInsightFor(todayStr, user.dailyInsight, user.dailyInsightDate);
-    if (stored) return stored;
-    const article = pickInsightArticle(
-      articles,
-      new Set(readRows.map((r) => r.articleId)),
-      user.followedTopics as unknown as string[],
-      user.specialty,
-      user.id,
-      todayStr
-    );
-    if (!article) return null;
-    return fallbackInsight(article, readerLevelOf(user), todayStr);
-  })();
   const credential = credentialFromName(user.name);
   const greetingName = firstNameOf(user.name);
   const greeting = `${timeOfDayGreeting(visitorHour)}, ${greetingName}${credential ? `, ${credential}` : ""}`;
   const dateLabel = now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
-  const newStudiesToday = articles.filter((a) => a.type === "research" && a.date === todayStr).length;
-  const newGuidelinesToday = articles.filter((a) => a.type === "guideline" && a.date === todayStr).length;
-  const ceHoursCompleted = (user.ceCategories as unknown as CeCategory[]).reduce((sum, c) => sum + c.completed, 0);
 
   const homeQuestionDateKey = homeQuestionState.dateKey;
   const homeQuestion = homeQuestionForDate(homeQuestionDateKey);
   const homeQuestionCompletion = homeQuestionState.completion;
 
-  // Null hides the card (see ContinueReadingCard) when there is no unfinished read,
+  // Null hides the Limbic Agent card's Continue button when there is no unfinished read,
   // every remaining read is finished, or the chosen row's article has churned out of
   // the current pool. Filtering happens here rather than in the findMany above so
   // rankFeed / insights still see completed rows.
   const continueReading = pickContinueReading(readRows, articles);
-
-  const ceEvents = articles
-    .filter((a) => a.type === "ce")
-    .map((a) => ({ id: a.id, date: a.date, title: a.title, source: a.source }));
 
   // null hides the number next to the greeting entirely — either not a confirmed funder, or
   // the reader's turned their badge off (see components/FoundingFunderBadgeCard.tsx).
@@ -266,15 +187,6 @@ export default async function HomePage({
   const rankedForDisplay = await withTrustSignals(homeImages.articles);
   const decorated = rankedForDisplay.map((a) => decorateArticle(a, savedIds, previousVisit, readIds));
 
-  const decoratedById = new Map(decorated.map((a) => [a.id, a]));
-  const savedUnreadRows = savedRows.filter((r) => !readIdSet.has(r.articleId));
-  const savedUnread = savedUnreadRows
-    .slice()
-    .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
-    .slice(0, SAVED_UNREAD_SIZE)
-    .map((r) => decoratedById.get(r.articleId))
-    .filter((a): a is DecoratedArticle => a != null);
-
   const license = user.licenseNumber
     ? buildLicenseView(
         user.licenseNumber,
@@ -284,47 +196,18 @@ export default async function HomePage({
       )
     : null;
 
-  const dashboard = {
-    greeting,
-    dateLabel,
-    newStudiesToday,
-    newGuidelinesToday,
-    streakDays: user.streakDays,
-    ceHoursCompleted,
-    savedUnfinishedCount: savedUnreadRows.length,
-  };
-
   return (
     <HomeFeed
       articles={decorated}
-      calendarWidget={
-        <LimbicCalendarWidget
-          personalDates={{
-            npteExamDate: user.npteExamDate,
-            licenseExpiration: user.licenseExpiration,
-            ceuDeadline: user.ceuDeadline,
-            certificationExpiry: user.certificationExpiry,
-            rotationStartDate: user.rotationStartDate,
-            rotationEndDate: user.rotationEndDate,
-            graduationDate: user.graduationDate,
-            practiceStartDate: user.practiceStartDate,
-          }}
-          platformEvents={ceEvents}
-          isAdmin={isAdminUser}
-        />
-      }
       license={license}
-      savedUnread={savedUnread}
-      nexusSuggestions={nexusSuggestions}
-      showNexus={nexusVisibleTo(user)}
-      dailyInsight={dailyInsight}
       continueReading={continueReading}
       homeQuestion={{
         dateKey: homeQuestionDateKey,
         question: homeQuestion,
         initialSelectedIndex: homeQuestionCompletion?.selectedIndex ?? null,
       }}
-      dashboard={dashboard}
+      greeting={greeting}
+      dateLabel={dateLabel}
       foundingFunderNumber={foundingFunderNumber}
       hiddenWidgets={user.hiddenHomeWidgets as unknown as string[]}
       limbicAgentInsights={limbicAgentInsights}
