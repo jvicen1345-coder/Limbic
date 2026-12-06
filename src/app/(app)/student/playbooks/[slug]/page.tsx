@@ -11,8 +11,7 @@ import { GuideFrame } from "@/components/guide/GuideFrame";
 import { canReadGuide, guideDocumentHref, inShellGuide } from "@/lib/guides";
 import { isSiteAdmin } from "@/lib/admin";
 
-/** Retired: every value in the served guide is traced to a source, and the ported
- *  playbook that carried this slug was built from an older draft that was not. */
+/** Retired: an early data-built shoulder playbook carried this slug. */
 const RETIRED_SHOULDER_SLUG = "shoulder";
 
 /* No generateStaticParams. This page reads the session cookie to gate on the paid tier, so it
@@ -46,10 +45,9 @@ export default async function PlaybookDetailPage({ params }: { params: Promise<{
 
   const { slug } = await params;
 
-  // The shoulder playbook was retired in favour of the sourced guide served whole from
-  // content/playbooks (see student/guides/shoulder-examination/route.ts). Anyone holding a
-  // link to the old one gets the real thing rather than a 404.
-  if (slug === RETIRED_SHOULDER_SLUG) redirect("/student/guides/shoulder-examination");
+  // The data-built shoulder playbook that once lived at this slug was retired; anyone holding
+  // a link to it gets the current shoulder guide rather than a 404.
+  if (slug === RETIRED_SHOULDER_SLUG) redirect("/student/playbooks/shoulder-examination");
 
   const guide = inShellGuide(slug);
   if (guide) return <InShellGuidePage slug={slug} />;

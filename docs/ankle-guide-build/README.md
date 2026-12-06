@@ -1,3 +1,5 @@
+> **Superseded.** The served `ankle-examination` guide is now the author's visit-flow playbook, built from `docs/visit-flow-playbooks/`. This folder documents the earlier sourced guide, which is in git history.
+
 # Building the ankle guide
 
 Follows `docs/joint-playbook-template.md`, same five steps as the hip and knee builds.

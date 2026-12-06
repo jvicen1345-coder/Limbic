@@ -1,0 +1,666 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Thoracic Spine · Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<style>:root{
+  /* Limbic's palette (src/app/globals.css :root), matching the other served playbooks: --bg is
+     --color-bg, --surface --color-surface, --surface-2 --color-neutral-200, --ink --color-text,
+     --line --color-divider, --accent --color-accent. Status colours are the darkened warn /
+     success / danger hues the other guides use, so small text in them still clears 4.5:1. */
+  --bg:#f4f4f0; --surface:#ffffff; --surface-2:#f2f5fa; --ink:#1a1a1a; --ink-2:#5a6070; --line:#e2e0d8; --line-strong:#cbc8be;
+  --accent:#3b6fe0; --accent-soft:#dbe7fb; --accent-ink:#ffffff;
+  --gap:#a3560f; --gap-bg:#fbeedd; --gap-line:#e9c194;
+  --ok:#16794a; --ok-bg:#e2f2ea; --bad:#b0413e; --bad-bg:#f7e3e2;
+  --display:"Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif; --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1220; --surface:#1a2338; --surface-2:#212a44; --ink:#e7ecf7; --ink-2:#9aa8c9; --line:#2b3550; --line-strong:#3a4666;
+  --accent:#6d9bf5; --accent-soft:#1c2b4c; --accent-ink:#0d1220;
+  --gap:#f7ab6c; --gap-bg:#33291c; --gap-line:#5c4628; --ok:#7fe8b2; --ok-bg:#172a20; --bad:#e08883; --bad-bg:#33222a; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0d1220; --surface:#1a2338; --surface-2:#212a44; --ink:#e7ecf7; --ink-2:#9aa8c9; --line:#2b3550; --line-strong:#3a4666;
+  --accent:#6d9bf5; --accent-soft:#1c2b4c; --accent-ink:#0d1220;
+  --gap:#f7ab6c; --gap-bg:#33291c; --gap-line:#5c4628; --ok:#7fe8b2; --ok-bg:#172a20; --bad:#e08883; --bad-bg:#33222a; color-scheme:dark;}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.55;padding:0 16px 64px;overflow-wrap:anywhere}
+body.sheet-open{overflow:hidden}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3,h4,h5{font-family:var(--display);font-weight:700;margin:0;line-height:1.2}
+h4,h5{font-family:var(--body);font-weight:600;font-size:14px}
+p{margin:0}
+a{color:var(--accent)}
+ul,ol{margin:6px 0;padding-left:20px}
+li{margin:2px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.small{font-size:13.5px;color:var(--ink-2)}
+.mast{padding:28px 0 12px;display:grid;gap:10px}
+.mast h1{font-size:clamp(30px,6vw,44px)}
+.lede{font-size:17px;color:var(--ink-2)}
+.byline{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.sgcard{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--surface);text-decoration:none;color:var(--ink);max-width:520px}
+.sgcard span:last-child{font-size:13.5px;color:var(--ink-2)}
+.howto{font-size:14px;color:var(--ink-2)}
+/* labels + cites */
+.lab{display:inline-block;font-family:var(--mono);font-size:10px;line-height:1.3;padding:0 5px;border:1px dashed var(--line-strong);border-radius:4px;color:var(--ink-2);vertical-align:1px;text-transform:lowercase;font-weight:400;letter-spacing:0}
+sup.cite{font-family:var(--mono);font-size:10px;line-height:0;color:var(--ink-2)}
+sup.cite a{color:var(--ink-2);text-decoration:none}
+/* control bar */
+.ctl{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:6px 12px;font-size:13.5px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.seg.sm button{padding:4px 10px;font-size:12.5px}
+.prog{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.prog button{border:1px solid var(--line-strong);background:var(--surface);border-radius:6px;width:30px;height:30px;flex:none}
+.prog button:disabled{opacity:.35;cursor:default}
+#progtxt{font-family:var(--mono);font-size:12px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;text-align:center}
+#jumpbtn{border:1px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:8px;padding:6px 12px;font-size:13.5px}
+@media (max-width:560px){.ctl .seg{order:0}#jumpbtn{order:1;margin-left:auto}.prog{order:2;flex-basis:100%}}
+.searchrow{padding:10px 0}
+#q{width:100%;padding:9px 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+/* sections */
+.sec{padding:26px 0 8px;scroll-margin-top:70px}
+.sec>h2{font-size:24px;margin-bottom:10px}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:10px}
+.sechead h2{font-size:24px}
+.fmeta{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.lede2{color:var(--ink-2);margin-bottom:10px;font-size:14.5px}
+.ftools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.psel{display:flex;align-items:center;gap:8px;position:relative}
+.psel span{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+.psel select{appearance:none;-webkit-appearance:none;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23889'/%3E%3C/svg%3E") no-repeat right 10px center;padding:6px 28px 6px 10px;font:inherit;font-size:14px;color:var(--ink);max-width:100%}
+.obtn{margin-left:auto;border:1px solid var(--line-strong);background:none;border-radius:8px;padding:5px 10px;font-size:13px}
+@media (max-width:560px){.psel{flex-basis:100%;flex-wrap:wrap}.psel select{flex:1;width:100%}.obtn{margin-left:auto}}
+body[data-visit="fu"] .psel, body[data-visit="fu"] .ftools .seg{display:none}
+.pnotes{margin:8px 0 12px}
+.pnote{display:none;font-size:14px;color:var(--ink-2);padding:6px 10px;border-left:3px solid var(--accent)}
+body[data-path="all"] .pnote[data-p="all"],body[data-path="acute"] .pnote[data-p="acute"],body[data-path="leg"] .pnote[data-p="leg"],body[data-path="chronic"] .pnote[data-p="chronic"],body[data-path="buttock"] .pnote[data-p="buttock"],body[data-path="serious"] .pnote[data-p="serious"]{display:block}
+body[data-visit="fu"] .pnote{display:none!important}
+body[data-visit="eval"] [data-v="fu"]{display:none!important}
+body[data-visit="fu"] [data-v="eval"]{display:none!important}
+/* grid + rail */
+.sgrid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:start}
+.rail{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}
+@media (max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}.rail{display:none}}
+ol.rl,.rail ol{list-style:none;margin:0;padding:0}
+ol.rl li a,.rail li a{display:grid;grid-template-columns:2.4em 1fr;padding:6px 7px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:14px}
+ol.rl li a:hover,.rail li a:hover{background:var(--surface)}
+ol.rl li a .n,.rail li a .n{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);padding-top:2px}
+ol.rl li a.cur,.rail li a.cur{font-weight:600}
+ol.rl li a.cur .n,.rail li a.cur .n{color:var(--accent)}
+.sec-ol,.qjump ol{counter-reset:n}
+.sec-ol li a::before,.qjump ol li a::before{counter-increment:n;content:counter(n,decimal-leading-zero);font-family:var(--mono);font-size:11.5px;color:var(--ink-2);padding-top:2px}
+@media (min-width:700px){.qjump ol,.sec-ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+.rail li.dim a{opacity:.45}
+/* step card */
+.steps{display:grid;gap:16px;min-width:0}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;scroll-margin-top:70px;display:grid;gap:10px;min-width:0}
+.sh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sh .num{font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:500}
+.sh h3{font-size:19px;flex:1;min-width:0}
+.vtag,.rtag{font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:1px 6px;border-radius:4px;background:var(--surface-2);color:var(--ink-2)}
+.why{color:var(--ink-2);font-size:14.5px}
+.meta2{font-family:var(--mono);font-size:11.5px;color:var(--ink-2)}
+.meta2 .tm{font:inherit}
+.dimnote{display:none;font-size:13.5px;color:var(--ink-2)}
+.showany{border:1px solid var(--line-strong);background:none;border-radius:6px;padding:2px 8px;font-size:12.5px;margin-left:6px}
+.step.dimmed:not(.forced)>*:not(.sh):not(.meta2):not(.dimnote){display:none!important}
+.step.dimmed:not(.forced){opacity:.75;border-style:dashed}
+.step.dimmed:not(.forced) .dimnote{display:block}
+.focus{display:none;border:1px solid var(--accent);border-left-width:4px;border-radius:8px;padding:8px 10px;background:var(--accent-soft);font-size:14.5px}
+body[data-visit="eval"][data-path="acute"] .focus[data-p="acute"],body[data-visit="eval"][data-path="leg"] .focus[data-p="leg"],body[data-visit="eval"][data-path="chronic"] .focus[data-p="chronic"],body[data-visit="eval"][data-path="buttock"] .focus[data-p="buttock"],body[data-visit="eval"][data-path="serious"] .focus[data-p="serious"]{display:block}
+.do h4,.say h4,.pick h4{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);font-weight:500;margin-bottom:2px}
+.do ul{margin:0}
+.say{border-left:3px solid var(--line-strong);padding:4px 0 4px 12px;font-size:14.5px;display:grid;gap:3px}
+.say .more{font-size:12.5px;color:var(--ink-2);font-family:var(--mono)}
+.say.full{margin-bottom:10px}
+.miss{background:var(--gap-bg);border:1px solid var(--gap-line);border-radius:8px;padding:8px 10px;font-size:14px}
+.miss b{color:var(--gap)}
+.stopbox{background:var(--bad-bg);border:1px solid var(--bad);border-radius:8px;padding:8px 10px;font-size:14px}
+.stopbox b{color:var(--bad)}
+.decide{border:1.5px dashed var(--accent);border-radius:8px;padding:8px 10px;font-size:14px}
+.decide ul{margin:4px 0 0}
+.golinks{display:flex;flex-wrap:wrap;gap:6px}
+.go{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;padding:3px 8px;border:1px solid var(--line-strong);border-radius:20px;text-decoration:none;color:var(--ink-2)}
+/* pattern chips */
+.pick{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.pchip{border:1px solid var(--line-strong);background:var(--surface);border-radius:20px;padding:4px 10px;font-size:13px}
+.pchip.likely{outline:2px solid var(--accent);outline-offset:1px}
+.pchip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.likelynote{font-size:12px;color:var(--ink-2);margin-top:6px}
+.ppanel{margin-top:10px;padding:10px;border-radius:8px;background:var(--accent-soft);font-size:14px;scroll-margin-top:70px}
+.ppanel h5{font-size:15px;margin-bottom:4px}
+.lad,.plinks{margin-top:6px}
+/* full detail */
+details.det{border:0}
+details.det>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:8px;cursor:pointer}
+details.det>summary::-webkit-details-marker{display:none}
+.dl{font-weight:600;font-size:14px}
+details.det[open] .dl{font-size:0}
+details.det[open] .dl::after{content:"Hide detail";font-size:14px}
+.dc{font-family:var(--mono);font-size:11px;color:var(--ink-2);flex:1;min-width:0}
+.chev{font-size:18px;transition:transform .15s;line-height:1}
+details.det[open] .chev{transform:rotate(90deg)}
+.detin{padding:12px 0 0;display:grid;gap:10px;min-width:0}
+.hdwrap{text-align:center}
+.hidedet{border:1px solid var(--line-strong);background:var(--surface);border-radius:20px;padding:5px 14px;font-size:13px}
+.callout{border-left:3px solid var(--accent);padding:6px 10px;background:var(--surface-2);border-radius:0 8px 8px 0;font-size:14px}
+.cap{font-size:12.5px;color:var(--ink-2)}
+details.fig>summary{cursor:pointer;font-size:14px;color:var(--accent)}
+figure{margin:8px 0 0;padding:10px;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+figure svg{display:block;width:100%;height:auto;max-width:100%}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:6px}
+.pn{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.pn a{text-decoration:none}
+/* tables */
+.tbl-wrap{container-type:inline-size;width:100%}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface)}
+th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:500;padding:8px;border-bottom:1px solid var(--line-strong)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{background:var(--surface-2);font-weight:600;width:28%}
+td ul{margin:0;padding-left:18px}
+@container (max-width:600px){
+  table,thead,tbody,tr,td{display:block!important;width:100%!important}
+  thead{display:none!important}
+  tbody{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  tr{border-top:1px solid var(--line)}
+  tr:first-child{border-top:0}
+  td{border:0!important;padding:2px 12px!important;background:none!important}
+  td:first-child{padding:10px 12px 2px!important;font-weight:600}
+  td:last-child{padding-bottom:10px!important}
+  td[data-label]::before{content:attr(data-label) "  ";font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+  table.t2 td[data-label]::before{content:none}
+}
+/* position view */
+.posgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin-top:10px}
+.posgrp{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.posgrp h4{font-family:var(--display);font-size:16px;margin-bottom:6px}
+.posgrp ul{padding-left:16px}
+.posgrp li.dim{opacity:.4}
+.stag{font-family:var(--mono);font-size:10px;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 4px;white-space:nowrap}
+/* stop cards */
+.stopgrid,.mini,.txgrid,.hepgrid,.phgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+.stopcard{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--bad);border-radius:10px;padding:12px;font-size:14px}
+.stopcard.gap{border-top-color:var(--gap)}
+.stopcard h4{font-size:15px;margin-bottom:4px}
+.mstep{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.mstep header{display:flex;gap:8px;align-items:baseline}
+.mstep .num{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.ex{font-size:13.5px;color:var(--ink-2);font-style:italic;margin-top:4px}
+.txcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;scroll-margin-top:70px}
+.txcard h5{font-size:15px;margin-bottom:4px;font-family:var(--display)}
+.notebox{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.notebox pre{white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;margin:0 0 8px}
+.copy,.printhep,#printpocket{border:1px solid var(--line-strong);background:var(--surface);border-radius:6px;padding:3px 10px;font-size:12.5px}
+.qblock{margin-top:18px;scroll-margin-top:70px}
+.qblock h3{font-size:19px;margin-bottom:8px}
+#pocket{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.pocketlist{font-size:14px}
+.hep{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;display:grid;gap:6px;scroll-margin-top:70px}
+.phg{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.phr{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:13.5px;padding:4px 0;border-top:1px solid var(--line)}
+.phr:first-of-type{border-top:0}
+.phr .copy{flex:none}
+details.oq{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gap);border-radius:8px;padding:8px 12px;margin-bottom:8px}
+details.oq summary{cursor:pointer;font-weight:600}
+details.oq p{margin-top:6px;font-size:14px}
+/* library */
+.libgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.libcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.libcard h3{font-size:17px;margin-bottom:6px}
+.libcard ul{list-style:none;padding:0}
+.libcard li{padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.libcard li:first-child{border-top:0}
+.libcard a{font-weight:600;text-decoration:none}
+.ldesc{display:block;font-size:12.5px;color:var(--ink-2)}
+.slib .rtag{font-size:10px;text-transform:uppercase}
+.slib{--c-cerv:#2f5d9a;--c-cerv-bg:#e3ecf8;--c-thor:#8a5a00;--c-thor-bg:#fdf3dc;--c-lumb:#1f6a4a;--c-lumb-bg:#dcefe4;--c-spine:#6b3fa0;--c-spine-bg:#efe6f8;--c-gen:#555;--c-gen-bg:#ececec}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .slib{--c-cerv:#9cc0f0;--c-cerv-bg:#1b2a3f;--c-thor:#f0c56a;--c-thor-bg:#2d2513;--c-lumb:#7fd0a3;--c-lumb-bg:#1d3427;--c-spine:#cfb1f2;--c-spine-bg:#2c2140;--c-gen:#bbb;--c-gen-bg:#2a2a2a}}
+:root[data-theme="dark"] .slib{--c-cerv:#9cc0f0;--c-cerv-bg:#1b2a3f;--c-thor:#f0c56a;--c-thor-bg:#2d2513;--c-lumb:#7fd0a3;--c-lumb-bg:#1d3427;--c-spine:#cfb1f2;--c-spine-bg:#2c2140;--c-gen:#bbb;--c-gen-bg:#2a2a2a}
+.r-cervical{color:var(--c-cerv);background:var(--c-cerv-bg)}.r-thoracic{color:var(--c-thor);background:var(--c-thor-bg)}.r-lumbar{color:var(--c-lumb);background:var(--c-lumb-bg)}.r-spine{color:var(--c-spine);background:var(--c-spine-bg)}.r-general{color:var(--c-gen);background:var(--c-gen-bg)}
+.rtag.this{background:var(--accent);color:var(--accent-ink)}
+.cur{font-weight:600}
+ol.refs{font-size:13px;padding-left:24px}
+ol.refs li{margin:4px 0}
+.foot{border-top:1px solid var(--line);margin-top:30px;padding-top:12px;font-size:13px;color:var(--ink-2);display:grid;gap:4px}
+/* sheet */
+#sheet{position:fixed;inset:0;z-index:50}
+.sbk{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.spanel{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:640px;max-height:82vh;overflow:auto;background:var(--bg);border-radius:16px 16px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+.shd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.shd button{border:1px solid var(--line-strong);background:var(--surface);border-radius:6px;padding:3px 10px}
+.slab{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--ink-2);margin:10px 0 4px}
+.flash{outline:3px solid var(--accent);outline-offset:3px;transition:outline-color .8s}
+/* search */
+.nomatch{display:none!important}
+@media (max-width:560px){.step,.sec,.txcard,.hep,.qblock,.ppanel{scroll-margin-top:106px}}
+/* print */
+@media print{.ctl,.searchrow,.ftools,#sheet,.rail,.copy,.printhep,#printpocket,.hidedet{display:none!important}body{background:#fff;color:#000}}
+body.pocketprint *{visibility:hidden}body.pocketprint #pocket,body.pocketprint #pocket *{visibility:visible}body.pocketprint #pocket{position:absolute;left:0;top:0;width:100%}
+body.hepprint *{visibility:hidden}body.hepprint .printme,body.hepprint .printme *{visibility:visible}body.hepprint .printme{position:absolute;left:0;top:0;width:100%}
+body[data-path="all"] .pnote[data-p="all"],body[data-path="stiff"] .pnote[data-p="stiff"],body[data-path="rib"] .pnote[data-p="rib"],body[data-path="arm"] .pnote[data-p="arm"],body[data-path="posture"] .pnote[data-p="posture"],body[data-path="serious"] .pnote[data-p="serious"]{display:block}body[data-visit="eval"][data-path="stiff"] .focus[data-p="stiff"],body[data-visit="eval"][data-path="rib"] .focus[data-p="rib"],body[data-visit="eval"][data-path="arm"] .focus[data-p="arm"],body[data-visit="eval"][data-path="posture"] .focus[data-p="posture"],body[data-visit="eval"][data-path="serious"] .focus[data-p="serious"]{display:block}.limbic-back{font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap}
+@media print{.limbic-back{display:none!important}}
+.in-limbic .limbic-back{display:none}
+</style><script>if (window.top !== window.self) document.documentElement.classList.add("in-limbic");</script>
+</head><body data-visit="eval" data-path="all" data-view="steps"><div class="wrap">
+<header class="mast"><p class="eyebrow">Orthopaedic physical therapy · Thoracic spine and rib cage</p><h1>Thoracic Spine Playbook</h1>
+<p class="lede">Eval and follow-up flow for mid-back, rib and thoracic outlet problems: screen the viscera, examine, classify, treat.</p>
+<p class="byline">Jonathan Vicencio, SPT · Updated Dec 4, 2026</p>
+<a class="sgcard" href="https://claude.ai/artifact/98J1wCfdocF1C6rmLWg58A" target="_blank" rel="noopener"><span class="eyebrow">For students in class</span><b>Thoracic Spine · Study Guide</b><span>Key points, cases, quizzes and practical prep →</span></a>
+<p class="howto">Pick the visit and the presentation, then work down the steps. ☰ Jump to gets you anywhere; the blue Full detail bar opens tables and figures.</p></header>
+<div class="ctl" id="ctl"><a class="limbic-back" href="/student/playbooks" title="Back to Limbic Playbooks">&larr; Limbic</a><div class="seg" role="group" aria-label="Visit"><button data-visit="eval" type="button">Initial eval</button><button data-visit="fu" type="button">Follow-up</button></div>
+<div class="prog"><button id="prev" type="button" aria-label="Previous step">←</button><span id="progtxt">Initial eval</span><button id="next" type="button" aria-label="Next step">→</button></div>
+<button id="jumpbtn" type="button">☰ Jump to</button></div>
+<div class="searchrow"><input id="q" type="search" placeholder="Search tests, signs, treatments…" aria-label="Search the playbook"></div>
+<main id="main">
+<section id="flow" class="sec"><div class="sechead"><h2>Visit flow</h2><p class="fmeta"><span id="fmeta"></span> <span class="lab">general</span></p></div>
+<div class="ftools"><label class="psel"><span>Presentation</span><select id="path"><option value="all">All steps</option><option value="stiff">Mid-back pain, stiff</option><option value="rib">Rib or breathing pain</option><option value="arm">Arm symptoms with elevation</option><option value="posture">Postural / movement pain</option><option value="serious">Possible visceral or serious cause</option></select></label>
+<div class="seg sm" role="group" aria-label="View"><button data-view="steps" type="button">Steps</button><button data-view="pos" type="button">By position</button></div>
+<button id="expall" type="button" class="obtn">Expand all</button></div>
+<div class="pnotes"><p class="pnote" data-p="all">Every eval step is shown.</p><p class="pnote" data-p="stiff">Find the hypomobile, symptomatic level and clear thrust contraindications.<sup class="cite"><a href="#ref-1">1</a></sup></p><p class="pnote" data-p="rib">Check rib angles, costotransverse and sternocostal joints, and breathing quality.<sup class="cite"><a href="#ref-1">1</a></sup></p><p class="pnote" data-p="arm">98% of TOS is neurogenic: run the CPR items and treat it as double crush.<sup class="cite"><a href="#ref-2">2</a></sup></p><p class="pnote" data-p="posture">Name the movement syndrome: flexion, flexion-rotation or extension-rotation.<sup class="cite"><a href="#ref-3">3</a></sup></p><p class="pnote" data-p="serious">Primary thoracic pain is uncommon: suspect non-mechanical causes. Screen, observe, document, refer.<sup class="cite"><a href="#ref-4">4</a></sup></p></div>
+<div id="posview" hidden><p class="small">Grouped by patient position so you change position as few times as possible. Order is an <span class="lab">example</span>.</p><div class="posgrid"><div class="posgrp"><h4>Seated</h4><ul><li data-step="e1" data-v="eval"><a href="#s-e1">Interview, visceral and serious screen</a> <span class="stag" data-for="e1">Step</span></li><li data-step="e3" data-v="eval"><a href="#s-e3">Visual breathing, rib mobility by hand</a> <span class="stag" data-for="e3">Step</span></li><li data-step="e4" data-v="eval"><a href="#s-e4">AROM flex/ext/rot/SB with overpressure</a> <span class="stag" data-for="e4">Step</span></li><li data-step="e7" data-v="eval"><a href="#s-e7">Roos, supraclavicular pressure, CRLF, Adson, hyperabduction</a> <span class="stag" data-for="e7">Step</span></li><li data-step="f1" data-v="fu"><a href="#s-f1">Check in</a> <span class="stag" data-for="f1">Step</span></li><li data-step="f2" data-v="fu"><a href="#s-f2">Re-test AROM, breathing, Roos</a> <span class="stag" data-for="f2">Step</span></li><li data-step="f3" data-v="fu"><a href="#s-f3">Decide</a> <span class="stag" data-for="f3">Step</span></li><li data-step="b1" data-v="both"><a href="#s-b1">SNAG, posterior rib MET</a> <span class="stag" data-for="b1">Step</span></li></ul></div><div class="posgrp"><h4>Standing</h4><ul><li data-step="e2" data-v="eval"><a href="#s-e2">Posture, Adam's test</a> <span class="stag" data-for="e2">Step</span></li><li data-step="e5" data-v="eval"><a href="#s-e5">Unilateral arm raise, forward bend</a> <span class="stag" data-for="e5">Step</span></li><li data-step="e7" data-v="eval"><a href="#s-e7">Costoclavicular test</a> <span class="stag" data-for="e7">Step</span></li></ul></div><div class="posgrp"><h4>Quadruped</h4><ul><li data-step="e2" data-v="eval"><a href="#s-e2">Can they correct thoracic position? Cat/camel</a> <span class="stag" data-for="e2">Step</span></li><li data-step="e5" data-v="eval"><a href="#s-e5">Rock back + arm lift, lower trap with rotation</a> <span class="stag" data-for="e5">Step</span></li></ul></div><div class="posgrp"><h4>Supine</h4><ul><li data-step="e3" data-v="eval"><a href="#s-e3">Diaphragm assessment, hook-lying</a> <span class="stag" data-for="e3">Step</span></li><li data-step="e5" data-v="eval"><a href="#s-e5">EO level 1A</a> <span class="stag" data-for="e5">Step</span></li><li data-step="e6" data-v="eval"><a href="#s-e6">Sternocostal / costochondral AP</a> <span class="stag" data-for="e6">Step</span></li><li data-step="e7" data-v="eval"><a href="#s-e7">1st rib spring test</a> <span class="stag" data-for="e7">Step</span></li><li data-step="b1" data-v="both"><a href="#s-b1">Flexion thrust, anterior rib MET</a> <span class="stag" data-for="b1">Step</span></li></ul></div><div class="posgrp"><h4>Prone</h4><ul><li data-step="e6" data-v="eval"><a href="#s-e6">Central PA, unilateral PA, rib angles, costotransverse</a> <span class="stag" data-for="e6">Step</span></li><li data-step="f2" data-v="fu"><a href="#s-f2">Re-test PA</a> <span class="stag" data-for="f2">Step</span></li><li data-step="b1" data-v="both"><a href="#s-b1">PA mobilization, prone extension thrust</a> <span class="stag" data-for="b1">Step</span></li></ul></div><div class="posgrp"><h4>Back to seated</h4><ul><li data-step="b2" data-v="both"><a href="#s-b2">Re-test, education</a> <span class="stag" data-for="b2">Step</span></li><li data-step="b3" data-v="both"><a href="#s-b3">Document</a> <span class="stag" data-for="b3">Step</span></li></ul></div></div></div>
+<div class="sgrid" id="sgrid"><nav class="rail" aria-label="Steps"><ol id="rail"></ol></nav><div class="steps"><article class="step" id="s-e1" data-id="e1" data-v="eval" data-tme="10" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Subjective and visceral screen</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Primary thoracic pain is uncommon, so rule out visceral and serious causes first.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">10</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="focus" data-p="serious"><b>For this presentation</b> No clear aggravating movement or easing position → think visceral.<sup class="cite"><a href="#ref-4">4</a></sup></div>
+<div class="focus" data-p="arm"><b>For this presentation</b> Ask about elevation, carrying bags/backpacks, and which fingers tingle.<sup class="cite"><a href="#ref-2">2</a></sup></div>
+<div class="focus" data-p="rib"><b>For this presentation</b> Pain with breathing? Any fever, cough or recent trauma?<sup class="cite"><a href="#ref-4">4</a></sup> <span class="lab">inference</span></div>
+<div class="do"><h4>Do</h4><ul><li>Mechanical? Movements that worsen and positions that ease, reproducible on exam<sup class="cite"><a href="#ref-4">4</a></sup></li><li>Visceral: aortic dissection, cardiac, peptic ulcer, gallbladder, kidney<sup class="cite"><a href="#ref-4">4</a></sup></li><li>Serious: infection, neoplasm, inflammatory (AS), fracture<sup class="cite"><a href="#ref-4">4</a></sup></li><li>Function, aggravating postures, breathing complaints<sup class="cite"><a href="#ref-1">1</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Mechanical:</b> “Is there a position that eases it and a movement that brings it on?”</p><p><b>Meals:</b> “Does eating change the pain?”</p><p class="more">1 more cue in Full detail</p></div>
+<div class="miss"><b>Commonly missed</b> Treating mid-back pain that has no mechanical behavior.</div>
+<div class="stopbox"><b>Stop and refer</b> Sudden unrelenting chest pain to the back, cardiac signs, fever with elevated vitals, or cancer history with constant pain → refer.<sup class="cite"><a href="#ref-4">4</a></sup> <a href="#stop">All stop-and-refer lines</a></div>
+<div class="decide"><b>Decide</b><ul><li>Visceral or serious signs → <a href="#stop">Stop and refer</a></li><li>Arm symptoms → <a href="#s-e7">Step: TOS and first rib</a></li><li>Breathing pain → <a href="#s-e3">Step: Breathing and rib cage mobility</a></li></ul></div>
+<p class="golinks"><a class="go" href="https://claude.ai/artifact/98J1wCfdocF1C6rmLWg58A#key" target="_blank" rel="noopener">STUDY GUIDE · Key points</a><a class="go" href="https://claude.ai/artifact/98J1wCfdocF1C6rmLWg58A#confused" target="_blank" rel="noopener">STUDY GUIDE · Common confusions</a></p>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">1 table · patient cues</span><span class="chev">›</span></summary><div class="detin"><div class="say full"><h4>All patient cues <span class="lab">example</span></h4><p><b>Mechanical:</b> “Is there a position that eases it and a movement that brings it on?”</p><p><b>Meals:</b> “Does eating change the pain?”</p><p><b>Morning:</b> “How long are you stiff in the morning, and does exercise or rest help more?”</p></div><div class="tbl-wrap"><table><thead><tr><th>Cause</th><th>Clues</th></tr></thead><tbody>
+<tr><td>Dissecting aortic aneurysm</td><td data-label="Clues">Chest pain to the back, sudden, unrelenting, not eased by position<sup class="cite"><a href="#ref-4">4</a></sup></td></tr>
+<tr><td>Myocardial ischemia</td><td data-label="Clues">CAD risk, anterior chest pain, heaviness, nausea<sup class="cite"><a href="#ref-4">4</a></sup></td></tr>
+<tr><td>Peptic ulcer</td><td data-label="Clues">Boring epigastric to mid-T/S pain, linked to eating, heavy NSAID use<sup class="cite"><a href="#ref-4">4</a></sup></td></tr>
+<tr><td>Cholecystitis</td><td data-label="Clues">RUQ and infrascapular pain, fever, nausea, 1–2 h after a heavy meal<sup class="cite"><a href="#ref-4">4</a></sup></td></tr>
+<tr><td>Kidney infection / stones</td><td data-label="Clues">Costovertebral or flank pain, fever, nausea; colic to groin<sup class="cite"><a href="#ref-4">4</a></sup></td></tr>
+<tr><td>Infection</td><td data-label="Clues">Fever; elevated BP, HR, RR<sup class="cite"><a href="#ref-4">4</a></sup></td></tr>
+<tr><td>Neoplasm</td><td data-label="Clues">&gt;50 with cancer history (breast, lung, colon); constant pain, no relief with bed rest; weight loss<sup class="cite"><a href="#ref-4">4</a></sup></td></tr>
+<tr><td>Ankylosing spondylitis</td><td data-label="Clues">Morning stiffness &gt;30 min, better with exercise not rest, waking in second half of night, alternating buttock pain; chest expansion &lt;2.5 cm<sup class="cite"><a href="#ref-4">4</a>,<a href="#ref-5">5</a></sup></td></tr>
+<tr><td>Vertebral fracture</td><td data-label="Clues">Trauma, or osteoporosis risk &gt;60; sudden sharp pain, worse standing, eased supine, spinous process tender, height loss<sup class="cite"><a href="#ref-4">4</a></sup></td></tr>
+</tbody></table></div><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e2" data-id="e2" data-v="eval" data-tme="5" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Posture and structural observation</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">See the curve, whether it's fixed, and the rib cage shape.</p>
+<p class="meta2"><span class="pos">Standing → quadruped</span> · ≈<span class="tm">5</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="focus" data-p="posture"><b>For this presentation</b> Fixed or correctable? Check against the wall, supine or quadruped.<sup class="cite"><a href="#ref-1">1</a></sup></div>
+<div class="focus" data-p="serious"><b>For this presentation</b> Kyphosis/dowager's hump and height loss suggest compression fractures.<sup class="cite"><a href="#ref-4">4</a></sup></div>
+<div class="do"><h4>Do</h4><ul><li>Kypholordotic, flat/reversed, scoliosis, sway back; TL junction<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Adam's forward bend: hump = structural<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-6">6</a></sup></li><li>Rib cage: lower border flush, subcostal angle ≈90°, rib flaring<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-3">3</a></sup></li><li>Scapular position, winging, forward head<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Adam&#x27;s:</b> “Bend forward and let your arms hang.”</p></div>
+<div class="miss"><b>Commonly missed</b> Forcing extension in a fixed kyphosis; it just moves stress to the neck and low back.</div>
+<div class="decide"><b>Decide</b><ul><li>Structural curve / fixed kyphosis → <a href="#tx-flex">Treatment: Thoracic flexion syndrome</a></li><li>Rib flaring → <a href="#s-e3">Step: Breathing and rib cage mobility</a></li></ul></div>
+<p class="golinks"><a class="go" href="https://claude.ai/artifact/98J1wCfdocF1C6rmLWg58A#numbers" target="_blank" rel="noopener">STUDY GUIDE · Key numbers</a></p>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">2 notes</span><span class="chev">›</span></summary><div class="detin"><div class="callout">Functional curve: muscle imbalance, no hump on forward flexion. Structural: fixed osseous curve, hump on forward flexion.<sup class="cite"><a href="#ref-6">6</a></sup></div>
+<div class="callout">Three units: CT–T4 acts like the C/S; mid T/S is stable, influenced by ribs (tends extended); lower T/S acts like the L/S (tends flexed).<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-4">4</a></sup></div><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e3" data-id="e3" data-v="eval" data-tme="6" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Breathing and rib cage mobility</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Check breathing pattern and rib expansion, which drive thoracic, neck and TOS symptoms.</p>
+<p class="meta2"><span class="pos">Seated / supine</span> · ≈<span class="tm">6</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="focus" data-p="rib"><b>For this presentation</b> Compare sides at upper, mid and lower ribs with your thumbs as guides.<sup class="cite"><a href="#ref-1">1</a></sup></div>
+<div class="focus" data-p="arm"><b>For this presentation</b> Limited upper-rib expansion overworks scalenes and pec minor.<sup class="cite"><a href="#ref-4">4</a></sup></div>
+<div class="do"><h4>Do</h4><ul><li>Visual: diaphragmatic vs accessory, thoracic extension, rib flaring, mouth breathing<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-4">4</a></sup></li><li>Hands on upper (manubrium), mid (xiphoid), lower (T10) ribs: deep breath, symmetry<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Tape: axillary 3–5 cm, xiphoid 5–7 cm, subcostal 7–9 cm<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Supine hook-lying 3-point contact: abdomen → lower ribs → minimal upper chest<sup class="cite"><a href="#ref-1">1</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Breath:</b> “Take a slow deep breath in through your nose, then relax.”</p></div>
+<div class="miss"><b>Commonly missed</b> Skipping the safety checklist before breathing drills.</div>
+<div class="stopbox"><b>Stop and refer</b> Breathing drills: screen for uncontrolled hypertension/arrhythmia, recent thoracic/abdominal surgery, active respiratory infection, syncope/panic, pregnancy (no breath-holds).<sup class="cite"><a href="#ref-1">1</a></sup> <a href="#stop">All stop-and-refer lines</a></div>
+<div class="decide"><b>Decide</b><ul><li>Faulty pattern → <a href="#tx-breath">Treatment: Faulty breathing pattern / limited rib expansion</a></li><li>Painful asymmetric rib → <a href="#s-e6">Step: Joint play: spine and ribs</a></li><li>Expansion &lt;2.5 cm at nipple line → <a href="#stop">Stop and refer</a></li></ul></div>
+<p class="golinks"><a class="go" href="https://claude.ai/artifact/98J1wCfdocF1C6rmLWg58A#skills" target="_blank" rel="noopener">STUDY GUIDE · Practical skills</a></p>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">1 figure · 1 note</span><span class="chev">›</span></summary><div class="detin"><div class="callout">Rib mechanics: upper ribs (T1–6) pump handle (AP); middle ribs (T7–10) bucket handle (lateral); lower ribs (T11–12) caliper.<sup class="cite"><a href="#ref-4">4</a></sup></div><details class="fig"><summary>Figure: Rib mechanics by level</summary><figure><svg viewBox="0 0 360 120" role="img" aria-label="Rib mechanics" style="width:100%;height:auto"><g font-family="ui-monospace,Menlo,monospace" font-size="10" fill="currentColor">
+<rect x="10" y="14" width="105" height="92" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="18" y="34">T1–6</text><text x="18" y="54">Pump handle</text><text x="18" y="74">front-back</text><path d="M30 92 q30 -16 60 0" fill="none" stroke="currentColor"/>
+<rect x="127" y="14" width="105" height="92" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="135" y="34">T7–10</text><text x="135" y="54">Bucket handle</text><text x="135" y="74">side-to-side</text><path d="M150 92 q30 10 60 0" fill="none" stroke="currentColor"/>
+<rect x="244" y="14" width="105" height="92" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="252" y="34">T11–12</text><text x="252" y="54">Caliper</text><text x="252" y="74">lateral</text><path d="M266 92 l30 0 m0 0 l30 0" fill="none" stroke="currentColor"/>
+</g></svg><figcaption>Rib mechanics by level. Original schematic.<sup class="cite"><a href="#ref-4">4</a></sup></figcaption></figure></details><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e4" data-id="e4" data-v="eval" data-tme="5" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>AROM with overpressure</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Find painful or limited directions; add overpressure only if pain-free.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">5</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="do"><h4>Do</h4><ul><li>Flexion: hands behind neck, elbows toward belly button<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Extension: elbows toward ceiling<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Rotation: arms crossed; block the thigh when adding overpressure<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Side bend: elbow toward hip; then 3 successively deeper overpressures if no symptoms<sup class="cite"><a href="#ref-1">1</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Flexion:</b> “Bring your elbows toward your belly button.”</p><p><b>Extension:</b> “Bring your elbows toward the ceiling.”</p><p class="more">1 more cue in Full detail</p></div>
+<div class="miss"><b>Commonly missed</b> Letting the lumbar spine and legs rotate during rotation overpressure.</div>
+<div class="decide"><b>Decide</b><ul><li>Limited + painful → <a href="#s-e6">Step: Joint play: spine and ribs</a></li><li>Asymmetric rotation → <a href="#s-e5">Step: Movement system tests</a></li></ul></div>
+<p class="golinks"><a class="go" href="https://claude.ai/artifact/98J1wCfdocF1C6rmLWg58A#skills" target="_blank" rel="noopener">STUDY GUIDE · Practical skills</a></p>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">patient cues</span><span class="chev">›</span></summary><div class="detin"><div class="say full"><h4>All patient cues <span class="lab">example</span></h4><p><b>Flexion:</b> “Bring your elbows toward your belly button.”</p><p><b>Extension:</b> “Bring your elbows toward the ceiling.”</p><p><b>Rotation:</b> “Turn as far as you can this way.”</p></div><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e5" data-id="e5" data-v="eval" data-tme="5" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Movement system tests</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Name the movement syndrome driving the pain.</p>
+<p class="meta2"><span class="pos">Standing / quadruped</span> · ≈<span class="tm">5</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="focus" data-p="posture"><b>For this presentation</b> Unilateral arm raise, quadruped, forward bend asymmetry and holding the rib cage still sort the syndromes.<sup class="cite"><a href="#ref-3">3</a></sup></div>
+<div class="do"><h4>Do</h4><ul><li>Unilateral arm elevation; forward bend asymmetry<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Quadruped: structural alignment, relief with position; rock back + arm lift<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Lower trap with rib cage rotation; hold the rib cage still and re-ask<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Muscle length asymmetry: lats, rhomboids, traps; EO at level 1A<sup class="cite"><a href="#ref-3">3</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Arm raise:</b> “Raise one arm overhead slowly.”</p><p><b>Hold:</b> “I'll hold your ribs still; try that again.”</p></div>
+<div class="miss"><b>Commonly missed</b> Strengthening trunk extensors in an extension-rotation patient.</div>
+<div class="decide"><b>Decide</b><ul><li>Excess kyphosis, short RA → <a href="#tx-flex">Treatment: Thoracic flexion syndrome</a></li><li>Rotation one way, pain at site → <a href="#tx-rot">Treatment: Thoracic flexion-rotation syndrome</a></li><li>Pain holding upright, relieved by slumping → <a href="#tx-extrot">Treatment: Thoracic extension-rotation syndrome</a></li></ul></div>
+<p class="golinks"><a class="go" href="https://claude.ai/artifact/98J1wCfdocF1C6rmLWg58A#theories" target="_blank" rel="noopener">STUDY GUIDE · Theories / frameworks</a></p>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e6" data-id="e6" data-v="eval" data-tme="6" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Joint play: spine and ribs</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Find the symptomatic level and whether it's hypo- or hypermobile.</p>
+<p class="meta2"><span class="pos">Prone / supine</span> · ≈<span class="tm">6</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="do"><h4>Do</h4><ul><li>Central PA (T7–10): R1 → R2, pisiform contact<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-7">7</a></sup></li><li>Unilateral PA (≈1 inch lateral to SP; T2–5)<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-7">7</a></sup></li><li>Rib angle and costotransverse PA, arm off table (ribs 3–6)<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-7">7</a></sup></li><li>Supine: sternocostal and costochondral AP with towel roll<sup class="cite"><a href="#ref-1">1</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Consent:</b> “I'd like to check your ribs where they meet the spine. Is that OK?”</p></div>
+<div class="miss"><b>Commonly missed</b> Not asking consent before rib and sternum contact.</div>
+<div class="decide"><b>Decide</b><ul><li>Hypomobile, symptomatic → <a href="#tx-mob">Treatment: Thoracic mobility deficit</a></li><li>Painful rib → <a href="#tx-rib">Treatment: Rib dysfunction</a></li></ul></div>
+<p class="golinks"><a class="go" href="https://claude.ai/artifact/98J1wCfdocF1C6rmLWg58A#skills" target="_blank" rel="noopener">STUDY GUIDE · Practical skills</a></p>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">1 note</span><span class="chev">›</span></summary><div class="detin"><div class="callout">Landmarks: costovertebral ≈2 fingers out, costotransverse ≈3 fingers out; superior scapular angle ≈2nd rib, inferior angle ≈7th rib; manubriosternal joint = 2nd rib, xiphisternal = 6th rib.<sup class="cite"><a href="#ref-4">4</a></sup></div><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e7" data-id="e7" data-v="eval" data-tme="8" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>TOS and first rib</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Decide neurogenic vs vascular TOS and find the entrapment sites.</p>
+<p class="meta2"><span class="pos">Seated / supine</span> · ≈<span class="tm">8</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="focus" data-p="arm"><b>For this presentation</b> Score the CPR: elevation aggravates, C8–T1 paresthesia, Roos, supraclavicular tenderness.<sup class="cite"><a href="#ref-2">2</a></sup></div>
+<div class="do"><h4>Do</h4><ul><li>Roos (EAST): 90/90, open-close fists 1 min<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Supraclavicular pressure 30 s; sustained pressure at any site<sup class="cite"><a href="#ref-2">2</a></sup></li><li>ULTT ulnar bias; passive scapular positioning<sup class="cite"><a href="#ref-2">2</a></sup></li><li>1st rib: CRLF test (seated), spring test (supine); vascular: costoclavicular, hyperabduction, Adson<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-7">7</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Roos:</b> “Arms up like a goalpost; open and close your hands quickly for a minute.”</p></div>
+<div class="miss"><b>Commonly missed</b> Calling TOS from a pulse change; pulse changes occur in many people without symptoms.</div>
+<div class="stopbox"><b>Stop and refer</b> Vascular signs (ischemia, cold hand, reduced pulse, swelling, heaviness) → refer.<sup class="cite"><a href="#ref-2">2</a></sup> <span class="lab">inference</span> <a href="#stop">All stop-and-refer lines</a></div>
+<div class="decide"><b>Decide</b><ul><li>CPR items positive → <a href="#tx-ntos">Treatment: Neurogenic thoracic outlet syndrome</a></li><li>Vascular signs → <a href="#stop">Stop and refer</a></li></ul></div>
+<p class="golinks"><a class="go" href="https://claude.ai/artifact/98J1wCfdocF1C6rmLWg58A#skills" target="_blank" rel="noopener">STUDY GUIDE · Practical skills</a></p>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">1 table · 1 figure · 1 note</span><span class="chev">›</span></summary><div class="detin"><div class="tbl-wrap"><table><thead><tr><th>Site</th><th>Test</th><th>Contributors</th></tr></thead><tbody>
+<tr><td>Interscalene triangle</td><td data-label="Test">Adson, supraclavicular pressure</td><td data-label="Contributors">Scalene hypertrophy, breathing disorder, depressed shoulder girdle<sup class="cite"><a href="#ref-2">2</a></sup></td></tr>
+<tr><td>Costoclavicular space</td><td data-label="Test">Costoclavicular test</td><td data-label="Contributors">Depressed clavicle (short lats/subclavius), elevated 1st rib<sup class="cite"><a href="#ref-2">2</a></sup></td></tr>
+<tr><td>Retropectoralis minor</td><td data-label="Test">Hyperabduction</td><td data-label="Contributors">Anterior scapular tilt, short pec minor<sup class="cite"><a href="#ref-2">2</a></sup></td></tr>
+</tbody></table></div>
+<div class="callout">Roos: Sp 100, Sn 82. CRLF: firm/hard end-feel or less range = elevated/hypomobile 1st rib (highly reliable). Symptom change with scapular positioning argues for neurogenic TOS.<sup class="cite"><a href="#ref-2">2</a></sup></div><details class="fig"><summary>Figure: Three thoracic outlet entrapment sites</summary><figure><svg viewBox="0 0 360 130" role="img" aria-label="TOS sites" style="width:100%;height:auto"><g font-family="ui-monospace,Menlo,monospace" font-size="10" fill="currentColor">
+<path d="M20 100 C90 30, 200 30, 340 70" fill="none" stroke="var(--accent)" stroke-width="3"/><text x="250" y="52">brachial plexus</text>
+<circle cx="70" cy="66" r="9" fill="var(--gap-bg)" stroke="var(--gap)"/><text x="40" y="100">1 Interscalene</text>
+<circle cx="160" cy="44" r="9" fill="var(--gap-bg)" stroke="var(--gap)"/><text x="122" y="20">2 Costoclavicular</text>
+<circle cx="245" cy="48" r="9" fill="var(--gap-bg)" stroke="var(--gap)"/><text x="200" y="100">3 Retropectoralis minor</text>
+</g></svg><figcaption>Three thoracic outlet entrapment sites. Original schematic.<sup class="cite"><a href="#ref-2">2</a></sup></figcaption></figure></details><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article>
+<article class="step" id="s-f1" data-id="f1" data-v="fu" data-tme="" data-tmf="5" data-s>
+<header class="sh"><span class="num">00</span><h3>Check in</h3><span class="vtag">FOLLOW-UP</span></header>
+<p class="why">Find what changed and any new red flags.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">5</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>Symptoms vs last visit; breathing and posture habits<sup class="cite"><a href="#ref-1">1</a></sup></li><li>New visceral or systemic signs<sup class="cite"><a href="#ref-4">4</a></sup></li><li>HEP done? <span class="lab">general</span></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Change:</b> “What's different since last time?”</p></div>
+<div class="decide stages"><b>By visit <span class="lab">general</span></b><ul><li><b>Visits 2–3:</b> Re-test the key sign; check breathing and posture habits.</li><li><b>Visits 4–6:</b> Progress one ladder rung if no flare.</li><li><b>Re-eval point:</b> Re-measure everything from the eval.</li><li><b>Not improving:</b> Re-screen visceral and serious causes, re-classify, refer.</li></ul></div>
+<div class="miss"><b>Commonly missed</b> Not re-screening when pain stops behaving mechanically.</div>
+<div class="decide"><b>Decide</b><ul><li>New red flags → <a href="#stop">Stop and refer</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-f2" data-id="f2" data-v="fu" data-tme="" data-tmf="6" data-s>
+<header class="sh"><span class="num">00</span><h3>Re-test key signs</h3><span class="vtag">FOLLOW-UP</span></header>
+<p class="why">Re-measure the defining sign.</p>
+<p class="meta2"><span class="pos">Seated / prone</span> · ≈<span class="tm">6</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>AROM and the symptomatic PA level<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Rib expansion / breathing quality<sup class="cite"><a href="#ref-1">1</a></sup></li><li>TOS provocation (Roos, pressure)<sup class="cite"><a href="#ref-2">2</a></sup></li></ul></div>
+<div class="miss"><b>Commonly missed</b> Re-testing breathing in a different position than the eval.</div>
+<div class="decide"><b>Decide</b><ul><li>Better → <a href="#s-f3">Step: Decide</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-f3" data-id="f3" data-v="fu" data-tme="" data-tmf="2" data-s>
+<header class="sh"><span class="num">00</span><h3>Decide</h3><span class="vtag">FOLLOW-UP</span></header>
+<p class="why">Progress, hold, change or refer.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">2</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>Better → one ladder rung <span class="lab">inference</span></li><li>Same → check dose and habits <span class="lab">general</span></li><li>Worse → re-screen, refer <span class="lab">general</span></li></ul></div>
+<div class="miss"><b>Commonly missed</b> Adding thrust when the pattern is extension-rotation control.</div>
+<div class="decide"><b>Decide</b><ul><li>Progress → <a href="#ladders">Progression ladders</a></li><li>Re-classify → <a href="#classify">Classify and treat</a></li><li>Refer → <a href="#stop">Stop and refer</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-b1" data-id="b1" data-v="both" data-tme="8" data-tmf="25" data-s>
+<header class="sh"><span class="num">00</span><h3>Classify and treat</h3><span class="vtag">BOTH VISITS</span></header>
+<p class="why">Match findings to a pattern and give its treatment.</p>
+<p class="meta2"><span class="pos">Varies</span> · ≈<span class="tm">8</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>Confirm it is mechanical<sup class="cite"><a href="#ref-4">4</a></sup></li><li>Clear thrust contraindications before Gr 5<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Follow mobilization with exercise to keep the gain<sup class="cite"><a href="#ref-1">1</a></sup></li></ul></div>
+<div class="miss"><b>Commonly missed</b> Mobilizing into extension in an extension-rotation syndrome.</div>
+<div class="stopbox"><b>Stop and refer</b> Thrust contraindications: see Stop and refer.<sup class="cite"><a href="#ref-1">1</a></sup> <a href="#stop">All stop-and-refer lines</a></div>
+<div class="decide"><b>Decide</b><ul><li>Not sure which fits → <a href="#classify">Classify and treat</a></li><li>Handout → <a href="#hep">Home program handouts</a></li></ul></div>
+<div class="pick"><h4>Pick the pattern</h4><div class="chips"><button class="pchip" data-pat="mob" aria-pressed="false">Thoracic mobility deficit</button><button class="pchip" data-pat="rib" aria-pressed="false">Rib dysfunction</button><button class="pchip" data-pat="breath" aria-pressed="false">Faulty breathing pattern / limited rib expansion</button><button class="pchip" data-pat="flex" aria-pressed="false">Thoracic flexion syndrome</button><button class="pchip" data-pat="rot" aria-pressed="false">Thoracic flexion-rotation syndrome</button><button class="pchip" data-pat="extrot" aria-pressed="false">Thoracic extension-rotation syndrome</button><button class="pchip" data-pat="ntos" aria-pressed="false">Neurogenic thoracic outlet syndrome</button></div><p class="likelynote">Outlined = likely for this presentation <span class="lab">inference</span></p><div class="ppanel" id="pp-mob" hidden><h5>Thoracic mobility deficit</h5><ul><li>Central / unilateral PA mobilization at the hypomobile level<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Extension/rotation SNAG<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Gr 5: prone extension or supine flexion thrust after clearing contraindications<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Thrust also helps neck pain and cervical radiculopathy<sup class="cite"><a href="#ref-8">8</a>,<a href="#ref-9">9</a></sup></li><li>Extension: Brettzel, then strengthen to hold extension and scapular posterior tilt<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Rotation: open book, sitting/½-kneeling rotation, dowel, wall rotation, quadruped extension-rotation<sup class="cite"><a href="#ref-1">1</a></sup></li></ul>
+<p><b>Tell them:</b> Your mid-back is stiff, so nearby areas work too hard. Moving it more takes load off them.<sup class="cite"><a href="#ref-4">4</a></sup></p><p class="lad"><b>Ladder:</b> Open book, quadruped rotation → <b>SNAG / mobilization + Brettzel</b> → Strengthen into extension-rotation against gravity <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-mob">Full card</a> · <a href="#hep-mob">Patient handout</a></p></div><div class="ppanel" id="pp-rib" hidden><h5>Rib dysfunction</h5><ul><li>Posterior rib: P→A isometric mobilization / MET with pec major (seated, horizontal abduction against resistance)<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Anterior rib: A→P isometric mobilization / MET with serratus anterior (supine, reach to ceiling)<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Rib angle PA mobilization<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Rib expansion: thoracic extension, open book, Brettzel, all-fours belly breathing<sup class="cite"><a href="#ref-1">1</a></sup></li></ul>
+<p><b>Tell them:</b> Your rib joint is sore, not damaged; breathing and arm movements will help it settle. <span class="lab">inference</span></p><p class="lad"><b>Ladder:</b> Isometric mobilization / MET → <b>Open book + breathing</b> → Brettzel, loaded rotation <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-rib">Full card</a> · <a href="#hep-rib">Patient handout</a></p></div><div class="ppanel" id="pp-breath" hidden><h5>Faulty breathing pattern / limited rib expansion</h5><ul><li>Supine 90/90 or hook-lying diaphragm cueing; lateral rib reach<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Side-lying costal fill 6–8 breaths/side<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Seated/standing stacked posture, 10 breaths lateral expansion<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Breathing options: 5 in/5 out, 4 in/6 out, or 5-5-8 box-minus<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Nose breathing, long exhale<sup class="cite"><a href="#ref-4">4</a></sup></li></ul>
+<p><b>Tell them:</b> Breathe through your nose, let the belly start, ribs widen, exhale longer than you inhale. Stop before strain.<sup class="cite"><a href="#ref-1">1</a></sup></p><p class="lad"><b>Ladder:</b> Supine 90/90 cueing → <b>Side-lying costal fill, seated stacked</b> → Breath with open book / child's pose, then activity <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-breath">Full card</a> · <a href="#hep-breath">Patient handout</a></p></div><div class="ppanel" id="pp-flex" hidden><h5>Thoracic flexion syndrome</h5><ul><li>Strengthen thoracic paraspinals without letting lumbar/cervical extensors dominate<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Correct rib outflare and EO weakness: on exhale pull ribs down and in; EO with lower abdominal level 1A<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Fixed kyphosis: don't force extension (shifts stress to L/S and C/S); lumbar support in sitting<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Deep breaths to unload the thoracic spine<sup class="cite"><a href="#ref-3">3</a></sup></li></ul>
+<p><b>Tell them:</b> We'll build your upper-back muscles and adjust how you sit, without forcing a shape your spine can't make.<sup class="cite"><a href="#ref-3">3</a></sup></p><p class="lad"><b>Ladder:</b> Breathing + EO activation → <b>Paraspinal strengthening</b> → Sustained postures in daily tasks <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-flex">Full card</a> · <a href="#hep-flex">Patient handout</a></p></div><div class="ppanel" id="pp-rot" hidden><h5>Thoracic flexion-rotation syndrome</h5><ul><li>Stop rotation in ADLs<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Lie with pillow under head, shoulder and upper back × 10 min; supine arms overhead with deep breath<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Quadruped to decrease compression; standing back against wall, lift chest<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Abdominals: less RA, obliques for rotation control; thoracic paraspinal control<sup class="cite"><a href="#ref-3">3</a></sup></li></ul>
+<p><b>Tell them:</b> Avoid repeatedly twisting to the sore side while we retrain how your trunk turns.<sup class="cite"><a href="#ref-3">3</a></sup></p><p class="lad"><b>Ladder:</b> Supported positions + breathing → <b>Quadruped / wall control</b> → Oblique and paraspinal control in tasks <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-rot">Full card</a> · <a href="#hep-rot">Patient handout</a></p></div><div class="ppanel" id="pp-extrot" hidden><h5>Thoracic extension-rotation syndrome</h5><ul><li>Prevent excessive extension-rotation; relax back into the chair<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Avoid strengthening trunk extensors; focus on abdominals<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Unilateral leg and arm exercises to recruit abdominals and counter rotation<sup class="cite"><a href="#ref-3">3</a></sup></li></ul>
+<p><b>Tell them:</b> You don't need to sit bolt upright; leaning back into the chair is good for you.<sup class="cite"><a href="#ref-3">3</a></sup></p><p class="lad"><b>Ladder:</b> Rib cage held still + breathing → <b>Unilateral arm/leg with abdominals</b> → Overhead tasks with control <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-extrot">Full card</a> · <a href="#hep-extrot">Patient handout</a></p></div><div class="ppanel" id="pp-ntos" hidden><h5>Neurogenic thoracic outlet syndrome</h5><ul><li>Treat every entrapment site (double crush)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>STM: pec minor, scalenes, subclavius<sup class="cite"><a href="#ref-2">2</a></sup></li><li>1st rib inferior glide<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Passive scapular positioning if symptoms at rest<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Lat length; serratus, upper trap, lower trap strength; thoracic extension<sup class="cite"><a href="#ref-2">2</a></sup></li></ul>
+<p><b>Tell them:</b> Several spots along the nerve add up; easing each one helps. Avoid heavy bags on that shoulder for now.<sup class="cite"><a href="#ref-2">2</a></sup></p><p class="lad"><b>Ladder:</b> STM + 1st rib glide + positioning → <b>Lat length, serratus/lower trap</b> → Overhead and carrying tasks <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-ntos">Full card</a> · <a href="#hep-ntos">Patient handout</a></p></div></div>
+<p class="golinks"><a class="go" href="https://claude.ai/artifact/98J1wCfdocF1C6rmLWg58A#theories" target="_blank" rel="noopener">STUDY GUIDE · Theories / frameworks</a></p>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">7 treatment cards</span><span class="chev">›</span></summary><div class="detin"><div class="txgrid"><div class="txcard" id="tx-mob" data-s><h5>Thoracic mobility deficit</h5><p class="small"><b>Fits:</b> Mid-back pain or stiffness with limited AROM; hypomobile, symptomatic segments on PA; often a stiff spring that overloads neck, low back, shoulder<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-4">4</a></sup></p><ul><li>Central / unilateral PA mobilization at the hypomobile level<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Extension/rotation SNAG<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Gr 5: prone extension or supine flexion thrust after clearing contraindications<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Thrust also helps neck pain and cervical radiculopathy<sup class="cite"><a href="#ref-8">8</a>,<a href="#ref-9">9</a></sup></li><li>Extension: Brettzel, then strengthen to hold extension and scapular posterior tilt<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Rotation: open book, sitting/½-kneeling rotation, dowel, wall rotation, quadruped extension-rotation<sup class="cite"><a href="#ref-1">1</a></sup></li></ul><p class="small"><b>Tell them:</b> Your mid-back is stiff, so nearby areas work too hard. Moving it more takes load off them.<sup class="cite"><a href="#ref-4">4</a></sup></p><p class="small"><a href="#hep-mob">Patient handout</a></p></div><div class="txcard" id="tx-rib" data-s><h5>Rib dysfunction</h5><p class="small"><b>Fits:</b> Rib or chest-wall pain with breathing or trunk motion; painful asymmetry at rib angle, costotransverse or sternocostal joints<sup class="cite"><a href="#ref-1">1</a></sup></p><ul><li>Posterior rib: P→A isometric mobilization / MET with pec major (seated, horizontal abduction against resistance)<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Anterior rib: A→P isometric mobilization / MET with serratus anterior (supine, reach to ceiling)<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Rib angle PA mobilization<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Rib expansion: thoracic extension, open book, Brettzel, all-fours belly breathing<sup class="cite"><a href="#ref-1">1</a></sup></li></ul><p class="small"><b>Tell them:</b> Your rib joint is sore, not damaged; breathing and arm movements will help it settle. <span class="lab">inference</span></p><p class="small"><a href="#hep-rib">Patient handout</a></p></div><div class="txcard" id="tx-breath" data-s><h5>Faulty breathing pattern / limited rib expansion</h5><p class="small"><b>Fits:</b> Upper-chest or mouth breathing, rib flaring, limited thoracic extension or upper-rib expansion; accessory muscles overactive<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-4">4</a></sup></p><ul><li>Supine 90/90 or hook-lying diaphragm cueing; lateral rib reach<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Side-lying costal fill 6–8 breaths/side<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Seated/standing stacked posture, 10 breaths lateral expansion<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Breathing options: 5 in/5 out, 4 in/6 out, or 5-5-8 box-minus<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Nose breathing, long exhale<sup class="cite"><a href="#ref-4">4</a></sup></li></ul><p class="small"><b>Tell them:</b> Breathe through your nose, let the belly start, ribs widen, exhale longer than you inhale. Stop before strain.<sup class="cite"><a href="#ref-1">1</a></sup></p><p class="small"><a href="#hep-breath">Patient handout</a></p></div><div class="txcard" id="tx-flex" data-s><h5>Thoracic flexion syndrome</h5><p class="small"><b>Fits:</b> Excessive kyphosis from habitual slouching (younger) or fixed posture/osteoporosis (older); long paraspinals, short rectus abdominis, pec minor, lats<sup class="cite"><a href="#ref-3">3</a></sup></p><ul><li>Strengthen thoracic paraspinals without letting lumbar/cervical extensors dominate<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Correct rib outflare and EO weakness: on exhale pull ribs down and in; EO with lower abdominal level 1A<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Fixed kyphosis: don't force extension (shifts stress to L/S and C/S); lumbar support in sitting<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Deep breaths to unload the thoracic spine<sup class="cite"><a href="#ref-3">3</a></sup></li></ul><p class="small"><b>Tell them:</b> We'll build your upper-back muscles and adjust how you sit, without forcing a shape your spine can't make.<sup class="cite"><a href="#ref-3">3</a></sup></p><p class="small"><a href="#hep-flex">Patient handout</a></p></div><div class="txcard" id="tx-rot" data-s><h5>Thoracic flexion-rotation syndrome</h5><p class="small"><b>Fits:</b> Thoracic pain that can radiate to ribs (numbness, burning); rotation greater one way; motion happens at the painful site; may hurt lying supine<sup class="cite"><a href="#ref-3">3</a></sup></p><ul><li>Stop rotation in ADLs<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Lie with pillow under head, shoulder and upper back × 10 min; supine arms overhead with deep breath<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Quadruped to decrease compression; standing back against wall, lift chest<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Abdominals: less RA, obliques for rotation control; thoracic paraspinal control<sup class="cite"><a href="#ref-3">3</a></sup></li></ul><p class="small"><b>Tell them:</b> Avoid repeatedly twisting to the sore side while we retrain how your trunk turns.<sup class="cite"><a href="#ref-3">3</a></sup></p><p class="small"><a href="#hep-rot">Patient handout</a></p></div><div class="txcard" id="tx-extrot" data-s><h5>Thoracic extension-rotation syndrome</h5><p class="small"><b>Fits:</b> Pain holding the thoracic spine straight, relieved by relaxing into flexion; flat/reversed curve, stiff neck, overhead work, pain with inhalation<sup class="cite"><a href="#ref-3">3</a></sup></p><ul><li>Prevent excessive extension-rotation; relax back into the chair<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Avoid strengthening trunk extensors; focus on abdominals<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Unilateral leg and arm exercises to recruit abdominals and counter rotation<sup class="cite"><a href="#ref-3">3</a></sup></li></ul><p class="small"><b>Tell them:</b> You don't need to sit bolt upright; leaning back into the chair is good for you.<sup class="cite"><a href="#ref-3">3</a></sup></p><p class="small"><a href="#hep-extrot">Patient handout</a></p></div><div class="txcard" id="tx-ntos" data-s><h5>Neurogenic thoracic outlet syndrome</h5><p class="small"><b>Fits:</b> Intermittent arm pain, N/T, heaviness, mostly C8–T1, worse with elevation or carrying; 98% of TOS<sup class="cite"><a href="#ref-2">2</a></sup></p><ul><li>Treat every entrapment site (double crush)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>STM: pec minor, scalenes, subclavius<sup class="cite"><a href="#ref-2">2</a></sup></li><li>1st rib inferior glide<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Passive scapular positioning if symptoms at rest<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Lat length; serratus, upper trap, lower trap strength; thoracic extension<sup class="cite"><a href="#ref-2">2</a></sup></li></ul><p class="small"><b>Tell them:</b> Several spots along the nerve add up; easing each one helps. Avoid heavy bags on that shoulder for now.<sup class="cite"><a href="#ref-2">2</a></sup></p><p class="small"><a href="#hep-ntos">Patient handout</a></p></div></div><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article>
+<article class="step" id="s-b2" data-id="b2" data-v="both" data-tme="4" data-tmf="5" data-s>
+<header class="sh"><span class="num">00</span><h3>Re-test and educate</h3><span class="vtag">BOTH VISITS</span></header>
+<p class="why">Show change and set habits.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">4</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>Re-test AROM or provocation<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Breathing: nose, long exhale<sup class="cite"><a href="#ref-4">4</a></sup></li><li>Posture/ADL changes for the syndrome<sup class="cite"><a href="#ref-3">3</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Breath:</b> “Nose quiet, lips together; exhale longer than you inhale.”</p></div>
+<div class="miss"><b>Commonly missed</b> Leaving out the daily-habit change that keeps provoking it.</div>
+<div class="decide"><b>Decide</b><ul><li>Handout → <a href="#hep">Home program handouts</a></li></ul></div>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">1 note</span><span class="chev">›</span></summary><div class="detin"><div class="callout">Hyperventilation patterns can amplify pain, raise anxiety and fatigue; prolonged stress makes upper-chest breathing a habit.<sup class="cite"><a href="#ref-4">4</a></sup></div><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article>
+<article class="step" id="s-b3" data-id="b3" data-v="both" data-tme="3" data-tmf="3" data-s>
+<header class="sh"><span class="num">00</span><h3>Document</h3><span class="vtag">BOTH VISITS</span></header>
+<p class="why">Record findings and goals measurably.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">3</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>Level, side, hypo/hyper, symptom reproduction<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Chest expansion values; TOS tests with position and time <span class="lab">general</span></li><li>Pattern + plan + goals <span class="lab">general</span></li></ul></div>
+<div class="miss"><b>Commonly missed</b> Writing “T/S stiff” without level or direction.</div>
+<div class="decide"><b>Decide</b><ul><li>Note skeleton → <a href="#note">Note skeleton</a></li><li>Phrase bank → <a href="#phrases">Note phrase bank</a></li></ul></div>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">1 table</span><span class="chev">›</span></summary><div class="detin"><div class="tbl-wrap"><table><thead><tr><th>Goal</th><th>Template</th><th>Example</th></tr></thead><tbody>
+<tr><td>Mobility</td><td data-label="Template">T/S rotation ___° symmetric in __ wk</td><td data-label="Example">Rotation to L equal to R, pain-free, 4 wk <span class="lab">example</span></td></tr>
+<tr><td>Breathing</td><td data-label="Template">Xiphoid expansion ___ cm</td><td data-label="Example">6 cm with diaphragm-led pattern <span class="lab">example</span></td></tr>
+<tr><td>Function</td><td data-label="Template">Pt will ___ for __ min without arm sx</td><td data-label="Example">Overhead shelving 15 min without N/T <span class="lab">example</span></td></tr>
+</tbody></table></div><p class="cap">Goal templates. <span class="lab">general</span></p><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article></div></div></section>
+<section id="classify" class="sec"><h2>Classify and treat</h2><p class="lede2">Mechanical pain should have movements that worsen it and positions that ease it, reproducible on exam. If not, think visceral.<sup class="cite"><a href="#ref-4">4</a></sup></p>
+<div class="tbl-wrap"><table><thead><tr><th>Pattern</th><th>Key findings</th><th>Matched treatment</th></tr></thead><tbody><tr data-s><td><a href="#tx-mob">Thoracic mobility deficit</a></td><td data-label="Key findings">Mid-back pain or stiffness with limited AROM; hypomobile, symptomatic segments on PA; often a stiff spring that overloads neck, low back, shoulder<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-4">4</a></sup><br><b>Confirm:</b> Central or unilateral PA reproduces symptoms with hypomobility compared with other levels<sup class="cite"><a href="#ref-1">1</a></sup></td><td data-label="Matched treatment"><ul><li>Central / unilateral PA mobilization at the hypomobile level<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Extension/rotation SNAG<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Gr 5: prone extension or supine flexion thrust after clearing contraindications<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Thrust also helps neck pain and cervical radiculopathy<sup class="cite"><a href="#ref-8">8</a>,<a href="#ref-9">9</a></sup></li><li>Extension: Brettzel, then strengthen to hold extension and scapular posterior tilt<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Rotation: open book, sitting/½-kneeling rotation, dowel, wall rotation, quadruped extension-rotation<sup class="cite"><a href="#ref-1">1</a></sup></li></ul><a href="#tx-mob">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-rib">Rib dysfunction</a></td><td data-label="Key findings">Rib or chest-wall pain with breathing or trunk motion; painful asymmetry at rib angle, costotransverse or sternocostal joints<sup class="cite"><a href="#ref-1">1</a></sup><br><b>Confirm:</b> Rib angle / costotransverse PA (prone) or sternocostal AP (supine) reproduces pain<sup class="cite"><a href="#ref-1">1</a></sup></td><td data-label="Matched treatment"><ul><li>Posterior rib: P→A isometric mobilization / MET with pec major (seated, horizontal abduction against resistance)<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Anterior rib: A→P isometric mobilization / MET with serratus anterior (supine, reach to ceiling)<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Rib angle PA mobilization<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Rib expansion: thoracic extension, open book, Brettzel, all-fours belly breathing<sup class="cite"><a href="#ref-1">1</a></sup></li></ul><a href="#tx-rib">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-breath">Faulty breathing pattern / limited rib expansion</a></td><td data-label="Key findings">Upper-chest or mouth breathing, rib flaring, limited thoracic extension or upper-rib expansion; accessory muscles overactive<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-4">4</a></sup><br><b>Confirm:</b> Visual quality + rib mobility by hand + tape measures; supine diaphragm sequence abdomen → lower ribs → minimal upper chest<sup class="cite"><a href="#ref-1">1</a></sup></td><td data-label="Matched treatment"><ul><li>Supine 90/90 or hook-lying diaphragm cueing; lateral rib reach<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Side-lying costal fill 6–8 breaths/side<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Seated/standing stacked posture, 10 breaths lateral expansion<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Breathing options: 5 in/5 out, 4 in/6 out, or 5-5-8 box-minus<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Nose breathing, long exhale<sup class="cite"><a href="#ref-4">4</a></sup></li></ul><a href="#tx-breath">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-flex">Thoracic flexion syndrome</a></td><td data-label="Key findings">Excessive kyphosis from habitual slouching (younger) or fixed posture/osteoporosis (older); long paraspinals, short rectus abdominis, pec minor, lats<sup class="cite"><a href="#ref-3">3</a></sup><br><b>Confirm:</b> Correctable vs fixed: check against wall, supine or quadruped<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-3">3</a></sup></td><td data-label="Matched treatment"><ul><li>Strengthen thoracic paraspinals without letting lumbar/cervical extensors dominate<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Correct rib outflare and EO weakness: on exhale pull ribs down and in; EO with lower abdominal level 1A<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Fixed kyphosis: don't force extension (shifts stress to L/S and C/S); lumbar support in sitting<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Deep breaths to unload the thoracic spine<sup class="cite"><a href="#ref-3">3</a></sup></li></ul><a href="#tx-flex">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-rot">Thoracic flexion-rotation syndrome</a></td><td data-label="Key findings">Thoracic pain that can radiate to ribs (numbness, burning); rotation greater one way; motion happens at the painful site; may hurt lying supine<sup class="cite"><a href="#ref-3">3</a></sup><br><b>Confirm:</b> Unilateral arm raise, quadruped alignment, forward bend asymmetry, lower trap with rib cage rotation<sup class="cite"><a href="#ref-3">3</a></sup></td><td data-label="Matched treatment"><ul><li>Stop rotation in ADLs<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Lie with pillow under head, shoulder and upper back × 10 min; supine arms overhead with deep breath<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Quadruped to decrease compression; standing back against wall, lift chest<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Abdominals: less RA, obliques for rotation control; thoracic paraspinal control<sup class="cite"><a href="#ref-3">3</a></sup></li></ul><a href="#tx-rot">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-extrot">Thoracic extension-rotation syndrome</a></td><td data-label="Key findings">Pain holding the thoracic spine straight, relieved by relaxing into flexion; flat/reversed curve, stiff neck, overhead work, pain with inhalation<sup class="cite"><a href="#ref-3">3</a></sup><br><b>Confirm:</b> Holding the rib cage still decreases thoracic/rib pain; rock back and arm lift show extension/rotation<sup class="cite"><a href="#ref-3">3</a></sup></td><td data-label="Matched treatment"><ul><li>Prevent excessive extension-rotation; relax back into the chair<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Avoid strengthening trunk extensors; focus on abdominals<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Unilateral leg and arm exercises to recruit abdominals and counter rotation<sup class="cite"><a href="#ref-3">3</a></sup></li></ul><a href="#tx-extrot">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-ntos">Neurogenic thoracic outlet syndrome</a></td><td data-label="Key findings">Intermittent arm pain, N/T, heaviness, mostly C8–T1, worse with elevation or carrying; 98% of TOS<sup class="cite"><a href="#ref-2">2</a></sup><br><b>Confirm:</b> TOS CPR: elevation aggravates, C8–T1 paresthesia, positive Roos, supraclavicular tenderness<sup class="cite"><a href="#ref-2">2</a></sup></td><td data-label="Matched treatment"><ul><li>Treat every entrapment site (double crush)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>STM: pec minor, scalenes, subclavius<sup class="cite"><a href="#ref-2">2</a></sup></li><li>1st rib inferior glide<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Passive scapular positioning if symptoms at rest<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Lat length; serratus, upper trap, lower trap strength; thoracic extension<sup class="cite"><a href="#ref-2">2</a></sup></li></ul><a href="#tx-ntos">Full treatment card</a></td></tr></tbody></table></div></section><section id="stop" class="sec"><h2>Stop and refer</h2><div class="stopgrid"><div class="stopcard bad" data-s><h4>Visceral: refer</h4><ul><li>Dissecting aortic aneurysm: sudden unrelenting chest pain to the back, not eased by position<sup class="cite"><a href="#ref-4">4</a></sup></li><li>Cardiac: CAD risk, angina, heaviness, nausea<sup class="cite"><a href="#ref-4">4</a></sup></li><li>Peptic ulcer, gallbladder, kidney: meal-linked, RUQ/infrascapular, flank pain, fever, nausea<sup class="cite"><a href="#ref-4">4</a></sup></li></ul></div><div class="stopcard bad" data-s><h4>Serious: refer</h4><ul><li>Infection: fever, elevated BP/HR/RR<sup class="cite"><a href="#ref-4">4</a></sup></li><li>Neoplasm: &gt;50 with cancer history, constant pain, no relief with rest, weight loss<sup class="cite"><a href="#ref-4">4</a></sup></li><li>Inflammatory (AS) pattern; chest expansion &lt;2.5 cm<sup class="cite"><a href="#ref-4">4</a>,<a href="#ref-5">5</a></sup></li><li>Vertebral fracture: trauma, or &gt;60 with osteoporosis risk and acute pain<sup class="cite"><a href="#ref-4">4</a></sup></li></ul></div><div class="stopcard bad" data-s><h4>Thrust: absolute contraindications</h4><ul><li>Bone weakening: tumor, infection, osteomalacia, dysplasia, long-term steroids, severe RA, fracture<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Cord or cauda equina compression; root compression with increasing deficit<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Aortic aneurysm, severe hemophilia<sup class="cite"><a href="#ref-1">1</a></sup></li><li>No diagnosis, no consent, can't position due to pain or spasm<sup class="cite"><a href="#ref-1">1</a></sup></li></ul></div><div class="stopcard bad" data-s><h4>Thrust: relative contraindications</h4><ul><li>Prior adverse reaction, disc herniation, inflammatory arthritis, pregnancy, osteophytes threatening root/vessel, spondylolisthesis, osteoporosis, anticoagulants/steroids, advanced DJD, dependency on thrust, ligamentous laxity, arterial calcification<sup class="cite"><a href="#ref-1">1</a></sup></li></ul></div><div class="stopcard bad" data-s><h4>Vascular TOS</h4><ul><li>Arterial: ischemia, reduced pulse, cold hand. Venous: swelling, engorgement, asymmetric edema, heaviness → refer <span class="lab">inference</span><sup class="cite"><a href="#ref-2">2</a></sup></li></ul></div><div class="stopcard gap" data-s><h4>Precautions</h4><ul><li>Breathing drills safety checklist (BP/arrhythmia, recent surgery, active infection, syncope/panic, pregnancy)<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Don't force extension in a structural kyphosis<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Pulse-based TOS tests are unreliable on their own<sup class="cite"><a href="#ref-2">2</a></sup></li></ul></div></div></section><section id="reeval" class="sec"><h2>Re-eval & discharge</h2><p class="lede2">When to re-measure and how to close the episode. <span class="lab">general</span></p><div class="mini"><article class="mstep" data-s><header><span class="num">R1</span><h4>When to re-evaluate</h4></header><ul><li>At the clinic/payer interval, plateau, or change in symptom behavior <span class='lab'>general</span></li></ul></article><article class="mstep" data-s><header><span class="num">R2</span><h4>Re-measure</h4></header><ul><li>AROM, PA level, chest expansion, breathing quality, TOS tests, movement tests <span class='lab'>general</span></li></ul></article><article class="mstep" data-s><header><span class="num">R3</span><h4>Decide</h4></header><ul><li>Continue · change · refer · discharge; not improving → re-screen visceral causes<sup class="cite"><a href="#ref-4">4</a></sup></li></ul></article><article class="mstep" data-s><header><span class="num">R4</span><h4>Discharge</h4></header><ul><li>Goals met, independent HEP and breathing routine <span class='lab'>general</span></li></ul><p class='ex'>“Rotation symmetric and pain-free; Roos negative; independent HEP. D/C.” <span class='lab'>example</span></p></article></div></section><section id="work" class="sec"><h2>Work injury</h2><p class="lede2">For occupational and workers' comp visits. Follow clinic and state rules. <span class="lab">general</span></p><div class="mini"><article class="mstep" data-s><header><span class="num">W1</span><h4>Job intake</h4></header><ul><li>Sustained postures, overhead work, carrying loads, desk setup <span class='lab'>general</span></li></ul></article><article class="mstep" data-s><header><span class="num">W2</span><h4>Test the job as tasks</h4></header><ul><li>Overhead time to symptoms, carry load and distance, sitting tolerance <span class='lab'>general</span></li></ul></article><article class="mstep" data-s><header><span class="num">W3</span><h4>Restrictions</h4></header><ul><li>e.g., overhead work ≤10 min at a time; no shoulder bag &gt;10 lb <span class='lab'>example</span></li></ul></article><article class="mstep" data-s><header><span class="num">W4</span><h4>Return-to-work stages</h4></header><ul><li>Modified → graded → full duty <span class='lab'>general</span></li></ul></article><article class="mstep" data-s><header><span class="num">W5</span><h4>Documentation</h4></header><ul><li>Objective task changes, restrictions, re-check date <span class='lab'>general</span></li></ul></article></div></section><section id="note" class="sec"><h2>Note skeleton <span class="lab">general</span></h2>
+<div class="notebox" data-v="eval"><pre id="note-eval">S: ___ y/o reports ___ thoracic/rib pain x ___. Mechanical behavior: ___. Visceral/serious screen: negative/___. Arm sx: ___. Aggs: ___. Goal: ___.
+O: Posture: ___; Adam&#x27;s ___; fixed/correctable ___. Breathing: ___; expansion axillary ___ xiphoid ___ subcostal ___ cm. AROM: flex ___ ext ___ rot R/L ___ SB R/L ___. Movement tests: ___. PA: ___ at T__ (hypo/hyper, sx). Ribs: ___. TOS: Roos ___, supraclavicular ___, CRLF ___, 1st rib spring ___.
+A: Findings consistent with ___.
+P: Tx: ___. HEP: ___. Goals: ___.</pre><button class="copy" data-copy="#note-eval" type="button">Copy</button></div>
+<div class="notebox" data-v="fu"><pre id="note-fu">S: Pt reports ___. Habits: ___.
+O: Re-test: ___ (was ___). Tx: ___.
+A: ___ toward goals.
+P: Progress ___.</pre><button class="copy" data-copy="#note-fu" type="button">Copy</button></div></section><section id="qr" class="sec"><h2>Quick reference</h2>
+<nav class="qjump"><ol class="rl"><li><a href="#pocket">Pocket sheet</a></li><li><a href="#tests">Tests at a glance</a></li><li><a href="#norms">Landmarks and norms</a></li><li><a href="#ladders">Progression ladders</a></li><li><a href="#hep">Home program handouts</a></li><li><a href="#phrases">Note phrase bank</a></li><li><a href="#menu">Exercise menu</a></li></ol></nav>
+<div class="qblock" id="pocket"><h3>Pocket sheet</h3><ul class="pocketlist">
+<li><b>Mechanical?</b> Worse with movement, eased by position, reproducible. If not → visceral screen<sup class="cite"><a href="#ref-4">4</a></sup></li>
+<li><b>AS:</b> stiffness &gt;30 min, better with exercise, chest expansion &lt;2.5 cm<sup class="cite"><a href="#ref-4">4</a></sup></li>
+<li><b>Fracture:</b> &gt;60 with osteoporosis risk, sudden sharp pain, eased supine<sup class="cite"><a href="#ref-4">4</a></sup></li>
+<li><b>Expansion:</b> 3–5 / 5–7 / 7–9 cm<sup class="cite"><a href="#ref-1">1</a></sup></li>
+<li><b>Syndromes:</b> flexion · flexion-rotation · extension-rotation<sup class="cite"><a href="#ref-3">3</a></sup></li>
+<li><b>TOS CPR:</b> elevation, C8–T1, Roos, supraclavicular tenderness<sup class="cite"><a href="#ref-2">2</a></sup></li></ul><button id="printpocket" type="button">Print pocket sheet</button></div>
+<div class="qblock" id="tests"><h3>Tests at a glance</h3><div class="tbl-wrap"><table><thead><tr><th>Test</th><th>Position</th><th>Positive</th></tr></thead><tbody><tr data-s><td><a href="#s-e2">Adam's forward bend</a></td><td data-label="Position">Standing</td><td data-label="Positive">Rib hump = structural curve<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-6">6</a></sup></td></tr><tr data-s><td><a href="#s-e3">Chest expansion (nipple line)</a></td><td data-label="Position">Standing <span class="lab">general</span></td><td data-label="Positive">&lt;2.5 cm pathologic (normal 5)<sup class="cite"><a href="#ref-4">4</a></sup></td></tr><tr data-s><td><a href="#s-e6">Central / unilateral PA</a></td><td data-label="Position">Prone</td><td data-label="Positive">Symptoms + hypo/hypermobility<sup class="cite"><a href="#ref-1">1</a></sup></td></tr><tr data-s><td><a href="#s-e6">Rib angle / costotransverse PA</a></td><td data-label="Position">Prone, arm off table</td><td data-label="Positive">Pain, asymmetry<sup class="cite"><a href="#ref-1">1</a></sup></td></tr><tr data-s><td><a href="#s-e7">Roos (EAST)</a></td><td data-label="Position">Seated or standing</td><td data-label="Positive">Symptoms, heaviness, tingling in 1 min<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td><a href="#s-e7">Supraclavicular pressure</a></td><td data-label="Position">Seated</td><td data-label="Positive">Symptoms within 30 s<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td><a href="#s-e7">CRLF</a></td><td data-label="Position">Seated</td><td data-label="Positive">Firm/hard end-feel, less range<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td><a href="#s-e7">1st rib spring</a></td><td data-label="Position">Supine</td><td data-label="Positive">Stiffness, symptom change<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td><a href="#s-e7">Costoclavicular / hyperabduction / Adson</a></td><td data-label="Position">Standing / seated</td><td data-label="Positive">Pulse change or symptoms (pulse unreliable)<sup class="cite"><a href="#ref-2">2</a></sup></td></tr></tbody></table></div></div>
+<div class="qblock" id="norms"><h3>Landmarks and norms</h3><div class="tbl-wrap"><table class="t2"><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr data-s><td>Chest expansion (tape)</td><td>Axillary 3–5 cm · xiphoid 5–7 cm · subcostal 7–9 cm<sup class="cite"><a href="#ref-1">1</a></sup></td></tr><tr data-s><td>AS chest expansion</td><td>Normal 5 cm; &lt;2.5 cm pathologic<sup class="cite"><a href="#ref-4">4</a></sup></td></tr><tr data-s><td>Subcostal angle</td><td>≈90°<sup class="cite"><a href="#ref-3">3</a></sup></td></tr><tr data-s><td>Thoracic facets</td><td>15–25° in frontal plane; favor rotation<sup class="cite"><a href="#ref-3">3</a></sup></td></tr><tr data-s><td>Landmarks</td><td>Manubriosternal = rib 2; xiphisternal = rib 6; scapula superior angle ≈ rib 2, inferior ≈ rib 7<sup class="cite"><a href="#ref-4">4</a></sup></td></tr><tr data-s><td>Contact points</td><td>Costovertebral 2 fingers out; costotransverse 3 fingers out<sup class="cite"><a href="#ref-4">4</a></sup></td></tr><tr data-s><td>TOS</td><td>98% neurogenic, 2% vascular<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td>Roos</td><td>Sp 100, Sn 82<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td>Breathing drills</td><td>5/5, 4/6, or 5-5-8 × 5 rounds<sup class="cite"><a href="#ref-1">1</a></sup></td></tr></tbody></table></div></div>
+<div class="qblock" id="ladders"><h3>Exercise progression ladders</h3><p class="small">Order: <span class="lab">inference</span>; exercises from the treatment cards.</p><div class="tbl-wrap"><table><thead><tr><th>Goal</th><th>Regress</th><th>Start</th><th>Progress</th></tr></thead><tbody><tr data-s><td><a href="#tx-mob">Thoracic extension/rotation</a></td><td data-label="Regress">Open book, quadruped rotation</td><td data-label="Start">SNAG / mobilization + Brettzel</td><td data-label="Progress">Strengthen into extension-rotation against gravity</td></tr><tr data-s><td><a href="#tx-rib">Rib mobility</a></td><td data-label="Regress">Isometric mobilization / MET</td><td data-label="Start">Open book + breathing</td><td data-label="Progress">Brettzel, loaded rotation</td></tr><tr data-s><td><a href="#tx-breath">Diaphragm-led breathing</a></td><td data-label="Regress">Supine 90/90 cueing</td><td data-label="Start">Side-lying costal fill, seated stacked</td><td data-label="Progress">Breath with open book / child's pose, then activity</td></tr><tr data-s><td><a href="#tx-flex">Thoracic extensor control</a></td><td data-label="Regress">Breathing + EO activation</td><td data-label="Start">Paraspinal strengthening</td><td data-label="Progress">Sustained postures in daily tasks</td></tr><tr data-s><td><a href="#tx-rot">Rotation control</a></td><td data-label="Regress">Supported positions + breathing</td><td data-label="Start">Quadruped / wall control</td><td data-label="Progress">Oblique and paraspinal control in tasks</td></tr><tr data-s><td><a href="#tx-extrot">Abdominal control of rotation</a></td><td data-label="Regress">Rib cage held still + breathing</td><td data-label="Start">Unilateral arm/leg with abdominals</td><td data-label="Progress">Overhead tasks with control</td></tr><tr data-s><td><a href="#tx-ntos">Open the outlet</a></td><td data-label="Regress">STM + 1st rib glide + positioning</td><td data-label="Start">Lat length, serratus/lower trap</td><td data-label="Progress">Overhead and carrying tasks</td></tr></tbody></table></div></div>
+<div class="qblock" id="hep"><h3>Home program handouts</h3><div class="hepgrid"><div class="hep" id="hep-mob" data-s><h4>Thoracic mobility deficit: home program</h4><ol><li>Open book: lie on your side, open the top arm and turn your chest</li><li>Sitting rotation with a dowel</li><li>Hands-and-knees reach-through and rotation</li><li>Brettzel stretch</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Move your mid-back through the day.</p>
+<p><b>Stop and call us if:</b> chest pain, shortness of breath, dizziness, fever, a cold or swollen arm, or numbness that keeps spreading. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-1">1</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-rib" data-s><h4>Rib dysfunction: home program</h4><ol><li>Open book with a slow breath in</li><li>Hands-and-knees belly breathing</li><li>Gentle back-bend over a chair back <span class="lab">inference</span></li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Breathe and move; it settles.</p>
+<p><b>Stop and call us if:</b> chest pain, shortness of breath, dizziness, fever, a cold or swollen arm, or numbness that keeps spreading. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-1">1</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-breath" data-s><h4>Faulty breathing pattern / limited rib expansion: home program</h4><ol><li>Lying on your back, knees bent: breathe in through the nose, belly rises, ribs widen</li><li>Side-lying: breathe into the bottom ribs, 6–8 breaths</li><li>Sitting tall: 10 slow breaths, exhale longer than inhale</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Nose, slow, long exhale.</p>
+<p><b>Stop and call us if:</b> chest pain, shortness of breath, dizziness, fever, a cold or swollen arm, or numbness that keeps spreading. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-1">1</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-flex" data-s><h4>Thoracic flexion syndrome: home program</h4><ol><li>Breathe out and draw your lower ribs down and in</li><li>Upper-back strengthening your therapist sets</li><li>Use a lumbar support when sitting</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Sit with support; don't force a shape.</p>
+<p><b>Stop and call us if:</b> chest pain, shortness of breath, dizziness, fever, a cold or swollen arm, or numbness that keeps spreading. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-3">3</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-rot" data-s><h4>Thoracic flexion-rotation syndrome: home program</h4><ol><li>Lie with a pillow under head, shoulders and upper back for 10 minutes</li><li>Lying on your back, arms overhead, take deep breaths</li><li>Stand with your back to the wall, lift your chest</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Avoid repeated twisting to the sore side.</p>
+<p><b>Stop and call us if:</b> chest pain, shortness of breath, dizziness, fever, a cold or swollen arm, or numbness that keeps spreading. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-3">3</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-extrot" data-s><h4>Thoracic extension-rotation syndrome: home program</h4><ol><li>Sit relaxed back into the chair</li><li>Tummy exercises your therapist sets</li><li>Single arm or leg lifts keeping your trunk still</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Lean back into the chair.</p>
+<p><b>Stop and call us if:</b> chest pain, shortness of breath, dizziness, fever, a cold or swollen arm, or numbness that keeps spreading. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-3">3</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-ntos" data-s><h4>Neurogenic thoracic outlet syndrome: home program</h4><ol><li>Pec and neck stretches your therapist showed you</li><li>Shoulder-blade strengthening</li><li>Avoid heavy bags on that shoulder</li><li>Breathing practice</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Keep heavy loads off that shoulder.</p>
+<p><b>Stop and call us if:</b> chest pain, shortness of breath, dizziness, fever, a cold or swollen arm, or numbness that keeps spreading. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-2">2</a></sup></p><button class="printhep" type="button">Print</button></div></div></div>
+<div class="qblock" id="phrases"><h3>Note phrase bank <span class="lab">example</span></h3><div class="phgrid"><div class="phg" data-s><h4>S</h4><p class="phr"><span>Pt reports mid-thoracic pain worse with sitting and eased by walking; denies meal-related pain, fever or night pain.</span> <button class="copy" type="button">Copy</button></p><p class="phr"><span>Pt reports R hand N/T digits 4–5 with overhead work and carrying a backpack.</span> <button class="copy" type="button">Copy</button></p></div><div class="phg" data-s><h4>O</h4><p class="phr"><span>Central PA T6–7 hypomobile with concordant pain.</span> <button class="copy" type="button">Copy</button></p><p class="phr"><span>Chest expansion at xiphoid 3 cm.</span> <button class="copy" type="button">Copy</button></p><p class="phr"><span>Roos (+) at 40 s with R hand heaviness; supraclavicular pressure (+).</span> <button class="copy" type="button">Copy</button></p><p class="phr"><span>Adam's test: R rib hump, structural curve.</span> <button class="copy" type="button">Copy</button></p></div><div class="phg" data-s><h4>A</h4><p class="phr"><span>Findings consistent with thoracic mobility deficit at T6–7.</span> <button class="copy" type="button">Copy</button></p><p class="phr"><span>Findings consistent with neurogenic TOS, 4/4 CPR items.</span> <button class="copy" type="button">Copy</button></p></div><div class="phg" data-s><h4>P</h4><p class="phr"><span>Prone thoracic extension Gr 5 at T6–7 followed by Brettzel and open book.</span> <button class="copy" type="button">Copy</button></p><p class="phr"><span>STM pec minor/scalenes, 1st rib inferior glide, lower trap strengthening.</span> <button class="copy" type="button">Copy</button></p></div><div class="phg" data-s><h4>Work</h4><p class="phr"><span>Recommend overhead work limited to 10 min bouts.</span> <button class="copy" type="button">Copy</button></p></div><div class="phg" data-s><h4>Re-eval</h4><p class="phr"><span>Xiphoid expansion improved 3 → 6 cm.</span> <button class="copy" type="button">Copy</button></p></div></div></div>
+<div class="qblock" id="menu"><h3>Exercise menu</h3><div class="tbl-wrap"><table class="t2"><thead><tr><th>Goal</th><th>Options</th></tr></thead><tbody><tr data-s><td>Mobility</td><td>Central/unilateral PA; SNAG; prone extension and supine flexion thrust; open book; rotation drills<sup class="cite"><a href="#ref-1">1</a></sup></td></tr><tr data-s><td>Ribs</td><td>Isometric mobilization/MET with pec major or serratus; rib angle PA<sup class="cite"><a href="#ref-1">1</a></sup></td></tr><tr data-s><td>Breathing</td><td>90/90, costal fill, stacked breathing, 5/5, 4/6, 5-5-8<sup class="cite"><a href="#ref-1">1</a></sup></td></tr><tr data-s><td>Movement</td><td>Paraspinal control, EO/rib position, oblique rotation control, unilateral limb tasks<sup class="cite"><a href="#ref-3">3</a></sup></td></tr><tr data-s><td>TOS</td><td>STM pec minor/scalenes/subclavius, 1st rib glide, scapular positioning, serratus/lower trap<sup class="cite"><a href="#ref-2">2</a></sup></td></tr></tbody></table></div></div></section><section id="open" class="sec"><h2>Open questions</h2><details class="oq" data-s><summary>Older thoracic playbook</summary><p>This rebuild replaces the earlier version at the same link, using the current source material.</p></details><details class="oq" data-s><summary>Chest expansion norms</summary><p>Tape norms come from the handout; the AS cutoff uses a single nipple-line value.<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-4">4</a></sup></p></details><details class="oq" data-s><summary>Visit times, goals, work-injury steps</summary><p>Beyond the sources and labeled <span class='lab'>general</span>.</p></details><details class="oq" data-s><summary>Practice cases</summary><p>Whole-visit practice cases live in the study guide, not here.</p></details></section><section id="library" class="sec slib"><h2>Study library</h2><div class="libgrid"><div class="libcard"><h3>Study guides</h3><ul><li><a href="https://claude.ai/artifact/LRVHtKbkadeevn4mBDR8Xz" target="_blank" rel="noopener">Lumbar Spine · Study Guide</a> <span class="rtag r-lumbar">Lumbar</span><span class="ldesc">Red flags, CPR, PIT, neuro screen and MDT.</span></li><li><a href="https://claude.ai/artifact/5oCTNhQDJusWLF2vuGQbZw" target="_blank" rel="noopener">Cervical Spine · Study Guide</a> <span class="rtag r-cervical">Cervical</span><span class="ldesc">Screening, classification, headaches, glides.</span></li><li><a href="https://claude.ai/artifact/98J1wCfdocF1C6rmLWg58A" target="_blank" rel="noopener">Thoracic Spine · Study Guide</a> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Visceral screen, breathing, TOS, MSI.</span></li><li><a href="https://claude.ai/artifact/JaN4wreYDkgVEaPquG5DqZ" target="_blank" rel="noopener">Shoulder &amp; TMJ · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Exam, special tests and cases.</span></li><li><a href="https://claude.ai/artifact/QJ96AoSpxe1zdgYS2tj4uL" target="_blank" rel="noopener">Elbow, Wrist &amp; Hand · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Elbow, wrist and hand exam and treatment.</span></li><li><a href="https://claude.ai/artifact/Ga6Dn78sWy6ged3ZPPHiGX" target="_blank" rel="noopener">Balance &amp; Gait · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Postural control, assessment, treatment.</span></li><li><a href="https://claude.ai/artifact/8YVyT294RTbPSYtUmmuW9E" target="_blank" rel="noopener">Neurologic PT · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Neuro exam, tone, functional training.</span></li><li><a href="https://claude.ai/artifact/KpjUNuD8fH8ynRx7anTM3B" target="_blank" rel="noopener">Neurologic Practice Management · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Neurologic practice management.</span></li><li><a href="https://claude.ai/artifact/4h5FmF8mQDo3iCjKmXnqGu" target="_blank" rel="noopener">Motor Control &amp; Learning · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Theories, skill acquisition, mobility.</span></li><li><a href="https://claude.ai/artifact/NioVviMTEbqc7MHNgwMxZL" target="_blank" rel="noopener">Patient Education &amp; Supervision · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Teaching, health literacy, supervision rules.</span></li><li><a href="https://claude.ai/artifact/382VM1dof44DwZMcz6rjqY" target="_blank" rel="noopener">Biostatistics · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Describing data and testing differences.</span></li></ul></div><div class="libcard"><h3>Playbooks</h3><ul><li><a href="https://claude.ai/artifact/3upK8wyK5ix2X6awWWmJiL" target="_blank" rel="noopener">Low Back · Playbook</a> <span class="rtag r-lumbar">Lumbar</span><span class="ldesc">Eval and follow-up flow for low back patients.</span></li><li><span class="cur">Thoracic Spine · Playbook</span> <span class="rtag this">THIS PAGE</span> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Eval and follow-up flow for thoracic patients.</span></li><li><a href="https://claude.ai/artifact/KHrNcU9qm9uKZ3MnZNzfGG" target="_blank" rel="noopener">Elbow · Playbook</a> <span class="rtag r-general">General</span><span class="ldesc">Eval and follow-up flow for elbow patients.</span></li><li><a href="https://claude.ai/artifact/SDPLXvdYNa3FtEAvPuYYMD" target="_blank" rel="noopener">Wrist &amp; Hand · Playbook</a> <span class="rtag r-general">General</span><span class="ldesc">Eval and follow-up flow for wrist and hand patients.</span></li><li><a href="https://claude.ai/artifact/7DEo6u5Rmg8ja6N9osg88m" target="_blank" rel="noopener">Shoulder · Playbook</a> <span class="rtag r-general">General</span><span class="ldesc">Shoulder exam sequence, norms and tests.</span></li><li><a href="https://claude.ai/artifact/K2ZNSgrrKVkZfQWv5joaw2" target="_blank" rel="noopener">Balance &amp; Gait · Playbook</a> <span class="rtag r-general">General</span><span class="ldesc">Measures, diagnosis and treatment flow.</span></li><li><a href="https://claude.ai/artifact/EujDfTWtheC8hazcmGyAJc" target="_blank" rel="noopener">Neurologic PT · Playbook</a> <span class="rtag r-general">General</span><span class="ldesc">Choosing and running neuro exam techniques.</span></li></ul></div><div class="libcard"><h3>Practical reviews</h3><ul><li><a href="https://claude.ai/artifact/LAYe8UkdndRZtxqneXTaKj" target="_blank" rel="noopener">Special Tests — Photo Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Special tests with photos.</span></li><li><a href="https://claude.ai/artifact/XKibVe6K89Tjpjmc5E2Xyh" target="_blank" rel="noopener">Joint Mobilizations — Photo Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Mobilization techniques with photos.</span></li><li><a href="https://claude.ai/artifact/5UYQ55oWRyQoJLkhjydZxw" target="_blank" rel="noopener">Sample Cases — Thoracic, Elbow, Wrist &amp; Hand</a> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Practice cases.</span></li><li><a href="https://claude.ai/artifact/BosP2dS77goCoQ6zgpenj9" target="_blank" rel="noopener">Vestibular Skills Check: Tests &amp; Treatments</a> <span class="rtag r-general">General</span><span class="ldesc">Vestibular tests and treatments.</span></li></ul></div><div class="libcard"><h3>References and tools</h3><ul><li><a href="https://claude.ai/artifact/2F3xx3sbernfyTGL8S3h7A" target="_blank" rel="noopener">Special Tests &amp; ROM · Reference</a> <span class="rtag r-spine">Spine</span><span class="ldesc">Shoulder, cervical and TMJ tests and ROM norms.</span></li><li><a href="https://claude.ai/artifact/TxSZpN1hUmPDzTHS73J9Cq" target="_blank" rel="noopener">Differential Dx — Thoracic, Elbow, Wrist &amp; Hand</a> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Differential diagnosis reference.</span></li><li><a href="https://claude.ai/artifact/GRXB53QA2S3YdtkgXqQUKW" target="_blank" rel="noopener">Differentials Chart · Thoracic, Elbow, Wrist &amp; Hand</a> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Differentials chart.</span></li><li><a href="https://claude.ai/artifact/UAfTS1w2KcPEr3aeJT71p4" target="_blank" rel="noopener">Treatment by Dx — Thoracic, Elbow, Wrist &amp; Hand</a> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Treatment by diagnosis.</span></li><li><a href="https://claude.ai/artifact/EwX2xVgiRXr6n8okU95rhG" target="_blank" rel="noopener">Balance &amp; Gait · Test Manual</a> <span class="rtag r-general">General</span><span class="ldesc">Setup, scoring, norms and cutoffs.</span></li><li><a href="https://claude.ai/artifact/AhXaQ2jocmhMamjtCAhBp4" target="_blank" rel="noopener">Outcome Bench</a> <span class="rtag r-general">General</span><span class="ldesc">Score outcome measures with cutoffs.</span></li><li><a href="https://claude.ai/artifact/9NRHZYXSDA3Tjhhadf5ohv" target="_blank" rel="noopener">Cervical Spine · Review Radio</a> <span class="rtag r-cervical">Cervical</span><span class="ldesc">Audio review with quiz breaks.</span></li><li><a href="https://claude.ai/artifact/JRVCceughnoNSz8SyJqSei" target="_blank" rel="noopener">Motor Control &amp; Learning · Review Radio</a> <span class="rtag r-general">General</span><span class="ldesc">Audio review with quiz breaks.</span></li></ul></div><div class="libcard"><h3>Cheat sheets</h3><ul><li><a href="https://claude.ai/artifact/DJQVerzxqGmoFPSRwCQhD5" target="_blank" rel="noopener">Cervical Spine · Cheat Sheet</a> <span class="rtag r-cervical">Cervical</span><span class="ldesc">Front-and-back hand-copy summary.</span></li><li><a href="https://claude.ai/artifact/4hdEwBZKsPfiF5FETPcL7o" target="_blank" rel="noopener">Special Tests · Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Special tests summary.</span></li><li><a href="https://claude.ai/artifact/C5yZncaeVCuj3juKDwJ3JC" target="_blank" rel="noopener">Neurologic PT · Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Neuro PT summary.</span></li><li><a href="https://claude.ai/artifact/VwzNbNjzCBkLpCxGvUFhmW" target="_blank" rel="noopener">Motor Control &amp; Learning · Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Theories, plasticity, postural control.</span></li><li><a href="https://claude.ai/artifact/FMftHqDmE6d7Qn5SyMTyxV" target="_blank" rel="noopener">UE Motor Control Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Upper-extremity motor control.</span></li><li><a href="https://claude.ai/artifact/B5rNcUuyMMaA64tW2YEcZ7" target="_blank" rel="noopener">Patient Education &amp; Supervision · Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Education, adherence, supervision.</span></li><li><a href="https://claude.ai/artifact/Y2EGPX18EJBqG5SSNL6zH2" target="_blank" rel="noopener">Biostatistics · Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Biostatistics summary.</span></li></ul></div></div></section>
+<section id="refs" class="sec"><h2>References</h2><ol class="refs" id="reflist"><li id="ref-1">Middle and lower thoracic spine: posture, AROM, breathing, joint play, manipulation and exercise. Unpublished clinical reference; 2026.</li><li id="ref-2">Thoracic outlet syndrome: classification, special tests and treatment. Unpublished clinical reference; 2026.</li><li id="ref-3">Movement impairment problems of the thoracic spine. Unpublished clinical reference; 2026.</li><li id="ref-4">Thoracic spine introduction: landmarks, visceral and serious causes, mobility and breathing. Unpublished clinical reference; 2026.</li><li id="ref-5">Rudwaleit M, Metter A, Listing J, Sieper J, Braun J. Inflammatory back pain in ankylosing spondylitis: a reassessment of the clinical history for application as classification and diagnostic criteria. <i>Arthritis Rheum</i>. 2006;54(2):569-578. <a href="https://doi.org/10.1002/art.21619" target="_blank" rel="noopener">doi:10.1002/art.21619</a></li><li id="ref-6">Functional vs structural scoliosis. Unpublished clinical reference; 2026.</li><li id="ref-7">Thoracic spine skills checklist. Unpublished clinical reference; 2026.</li><li id="ref-8">Cross KM, Kuenze C, Grindstaff TL, Hertel J. Thoracic spine thrust manipulation improves pain, range of motion, and self-reported function in patients with mechanical neck pain: a systematic review. <i>J Orthop Sports Phys Ther</i>. 2011;41(9):633-642. <a href="https://doi.org/10.2519/jospt.2011.3670" target="_blank" rel="noopener">doi:10.2519/jospt.2011.3670</a></li><li id="ref-9">Young IA, Pozzi F, Dunning J, Linkonis R, Michener LA. Immediate and short-term effects of thoracic spine manipulation in patients with cervical radiculopathy: a randomized controlled trial. <i>J Orthop Sports Phys Ther</i>. 2019;49(5):299-309. <a href="https://doi.org/10.2519/jospt.2019.8150" target="_blank" rel="noopener">doi:10.2519/jospt.2019.8150</a></li></ol></section>
+</main>
+<footer class="foot"><p><span class="lab">example</span> illustrative wording · <span class="lab">inference</span> reasoned from the sources, not stated · <span class="lab">general</span> common clinical practice beyond the sources. Numbers are references.</p><p>Not a substitute for clinical judgment.</p></footer>
+</div>
+<div id="sheet" hidden><div class="sbk" data-close></div><div class="spanel" role="dialog" aria-modal="true" aria-label="Jump to"><div class="shd"><b>Jump to</b><button data-close type="button">Close</button></div>
+<p class="slab" id="sheetlab">STEPS · INITIAL EVAL</p><ol class="rl" id="sheetsteps"></ol><p class="slab">SECTIONS</p><ol class="rl sec-ol">
+<li><a href="#flow">Visit flow</a></li><li><a href="#classify">Classify and treat</a></li><li><a href="#stop">Stop and refer</a></li><li><a href="#reeval">Re-eval &amp; discharge</a></li><li><a href="#work">Work injury</a></li><li><a href="#note">Note skeleton</a></li><li><a href="#qr">Quick reference</a></li><li><a href="#open">Open questions</a></li><li><a href="#library">Library</a></li><li><a href="#refs">References</a></li></ol></div></div><script>(function(){
+var P="tspb2:";
+function get(k,d){try{var v=localStorage.getItem(P+k);return v===null?d:v}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(P+k,v)}catch(e){}}
+var CORE={"stiff": ["e1", "e2", "e4", "e6"], "rib": ["e1", "e2", "e3", "e4", "e6"], "arm": ["e1", "e2", "e3", "e7"], "posture": ["e1", "e2", "e4", "e5"], "serious": ["e1", "e2"]}, LIKELY={"stiff": ["mob"], "rib": ["rib", "breath"], "arm": ["ntos"], "posture": ["flex", "rot", "extrot"], "serious": []};
+var B=document.body, $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var steps=$$('.step'), ctl=$('#ctl'), q=$('#q');
+var st={visit:get('visit','eval'),path:get('path','all'),view:get('view','steps'),search:''};
+if(!/^(eval|fu)$/.test(st.visit))st.visit='eval';
+if(!(st.path in CORE)&&st.path!=='all')st.path='all';
+if(!/^(steps|pos)$/.test(st.view))st.view='steps';
+
+function inVisit(s){var v=s.dataset.v;return v==='both'||v===st.visit}
+function isDim(s){return s.classList.contains('dimmed')&&!s.classList.contains('forced')}
+function visSteps(){return steps.filter(inVisit)}
+function liveSteps(){return visSteps().filter(function(s){return !isDim(s)&&!s.classList.contains('nomatch')})}
+
+function applyDim(){
+  steps.forEach(function(s){
+    var dim=false;
+    if(st.visit==='eval'&&st.path!=='all'&&!st.search&&s.dataset.v==='eval'){dim=CORE[st.path].indexOf(s.dataset.id)<0}
+    s.classList.toggle('dimmed',dim);
+  });
+}
+function renumber(){
+  var vs=visSteps(),n=0,map={};
+  vs.forEach(function(s){n++;var t=(n<10?'0':'')+n;$('.num',s).textContent=t;map[s.dataset.id]=t;s.dataset.n=t});
+  vs.forEach(function(s,i){
+    var pn=$('.pn',s);if(!pn)return;var a=vs[i-1],b=vs[i+1];
+    pn.innerHTML=(a?'<a href="#'+a.id+'">← '+a.dataset.n+' '+$('h3',a).textContent+'</a>':'<span></span>')+(b?'<a href="#'+b.id+'">'+b.dataset.n+' '+$('h3',b).textContent+' →</a>':'');
+    var tm=$('.tm',s);if(tm){var t=st.visit==='fu'?s.dataset.tmf:s.dataset.tme;if(t)tm.textContent=t}
+  });
+  $$('.stag').forEach(function(t){var id=t.dataset.for;t.textContent=map[id]?'Step '+map[id]:'Other visit'});
+  $$('#posview li').forEach(function(li){var s=document.getElementById('s-'+li.dataset.step);li.classList.toggle('dim',!!(s&&s.classList.contains('dimmed')&&!s.classList.contains('forced')))});
+  // meta
+  var live=vs.filter(function(s){return !isDim(s)}),tot=0;
+  live.forEach(function(s){tot+=parseInt(st.visit==='fu'?s.dataset.tmf:s.dataset.tme)||0});
+  var fm=$('#fmeta');if(fm)fm.textContent=live.length+' of '+vs.length+' steps · ≈'+tot+' min · '+(st.visit==='fu'?'follow-up':'initial evaluation');
+  // rail + sheet
+  var html='';vs.forEach(function(s){html+='<li'+(isDim(s)?' class="dim"':'')+'><a href="#'+s.id+'" data-step="'+s.id+'"><span class="n">'+s.dataset.n+'</span><span>'+$('h3',s).textContent+'</span></a></li>'});
+  var r=$('#rail');if(r)r.innerHTML=html;var sh=$('#sheetsteps');if(sh)sh.innerHTML=html;
+  var sl=$('#sheetlab');if(sl)sl.textContent='STEPS · '+(st.visit==='fu'?'FOLLOW-UP':'INITIAL EVAL');
+  // likely chips
+  var lk=(st.visit==='eval'&&LIKELY[st.path])||[];
+  $$('.pchip').forEach(function(c){c.classList.toggle('likely',lk.indexOf(c.dataset.pat)>=0)});
+  var ln=$('.likelynote');if(ln)ln.hidden=!lk.length;
+}
+function apply(){
+  B.dataset.visit=st.visit;B.dataset.path=st.path;B.dataset.view=st.search?'steps':st.view;
+  $$('.seg [data-visit]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.visit===st.visit)});
+  $$('.seg [data-view]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.view===st.view)});
+  var sel=$('#path');if(sel)sel.value=st.path;
+  var pos=st.view==='pos'&&!st.search&&st.visit==='eval';
+  $('#posview').hidden=!pos;$('#sgrid').hidden=pos;
+  applyDim();renumber();onScroll();
+}
+// controls
+$$('.seg [data-visit]').forEach(function(b){b.addEventListener('click',function(){st.visit=b.dataset.visit;set('visit',st.visit);apply()})});
+$$('.seg [data-view]').forEach(function(b){b.addEventListener('click',function(){st.view=b.dataset.view;set('view',st.view);apply()})});
+$('#path').addEventListener('change',function(){st.path=this.value;set('path',st.path);steps.forEach(function(s){s.classList.remove('forced')});apply()});
+$$('.showany').forEach(function(b){b.addEventListener('click',function(){b.closest('.step').classList.add('forced');renumber()})});
+$('#expall').addEventListener('click',function(){
+  var open=this.textContent==='Expand all';
+  $$('#flow details').forEach(function(d){d.open=open});this.textContent=open?'Collapse all':'Expand all';
+});
+$$('.hidedet').forEach(function(b){b.addEventListener('click',function(){var d=b.closest('details');d.open=false;var s=b.closest('.step');if(s)s.scrollIntoView({block:'start'})})});
+// pattern chips
+$$('.pchip').forEach(function(c){c.addEventListener('click',function(){
+  var p=$('#pp-'+c.dataset.pat),on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);p.hidden=!on;
+})});
+// search
+var items=$$('[data-s]');
+q.addEventListener('input',function(){
+  var v=q.value.trim().toLowerCase();st.search=v;
+  items.forEach(function(it){var hit=!v||it.textContent.toLowerCase().indexOf(v)>=0;it.classList.toggle('nomatch',!hit);if(v&&hit)$$('details',it).forEach(function(d){d.open=true})});
+  $$('.sec').forEach(function(sec){if(sec.id==='refs'||sec.id==='library')return;var its=$$('[data-s]',sec);if(!its.length)return;var any=its.some(function(i){return !i.classList.contains('nomatch')&&getComputedStyle(i).display!=='none'});sec.classList.toggle('nomatch',!!v&&!any)});
+  apply();
+});
+// navigation
+function ensureVisible(el){
+  var s=el.closest('.step');
+  if(s){var v=s.dataset.v;if(v!=='both'&&v!==st.visit){st.visit=v;set('visit',v)}s.classList.add('forced')}
+  var pv=el.closest('#posview');
+  if(el.closest('#sgrid')&&st.view==='pos'){st.view='steps';set('view','steps')}
+  var dv=el.closest('[data-v]');if(dv&&!s){var v2=dv.dataset.v;if(v2!=='both'&&v2!==st.visit){st.visit=v2;set('visit',v2)}}
+  if(el.closest('.nomatch')||el.classList.contains('nomatch')){q.value='';q.dispatchEvent(new Event('input'))}
+  apply();
+  var p=el.parentElement;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement}
+  if(el.classList.contains('ppanel')){el.hidden=false;var c=$('.pchip[data-pat="'+el.id.slice(3)+'"]');if(c)c.setAttribute('aria-pressed','true')}
+}
+function go(h){
+  var el=document.getElementById(h.slice(1));if(!el)return;
+  ensureVisible(el);
+  requestAnimationFrame(function(){el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(function(){el.classList.remove('flash')},900)});
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href');if(h.length<2)return;
+  if(a.closest('#posview')){st.view='steps';set('view','steps')}
+  e.preventDefault();var inSheet=a.closest('#sheet');if(inSheet)closeSheet(true);go(h);
+});
+// sheet
+var sheet=$('#sheet'),lastFocus=null;
+function openSheet(){lastFocus=document.activeElement;sheet.hidden=false;B.classList.add('sheet-open');var c=$('#sheetsteps a.cur')||$('#sheetsteps a');if(c)c.focus()}
+function closeSheet(nofocus){sheet.hidden=true;B.classList.remove('sheet-open');if(!nofocus&&lastFocus)lastFocus.focus()}
+$('#jumpbtn').addEventListener('click',openSheet);
+$$('[data-close]',sheet).forEach(function(b){b.addEventListener('click',function(){closeSheet()})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)closeSheet()});
+// progress
+var cur=null,ticking=false;
+function onScroll(){
+  var off=ctl.getBoundingClientRect().height+24,lv=liveSteps(),c=null;
+  var posOn=!$('#posview').hidden;
+  if(!posOn)lv.forEach(function(s){if(s.getBoundingClientRect().top<=off)c=s});
+  var flow=$('#flow'),fb=flow.getBoundingClientRect().bottom,txt;
+  var vlab=st.visit==='fu'?'Follow-up':'Initial eval';
+  if(st.search){txt=items.filter(function(i){return !i.classList.contains('nomatch')&&i.offsetParent!==null}).length+' matches'}
+  else if(posOn&&fb>off){txt=vlab+' · By position'}
+  else if(fb<=off){var secs=$$('.sec').filter(function(s){return s.id!=='flow'}),cs=null;secs.forEach(function(s){if(s.getBoundingClientRect().top<=off)cs=s});txt=cs?$('h2',cs).textContent:vlab;c=null}
+  else if(c){txt=vlab+' · '+c.dataset.n+' of '+visSteps().length+' · '+$('h3',c).textContent}
+  else txt=vlab;
+  $('#progtxt').textContent=txt;cur=c;
+  $$('.rail a,#sheetsteps a').forEach(function(a){a.classList.toggle('cur',!!c&&a.dataset.step===c.id)});
+  var i=c?lv.indexOf(c):-1;
+  $('#prev').disabled=posOn||i<=0;$('#next').disabled=posOn||i>=lv.length-1;
+}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;onScroll()})}},{passive:true});
+function step(d){var lv=liveSteps(),i=cur?lv.indexOf(cur):-1,n=lv[Math.max(0,Math.min(lv.length-1,i+d))];if(n)go('#'+n.id)}
+$('#prev').addEventListener('click',function(){step(-1)});$('#next').addEventListener('click',function(){step(1)});
+// copy
+function clean(el){var c=el.cloneNode(true);$$('sup.cite,.lab,button',c).forEach(function(x){x.remove()});c.innerHTML=c.innerHTML.replace(/<br\s*\/?>/g,'\n');return c.textContent.trim()}
+function copy(t,btn){
+  function ok(){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o},1200)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb();
+  function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}ta.remove()}
+}
+$$('.copy').forEach(function(b){b.addEventListener('click',function(){var tg=b.dataset.copy?$(b.dataset.copy):b.closest('.phr').querySelector('span');copy(clean(tg),b)})});
+// print
+var opened=[];
+window.addEventListener('beforeprint',function(){opened=$$('details:not([open])');opened.forEach(function(d){d.open=true})});
+window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false});B.classList.remove('pocketprint','hepprint');$$('.printme').forEach(function(x){x.classList.remove('printme')})});
+$('#printpocket').addEventListener('click',function(){B.classList.add('pocketprint');window.print()});
+$$('.printhep').forEach(function(b){b.addEventListener('click',function(){b.closest('.hep').classList.add('printme');B.classList.add('hepprint');window.print()})});
+apply();
+})();
+</script><script>(function(){
+  var ids = {}, linked = 0, unlinked = [];
+  document.querySelectorAll('#refs li[id]').forEach(function(li){ ids[li.id] = true; });
+  document.querySelectorAll('a[href^="#ref-"]').forEach(function(a){
+    var id = a.getAttribute('href').slice(1);
+    if (ids[id]) linked++; else unlinked.push(id);
+  });
+  window.playbookCites = { linked: linked, unlinked: unlinked, entries: Object.keys(ids).length };
+})();</script>
+</body></html>

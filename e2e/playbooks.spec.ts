@@ -383,94 +383,10 @@ test.describe("Every guide document, published or not", () => {
   }
 });
 
-/** The shoulder guide is served as a fixed asset (content/playbooks/shoulder-examination.html,
- *  see app/(app)/student/guides/shoulder-examination/route.ts). Two regressions are worth
- *  catching: the file falling out of the serverless bundle, which would 500 in production and
- *  never locally; and the gate coming off, which would publish a paid asset. */
-test.describe("Shoulder guide asset", () => {
-  const URL = "/student/guides/shoulder-examination";
-
-  test("is served whole to a subscriber and hidden from everyone else", async ({ page }) => {
-    const email = `pw-guide-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@school.edu`;
-    await signUpAndEnterApp(page, email);
-
-    // A .edu sign-in alone is not enough, and the miss is a 404 rather than a redirect —
-    // there is nothing here to upsell, the hub does that.
-    const locked = await page.request.get(URL);
-    expect(locked.status()).toBe(404);
-
-    await grantLimbicStudent(email);
-    const open = await page.request.get(URL);
-    expect(open.status()).toBe(200);
-    expect(open.headers()["content-type"]).toContain("text/html");
-    // Entitlement is per-request, so no shared cache may hold a copy.
-    expect(open.headers()["cache-control"]).toContain("no-store");
-
-    // The document arrives whole, not truncated or re-rendered.
-    const html = await open.text();
-    expect(html).toContain("<title>Shoulder Examination Playbook</title>");
-    expect(html).toContain('<section id="refs">');
-    expect(html.length).toBeGreaterThan(300_000);
-
-    // And it runs: the scripts that build recall, the citation links and the taught lanes
-    // all key off markup in that file, so if it were altered these counts move.
-    await page.goto(URL);
-    await expect(page.locator("#refs li")).toHaveCount(83);
-    await expect(page.locator("input[data-ck]")).toHaveCount(32);
-    const cites = await page.evaluate(() => (window as unknown as { playbookCites?: { linked: number; unlinked: string[] } }).playbookCites);
-    expect(cites?.unlinked, "every citation resolves to a reference").toEqual([]);
-    expect(cites?.linked).toBeGreaterThan(150);
-  });
-
-  /** Recall mode has to hide the answer wherever the answer is written, and a figure writes
-   *  it twice: once as labels inside the drawing, once as the legend beside it. Blurring only
-   *  the drawing left the legend sitting underneath in plain text, and the figure whose SVG
-   *  carries fewer than three labels was skipped by the recall wiring altogether — its legend
-   *  held the whole answer and was never hidden at all. Neither is visible in a screenshot of
-   *  the unblurred page, and neither moves a count, so it is asserted on the computed style. */
-  test("recall hides a figure's legend, not just the labels inside it", async ({ page }) => {
-    const email = `pw-recall-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@school.edu`;
-    await signUpAndEnterApp(page, email);
-    await grantLimbicStudent(email);
-    await page.goto(URL);
-
-    const legends = page.locator("figure:has(.figgrid > div)");
-    const count = await legends.count();
-    expect(count, "the guide still has figures carrying a legend").toBeGreaterThan(0);
-
-    await page.getByRole("button", { name: "Recall all" }).click();
-
-    for (let i = 0; i < count; i++) {
-      const fig = legends.nth(i);
-      const title = (await fig.locator(".figtitle").textContent())?.trim() ?? `figure ${i}`;
-      // Every figure with a legend takes part, whatever its label count.
-      await expect(fig, `${title} was skipped by recall`).toHaveClass(/labels-hidden/);
-      // The answer is hidden, and the label naming the question is not — the same split the
-      // tables use, where the first column stays readable.
-      const answer = fig.locator(".figgrid .t1, .figgrid .t2").first();
-      await expect(answer, `${title} leaks its answer`).toHaveCSS("filter", "blur(5px)");
-      await expect(fig.locator(".figgrid .lbl").first(), `${title} hides its own prompt`).toHaveCSS(
-        "filter",
-        "none",
-      );
-    }
-
-    // One entry lifts on click without giving away the ones beside it.
-    const grid = legends.last().locator(".figgrid > div");
-    await grid.first().click();
-    await expect(grid.first().locator(".t1")).toHaveCSS("filter", "none");
-    await expect(grid.nth(1).locator(".t1"), "lifting one entry revealed its neighbour").toHaveCSS(
-      "filter",
-      "blur(5px)",
-    );
-  });
-});
-
-/** The shoulder playbook was retired in favour of the guide served whole from content/
- *  (see the asset test above). Its slug still has to lead somewhere: students bookmark a
- *  playbook URL and a dead one looks like the product lost a region. */
+/** An early data-built shoulder playbook was retired. Its slug still has to lead somewhere:
+ *  students bookmark a playbook URL and a dead one looks like the product lost a region. */
 test.describe("Retired shoulder playbook", () => {
-  test("its old URL leads to the served guide, and it is gone from the data", () => {
+  test("its old URL leads to the shoulder guide, and it is gone from the data", () => {
     expect(PLAYBOOKS.map((p) => p.slug)).not.toContain("shoulder");
   });
 
@@ -480,13 +396,13 @@ test.describe("Retired shoulder playbook", () => {
     await grantLimbicStudent(email);
 
     await page.goto("/student/playbooks/shoulder");
-    await page.waitForURL(/\/student\/guides\/shoulder-examination$/);
-    await expect(page.locator("#refs li")).toHaveCount(83);
+    await page.waitForURL(/\/student\/playbooks\/shoulder-examination$/);
+    await expect(page.frameLocator("iframe.guide-frame-doc").locator("article.step").first()).toBeVisible();
   });
 });
 
-/** The guide is reached by ordinary navigation, so it has to offer a way back — it is a
- *  standalone document and carries none of Limbic's own chrome. */
+/** A guide that opens on its own (not `inShell`) is reached by ordinary navigation, so it has
+ *  to offer a way back — it is a standalone document and carries none of Limbic's own chrome. */
 test("the served guide links back into Limbic", async ({ page }) => {
   const email = `pw-guideback-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@school.edu`;
   await signUpAndEnterApp(page, email);
@@ -495,10 +411,10 @@ test("the served guide links back into Limbic", async ({ page }) => {
   await page.goto("/student/playbooks");
   // Picked by its card rather than by position: the hub's order is editorial (see GUIDES).
   await page
-    .locator(".playbook-hub-card", { has: page.locator(".playbook-hub-card-name", { hasText: /^Shoulder$/ }) })
+    .locator(".playbook-hub-card", { has: page.locator(".playbook-hub-card-name", { hasText: /^Neurologic Examination$/ }) })
     .getByRole("link", { name: "Open" })
     .click();
-  await page.waitForURL(/\/student\/guides\/shoulder-examination$/);
+  await page.waitForURL(/\/student\/guides\/neuro-examination$/);
 
   await page.getByRole("link", { name: /Limbic/ }).first().click();
   await page.waitForURL(/\/student\/playbooks$/);

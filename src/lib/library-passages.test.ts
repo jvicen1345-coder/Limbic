@@ -33,9 +33,9 @@ function passagesFor(slug: string): LibraryPassage[] {
 }
 
 /** Lowest plausible passage count per document. Observed counts at the time of writing, in
- *  the same order: 422, 231, 181, 224, 160, 202, 560, 292 | 362, 212, 186. */
+ *  the same order: 202, 231, 186, 197, 200, 202, 560, 292, 253, 226, 211 | 362, 212, 186. */
 const FLOOR: Record<string, number> = {
-  "shoulder-examination": 300,
+  "shoulder-examination": 160,
   "neuro-examination": 160,
   "hip-examination": 130,
   "knee-examination": 160,
@@ -43,6 +43,9 @@ const FLOOR: Record<string, number> = {
   "joint-mobilization": 140,
   "muscle-oina": 400,
   "low-back": 200,
+  "elbow": 170,
+  "wrist-hand": 150,
+  "thoracic-spine": 140,
   "neuro-exam-prep": 250,
   "cervical-exam-prep": 150,
   "motor-control-exam-prep": 130,
@@ -86,22 +89,17 @@ describe("playbook passage extraction", () => {
     }
   });
 
-  it("indexes the prose and statnotes the in-page filter cannot match", () => {
-    // The reason this index exists. The playbooks' own filter collects table rows, numcells,
-    // reference entries, drill cases and callouts — a `p.statnote` is none of those, so it is
-    // unreachable from inside the document it lives in.
+  it("indexes the prose the in-page filter cannot match", () => {
+    // The reason this index exists. A playbook's own filter collects table rows, reference
+    // entries and callouts — a plain paragraph is none of those, so it is unreachable from
+    // inside the document it lives in. The knee's posterior-pain differential is one.
     const knee = passagesFor("knee-examination");
-    const statnotes = knee.filter((passage) => passage.kind === "statnote");
-    assert.ok(statnotes.length >= 5, `expected the knee's statnotes, found ${statnotes.length}`);
+    const prose = knee.filter((passage) => passage.kind === "prose");
+    assert.ok(prose.length >= 20, `expected the knee's prose, found ${prose.length}`);
 
-    const apley = statnotes.find((passage) => passage.text.includes("Apley sums"));
-    assert.ok(apley, "the meniscal-test arithmetic statnote is missing from the index");
-    assert.equal(apley.sectionId, "special", "it should deep-link to the special tests section");
-
-    assert.ok(
-      knee.some((passage) => passage.kind === "prose"),
-      "the knee guide produced no prose passages"
-    );
+    const posterior = prose.find((passage) => passage.text.includes("Baker's cyst"));
+    assert.ok(posterior, "the posterior knee differential is missing from the index");
+    assert.equal(posterior.sectionId, "flow", "it should deep-link to the visit flow");
   });
 
   it("does not index a paragraph twice when another unit already carries it", () => {

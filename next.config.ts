@@ -11,7 +11,6 @@ const nextConfig: NextConfig = {
   // app/(app)/student/guides. Nothing imports them, so the tracer cannot see them and would
   // leave them out of the serverless bundle — which fails in production and never locally.
   outputFileTracingIncludes: {
-    "/student/guides/shoulder-examination": ["content/playbooks/*.html"],
     "/student/guides/[guide]": ["content/playbooks/*.html"],
     // Library search reads both content directories to build its index (see
     // lib/library-index.ts). A Server Action is served by the route that invokes it, so every

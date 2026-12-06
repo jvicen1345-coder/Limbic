@@ -1,0 +1,621 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knee · Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>:root{
+  --bg:#f4f6f3; --surface:#ffffff; --surface-2:#e9eee7; --ink:#18221b; --ink-2:#4a5a4f; --line:#d3ddd4; --line-strong:#b4c2b7;
+  --accent:#1f6a4a; --accent-soft:#dcefe4; --accent-ink:#ffffff;
+  --gap:#8a5a00; --gap-bg:#fdf3dc; --gap-line:#e8c878;
+  --ok:#1f7a4d; --ok-bg:#e1f3e9; --bad:#b3261e; --bad-bg:#fbe5e3;
+  --display:"Literata",Georgia,serif; --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#101511; --surface:#161d18; --surface-2:#1f2822; --ink:#e4ece6; --ink-2:#a3b5a8; --line:#2c3a31; --line-strong:#3e5145;
+  --accent:#7fd0a3; --accent-soft:#1d3427; --accent-ink:#0f1511;
+  --gap:#f0c56a; --gap-bg:#2d2513; --gap-line:#5c4a20; --ok:#6fd09c; --ok-bg:#15301f; --bad:#f08c84; --bad-bg:#3a1a18; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#101511; --surface:#161d18; --surface-2:#1f2822; --ink:#e4ece6; --ink-2:#a3b5a8; --line:#2c3a31; --line-strong:#3e5145;
+  --accent:#7fd0a3; --accent-soft:#1d3427; --accent-ink:#0f1511;
+  --gap:#f0c56a; --gap-bg:#2d2513; --gap-line:#5c4a20; --ok:#6fd09c; --ok-bg:#15301f; --bad:#f08c84; --bad-bg:#3a1a18; color-scheme:dark;}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.55;padding:0 16px 64px;overflow-wrap:anywhere}
+body.sheet-open{overflow:hidden}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3,h4,h5{font-family:var(--display);font-weight:650;margin:0;line-height:1.2}
+h4,h5{font-family:var(--body);font-weight:600;font-size:14px}
+p{margin:0}
+a{color:var(--accent)}
+ul,ol{margin:6px 0;padding-left:20px}
+li{margin:2px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.small{font-size:13.5px;color:var(--ink-2)}
+.mast{padding:28px 0 12px;display:grid;gap:10px}
+.mast h1{font-size:clamp(30px,6vw,44px)}
+.lede{font-size:17px;color:var(--ink-2)}
+.byline{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.sgcard{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--surface);text-decoration:none;color:var(--ink);max-width:520px}
+.sgcard span:last-child{font-size:13.5px;color:var(--ink-2)}
+.howto{font-size:14px;color:var(--ink-2)}
+/* labels + cites */
+.lab{display:inline-block;font-family:var(--mono);font-size:10px;line-height:1.3;padding:0 5px;border:1px dashed var(--line-strong);border-radius:4px;color:var(--ink-2);vertical-align:1px;text-transform:lowercase;font-weight:400;letter-spacing:0}
+sup.cite{font-family:var(--mono);font-size:10px;line-height:0;color:var(--ink-2)}
+sup.cite a{color:var(--ink-2);text-decoration:none}
+/* control bar */
+.ctl{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:6px 12px;font-size:13.5px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.seg.sm button{padding:4px 10px;font-size:12.5px}
+.prog{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.prog button{border:1px solid var(--line-strong);background:var(--surface);border-radius:6px;width:30px;height:30px;flex:none}
+.prog button:disabled{opacity:.35;cursor:default}
+#progtxt{font-family:var(--mono);font-size:12px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;text-align:center}
+#jumpbtn{border:1px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:8px;padding:6px 12px;font-size:13.5px}
+@media (max-width:560px){.ctl .seg{order:0}#jumpbtn{order:1;margin-left:auto}.prog{order:2;flex-basis:100%}}
+.searchrow{padding:10px 0}
+#q{width:100%;padding:9px 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+/* sections */
+.sec{padding:26px 0 8px;scroll-margin-top:70px}
+.sec>h2{font-size:24px;margin-bottom:10px}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:10px}
+.sechead h2{font-size:24px}
+.fmeta{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.lede2{color:var(--ink-2);margin-bottom:10px;font-size:14.5px}
+.ftools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.psel{display:flex;align-items:center;gap:8px;position:relative}
+.psel span{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+.psel select{appearance:none;-webkit-appearance:none;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23889'/%3E%3C/svg%3E") no-repeat right 10px center;padding:6px 28px 6px 10px;font:inherit;font-size:14px;color:var(--ink);max-width:100%}
+.obtn{margin-left:auto;border:1px solid var(--line-strong);background:none;border-radius:8px;padding:5px 10px;font-size:13px}
+@media (max-width:560px){.psel{flex-basis:100%;flex-wrap:wrap}.psel select{flex:1;width:100%}.obtn{margin-left:auto}}
+body[data-visit="fu"] .psel, body[data-visit="fu"] .ftools .seg{display:none}
+.pnotes{margin:8px 0 12px}
+.pnote{display:none;font-size:14px;color:var(--ink-2);padding:6px 10px;border-left:3px solid var(--accent)}
+body[data-path="all"] .pnote[data-p="all"],body[data-path="acute"] .pnote[data-p="acute"],body[data-path="leg"] .pnote[data-p="leg"],body[data-path="chronic"] .pnote[data-p="chronic"],body[data-path="buttock"] .pnote[data-p="buttock"],body[data-path="serious"] .pnote[data-p="serious"]{display:block}
+body[data-visit="fu"] .pnote{display:none!important}
+body[data-visit="eval"] [data-v="fu"]{display:none!important}
+body[data-visit="fu"] [data-v="eval"]{display:none!important}
+/* grid + rail */
+.sgrid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:start}
+.rail{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}
+@media (max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}.rail{display:none}}
+ol.rl,.rail ol{list-style:none;margin:0;padding:0}
+ol.rl li a,.rail li a{display:grid;grid-template-columns:2.4em 1fr;padding:6px 7px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:14px}
+ol.rl li a:hover,.rail li a:hover{background:var(--surface)}
+ol.rl li a .n,.rail li a .n{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);padding-top:2px}
+ol.rl li a.cur,.rail li a.cur{font-weight:600}
+ol.rl li a.cur .n,.rail li a.cur .n{color:var(--accent)}
+.sec-ol,.qjump ol{counter-reset:n}
+.sec-ol li a::before,.qjump ol li a::before{counter-increment:n;content:counter(n,decimal-leading-zero);font-family:var(--mono);font-size:11.5px;color:var(--ink-2);padding-top:2px}
+@media (min-width:700px){.qjump ol,.sec-ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+.rail li.dim a{opacity:.45}
+/* step card */
+.steps{display:grid;gap:16px;min-width:0}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;scroll-margin-top:70px;display:grid;gap:10px;min-width:0}
+.sh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sh .num{font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:500}
+.sh h3{font-size:19px;flex:1;min-width:0}
+.vtag,.rtag{font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:1px 6px;border-radius:4px;background:var(--surface-2);color:var(--ink-2)}
+.why{color:var(--ink-2);font-size:14.5px}
+.meta2{font-family:var(--mono);font-size:11.5px;color:var(--ink-2)}
+.meta2 .tm{font:inherit}
+.dimnote{display:none;font-size:13.5px;color:var(--ink-2)}
+.showany{border:1px solid var(--line-strong);background:none;border-radius:6px;padding:2px 8px;font-size:12.5px;margin-left:6px}
+.step.dimmed:not(.forced)>*:not(.sh):not(.meta2):not(.dimnote){display:none!important}
+.step.dimmed:not(.forced){opacity:.75;border-style:dashed}
+.step.dimmed:not(.forced) .dimnote{display:block}
+.focus{display:none;border:1px solid var(--accent);border-left-width:4px;border-radius:8px;padding:8px 10px;background:var(--accent-soft);font-size:14.5px}
+body[data-visit="eval"][data-path="acute"] .focus[data-p="acute"],body[data-visit="eval"][data-path="leg"] .focus[data-p="leg"],body[data-visit="eval"][data-path="chronic"] .focus[data-p="chronic"],body[data-visit="eval"][data-path="buttock"] .focus[data-p="buttock"],body[data-visit="eval"][data-path="serious"] .focus[data-p="serious"]{display:block}
+.do h4,.say h4,.pick h4{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);font-weight:500;margin-bottom:2px}
+.do ul{margin:0}
+.say{border-left:3px solid var(--line-strong);padding:4px 0 4px 12px;font-size:14.5px;display:grid;gap:3px}
+.say .more{font-size:12.5px;color:var(--ink-2);font-family:var(--mono)}
+.say.full{margin-bottom:10px}
+.miss{background:var(--gap-bg);border:1px solid var(--gap-line);border-radius:8px;padding:8px 10px;font-size:14px}
+.miss b{color:var(--gap)}
+.stopbox{background:var(--bad-bg);border:1px solid var(--bad);border-radius:8px;padding:8px 10px;font-size:14px}
+.stopbox b{color:var(--bad)}
+.decide{border:1.5px dashed var(--accent);border-radius:8px;padding:8px 10px;font-size:14px}
+.decide ul{margin:4px 0 0}
+.golinks{display:flex;flex-wrap:wrap;gap:6px}
+.go{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;padding:3px 8px;border:1px solid var(--line-strong);border-radius:20px;text-decoration:none;color:var(--ink-2)}
+/* pattern chips */
+.pick{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.pchip{border:1px solid var(--line-strong);background:var(--surface);border-radius:20px;padding:4px 10px;font-size:13px}
+.pchip.likely{outline:2px solid var(--accent);outline-offset:1px}
+.pchip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.likelynote{font-size:12px;color:var(--ink-2);margin-top:6px}
+.ppanel{margin-top:10px;padding:10px;border-radius:8px;background:var(--accent-soft);font-size:14px;scroll-margin-top:70px}
+.ppanel h5{font-size:15px;margin-bottom:4px}
+.lad,.plinks{margin-top:6px}
+/* full detail */
+details.det{border:0}
+details.det>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:8px;cursor:pointer}
+details.det>summary::-webkit-details-marker{display:none}
+.dl{font-weight:600;font-size:14px}
+details.det[open] .dl{font-size:0}
+details.det[open] .dl::after{content:"Hide detail";font-size:14px}
+.dc{font-family:var(--mono);font-size:11px;color:var(--ink-2);flex:1;min-width:0}
+.chev{font-size:18px;transition:transform .15s;line-height:1}
+details.det[open] .chev{transform:rotate(90deg)}
+.detin{padding:12px 0 0;display:grid;gap:10px;min-width:0}
+.hdwrap{text-align:center}
+.hidedet{border:1px solid var(--line-strong);background:var(--surface);border-radius:20px;padding:5px 14px;font-size:13px}
+.callout{border-left:3px solid var(--accent);padding:6px 10px;background:var(--surface-2);border-radius:0 8px 8px 0;font-size:14px}
+.cap{font-size:12.5px;color:var(--ink-2)}
+details.fig>summary{cursor:pointer;font-size:14px;color:var(--accent)}
+figure{margin:8px 0 0;padding:10px;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+figure svg{display:block;width:100%;height:auto;max-width:100%}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:6px}
+.pn{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.pn a{text-decoration:none}
+/* tables */
+.tbl-wrap{container-type:inline-size;width:100%}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface)}
+th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:500;padding:8px;border-bottom:1px solid var(--line-strong)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{background:var(--surface-2);font-weight:600;width:28%}
+td ul{margin:0;padding-left:18px}
+@container (max-width:600px){
+  table,thead,tbody,tr,td{display:block!important;width:100%!important}
+  thead{display:none!important}
+  tbody{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  tr{border-top:1px solid var(--line)}
+  tr:first-child{border-top:0}
+  td{border:0!important;padding:2px 12px!important;background:none!important}
+  td:first-child{padding:10px 12px 2px!important;font-weight:600}
+  td:last-child{padding-bottom:10px!important}
+  td[data-label]::before{content:attr(data-label) "  ";font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+  table.t2 td[data-label]::before{content:none}
+}
+/* position view */
+.posgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin-top:10px}
+.posgrp{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.posgrp h4{font-family:var(--display);font-size:16px;margin-bottom:6px}
+.posgrp ul{padding-left:16px}
+.posgrp li.dim{opacity:.4}
+.stag{font-family:var(--mono);font-size:10px;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 4px;white-space:nowrap}
+/* stop cards */
+.stopgrid,.mini,.txgrid,.hepgrid,.phgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+.stopcard{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--bad);border-radius:10px;padding:12px;font-size:14px}
+.stopcard.gap{border-top-color:var(--gap)}
+.stopcard h4{font-size:15px;margin-bottom:4px}
+.mstep{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.mstep header{display:flex;gap:8px;align-items:baseline}
+.mstep .num{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.ex{font-size:13.5px;color:var(--ink-2);font-style:italic;margin-top:4px}
+.txcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;scroll-margin-top:70px}
+.txcard h5{font-size:15px;margin-bottom:4px;font-family:var(--display)}
+.notebox{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.notebox pre{white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;margin:0 0 8px}
+.copy,.printhep,#printpocket{border:1px solid var(--line-strong);background:var(--surface);border-radius:6px;padding:3px 10px;font-size:12.5px}
+.qblock{margin-top:18px;scroll-margin-top:70px}
+.qblock h3{font-size:19px;margin-bottom:8px}
+#pocket{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.pocketlist{font-size:14px}
+.hep{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;display:grid;gap:6px;scroll-margin-top:70px}
+.phg{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.phr{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:13.5px;padding:4px 0;border-top:1px solid var(--line)}
+.phr:first-of-type{border-top:0}
+.phr .copy{flex:none}
+details.oq{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gap);border-radius:8px;padding:8px 12px;margin-bottom:8px}
+details.oq summary{cursor:pointer;font-weight:600}
+details.oq p{margin-top:6px;font-size:14px}
+/* library */
+.libgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.libcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.libcard h3{font-size:17px;margin-bottom:6px}
+.libcard ul{list-style:none;padding:0}
+.libcard li{padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.libcard li:first-child{border-top:0}
+.libcard a{font-weight:600;text-decoration:none}
+.ldesc{display:block;font-size:12.5px;color:var(--ink-2)}
+.slib .rtag{font-size:10px;text-transform:uppercase}
+.slib{--c-cerv:#2f5d9a;--c-cerv-bg:#e3ecf8;--c-thor:#8a5a00;--c-thor-bg:#fdf3dc;--c-lumb:#1f6a4a;--c-lumb-bg:#dcefe4;--c-spine:#6b3fa0;--c-spine-bg:#efe6f8;--c-gen:#555;--c-gen-bg:#ececec}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .slib{--c-cerv:#9cc0f0;--c-cerv-bg:#1b2a3f;--c-thor:#f0c56a;--c-thor-bg:#2d2513;--c-lumb:#7fd0a3;--c-lumb-bg:#1d3427;--c-spine:#cfb1f2;--c-spine-bg:#2c2140;--c-gen:#bbb;--c-gen-bg:#2a2a2a}}
+:root[data-theme="dark"] .slib{--c-cerv:#9cc0f0;--c-cerv-bg:#1b2a3f;--c-thor:#f0c56a;--c-thor-bg:#2d2513;--c-lumb:#7fd0a3;--c-lumb-bg:#1d3427;--c-spine:#cfb1f2;--c-spine-bg:#2c2140;--c-gen:#bbb;--c-gen-bg:#2a2a2a}
+.r-cervical{color:var(--c-cerv);background:var(--c-cerv-bg)}.r-thoracic{color:var(--c-thor);background:var(--c-thor-bg)}.r-lumbar{color:var(--c-lumb);background:var(--c-lumb-bg)}.r-spine{color:var(--c-spine);background:var(--c-spine-bg)}.r-general{color:var(--c-gen);background:var(--c-gen-bg)}
+.rtag.this{background:var(--accent);color:var(--accent-ink)}
+.cur{font-weight:600}
+ol.refs{font-size:13px;padding-left:24px}
+ol.refs li{margin:4px 0}
+.foot{border-top:1px solid var(--line);margin-top:30px;padding-top:12px;font-size:13px;color:var(--ink-2);display:grid;gap:4px}
+/* sheet */
+#sheet{position:fixed;inset:0;z-index:50}
+.sbk{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.spanel{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:640px;max-height:82vh;overflow:auto;background:var(--bg);border-radius:16px 16px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+.shd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.shd button{border:1px solid var(--line-strong);background:var(--surface);border-radius:6px;padding:3px 10px}
+.slab{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--ink-2);margin:10px 0 4px}
+.flash{outline:3px solid var(--accent);outline-offset:3px;transition:outline-color .8s}
+/* search */
+.nomatch{display:none!important}
+@media (max-width:560px){.step,.sec,.txcard,.hep,.qblock,.ppanel{scroll-margin-top:106px}}
+/* print */
+@media print{.ctl,.searchrow,.ftools,#sheet,.rail,.copy,.printhep,#printpocket,.hidedet{display:none!important}body{background:#fff;color:#000}}
+body.pocketprint *{visibility:hidden}body.pocketprint #pocket,body.pocketprint #pocket *{visibility:visible}body.pocketprint #pocket{position:absolute;left:0;top:0;width:100%}
+body.hepprint *{visibility:hidden}body.hepprint .printme,body.hepprint .printme *{visibility:visible}body.hepprint .printme{position:absolute;left:0;top:0;width:100%}
+body[data-path="all"] .pnote[data-p="all"],body[data-path="anterior"] .pnote[data-p="anterior"],body[data-path="medial"] .pnote[data-p="medial"],body[data-path="lateral"] .pnote[data-p="lateral"],body[data-path="posterior"] .pnote[data-p="posterior"],body[data-path="serious"] .pnote[data-p="serious"]{display:block}body[data-visit="eval"][data-path="anterior"] .focus[data-p="anterior"],body[data-visit="eval"][data-path="medial"] .focus[data-p="medial"],body[data-visit="eval"][data-path="lateral"] .focus[data-p="lateral"],body[data-visit="eval"][data-path="posterior"] .focus[data-p="posterior"],body[data-visit="eval"][data-path="serious"] .focus[data-p="serious"]{display:block}</style></head><body data-visit="eval" data-path="all" data-view="steps"><div class="wrap">
+<header class="mast"><p class="eyebrow">Orthopaedic physical therapy · Knee</p><h1>Knee Playbook</h1>
+<p class="lede">Eval and follow-up flow for knee pain: locate it, screen for red flags, test ligaments and menisci, classify the movement, treat.</p>
+<p class="byline">Jonathan Vicencio, SPT · Updated Dec 4, 2026</p>
+<div class="sgcard"><span class="eyebrow">For students in class</span><b>Study guide coming</b><span>No matching study guide yet; ask for one to link it here.</span></div>
+<p class="howto">Pick the visit and the presentation, then work down the steps. ☰ Jump to gets you anywhere; the green Full detail bar opens tables and figures.</p></header>
+<div class="ctl" id="ctl"><div class="seg" role="group" aria-label="Visit"><button data-visit="eval" type="button">Initial eval</button><button data-visit="fu" type="button">Follow-up</button></div>
+<div class="prog"><button id="prev" type="button" aria-label="Previous step">←</button><span id="progtxt">Initial eval</span><button id="next" type="button" aria-label="Next step">→</button></div>
+<button id="jumpbtn" type="button">☰ Jump to</button></div>
+<div class="searchrow"><input id="q" type="search" placeholder="Search tests, signs, treatments…" aria-label="Search the playbook"></div>
+<section id="flow" class="sec"><div class="sechead"><h2>Visit flow</h2><p class="fmeta"><span id="fmeta"></span> <span class="lab">general</span></p></div>
+<div class="ftools"><label class="psel"><span>Presentation</span><select id="path"><option value="all">All steps</option><option value="anterior">Anterior knee pain</option><option value="medial">Medial knee pain</option><option value="lateral">Lateral knee pain</option><option value="posterior">Posterior knee pain</option><option value="serious">Acute trauma or possible serious cause</option></select></label>
+<div class="seg sm" role="group" aria-label="View"><button data-view="steps" type="button">Steps</button><button data-view="pos" type="button">By position</button></div>
+<button id="expall" type="button" class="obtn">Expand all</button></div>
+<div class="pnotes"><p class="pnote" data-p="all">Every eval step is shown.</p><p class="pnote" data-p="anterior">PFP, patellar tendinopathy, OA, quadriceps tendinopathy.<sup class="cite"><a href="#ref-1">1</a></sup></p><p class="pnote" data-p="medial">OA, MCL, medial meniscus, ACL, pes anserine bursitis, PFP.<sup class="cite"><a href="#ref-1">1</a></sup></p><p class="pnote" data-p="lateral">OA, LCL, lateral meniscus, ITB syndrome.<sup class="cite"><a href="#ref-1">1</a></sup></p><p class="pnote" data-p="posterior">OA, hamstring strain, PCL, proximal gastroc/distal hamstring, Baker's cyst.<sup class="cite"><a href="#ref-1">1</a></sup></p><p class="pnote" data-p="serious">Apply the Ottawa knee rules; screen DVT, compartment syndrome, septic arthritis. Screen, document, refer.<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></p></div>
+<div id="posview" hidden><p class="small">Grouped by patient position so you change position as few times as possible. Order is an <span class="lab">example</span>.</p><div class="posgrid"><div class="posgrp"><h4>Seated</h4><ul><li data-step="e1" data-v="eval"><a href="#s-e1">Interview</a> <span class="stag" data-for="e1">Step</span></li><li data-step="e5" data-v="eval"><a href="#s-e5">AP/PA with distraction</a> <span class="stag" data-for="e5">Step</span></li><li data-step="f1" data-v="fu"><a href="#s-f1">Check in</a> <span class="stag" data-for="f1">Step</span></li><li data-step="f2" data-v="fu"><a href="#s-f2">Re-test</a> <span class="stag" data-for="f2">Step</span></li><li data-step="f3" data-v="fu"><a href="#s-f3">Decide</a> <span class="stag" data-for="f3">Step</span></li></ul></div><div class="posgrp"><h4>Standing</h4><ul><li data-step="e2" data-v="eval"><a href="#s-e2">Posture</a> <span class="stag" data-for="e2">Step</span></li><li data-step="e3" data-v="eval"><a href="#s-e3">Gait, squats, step down, crouch</a> <span class="stag" data-for="e3">Step</span></li><li data-step="e9" data-v="eval"><a href="#s-e9">SLS, step-down</a> <span class="stag" data-for="e9">Step</span></li><li data-step="b1" data-v="both"><a href="#s-b1">Movement retraining, loading</a> <span class="stag" data-for="b1">Step</span></li></ul></div><div class="posgrp"><h4>Supine</h4><ul><li data-step="e4" data-v="eval"><a href="#s-e4">AROM/PROM flexion, extension</a> <span class="stag" data-for="e4">Step</span></li><li data-step="e5" data-v="eval"><a href="#s-e5">TF AP/PA, patellar glides</a> <span class="stag" data-for="e5">Step</span></li><li data-step="e6" data-v="eval"><a href="#s-e6">Quad static, Thomas</a> <span class="stag" data-for="e6">Step</span></li><li data-step="e7" data-v="eval"><a href="#s-e7">Ottawa, valgus/varus, Lachman, drawers, McMurray</a> <span class="stag" data-for="e7">Step</span></li><li data-step="e8" data-v="eval"><a href="#s-e8">Anterior, medial, lateral palpation</a> <span class="stag" data-for="e8">Step</span></li><li data-step="e9" data-v="eval"><a href="#s-e9">Thomas tibial rotation</a> <span class="stag" data-for="e9">Step</span></li><li data-step="b1" data-v="both"><a href="#s-b1">Joint and soft tissue mobilization</a> <span class="stag" data-for="b1">Step</span></li></ul></div><div class="posgrp"><h4>Prone</h4><ul><li data-step="e6" data-v="eval"><a href="#s-e6">Hamstring static, glute max MMT</a> <span class="stag" data-for="e6">Step</span></li><li data-step="e7" data-v="eval"><a href="#s-e7">Dial test</a> <span class="stag" data-for="e7">Step</span></li><li data-step="e8" data-v="eval"><a href="#s-e8">Posterior palpation</a> <span class="stag" data-for="e8">Step</span></li></ul></div><div class="posgrp"><h4>Back to seated</h4><ul><li data-step="b2" data-v="both"><a href="#s-b2">Re-test, education</a> <span class="stag" data-for="b2">Step</span></li><li data-step="b3" data-v="both"><a href="#s-b3">Document</a> <span class="stag" data-for="b3">Step</span></li></ul></div></div></div>
+<div class="sgrid" id="sgrid"><nav class="rail" aria-label="Steps"><ol id="rail"></ol></nav><div class="steps"><article class="step" id="s-e1" data-id="e1" data-v="eval" data-tme="10" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Subjective and red flags</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Find the mechanism and the clues that point to a structure, and screen for serious causes.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">10</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="focus" data-p="serious"><b>For this presentation</b> Ottawa knee rules decide the X-ray (see Special tests). DVT: swelling, calf cramping, bluish leg.<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></div>
+<div class="do"><h4>Do</h4><ul><li>Age, mechanism, aggravating/easing, 24-h pattern, morning stiffness 30–60 min<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Clicking/catching/locking (meniscus); giving way (meniscus, ligament, quad control)<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-3">3</a></sup></li><li>N/T → screen lumbar spine; knee pain can come from L/S, SIJ, hip<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Irritability from pain, night/rest pain, disability<sup class="cite"><a href="#ref-3">3</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Locking:</b> “Does the knee ever lock or catch so you can't straighten it?”</p><p><b>Giving way:</b> “Does it give way on you?”</p></div>
+<div class="miss"><b>Commonly missed</b> Not asking about calf swelling and cramping in a swollen, painful leg.</div>
+<div class="stopbox"><b>Stop and refer</b> Fracture (can't bear weight), DVT, compartment syndrome, arterial occlusion, septic arthritis → refer.<sup class="cite"><a href="#ref-1">1</a></sup> <a href="#stop">All stop-and-refer lines</a></div>
+<div class="decide"><b>Decide</b><ul><li>Red flags → <a href="#stop">Stop and refer</a></li><li>Locking/catching → <a href="#tx-mensc">Treatment: Meniscal tear</a></li><li>Giving way after a pop → <a href="#s-e7">Step: Special tests</a></li></ul></div>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">2 notes</span><span class="chev">›</span></summary><div class="detin"><div class="callout">Pediatric: Osgood-Schlatter (tibial tubercle pain, girls 10–12, boys 12–14, growth spurt, running/jumping), PFP, ACL injury.<sup class="cite"><a href="#ref-1">1</a></sup></div>
+<div class="callout">Healing: muscle I 0–2 wk, II 4 d–3 mo, III 3 wk–6 mo; ligament II 3 wk, III 5 wk–1 yr; tendinitis 3–7 wk, tendinosis 3–12 mo; bone 5 wk.<sup class="cite"><a href="#ref-1">1</a></sup></div><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e2" data-id="e2" data-v="eval" data-tme="3" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Posture</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Scan proximal to distal for alignment that loads the painful structure.</p>
+<p class="meta2"><span class="pos">Standing</span> · ≈<span class="tm">3</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="do"><h4>Do</h4><ul><li>Pelvis level; gluteal atrophy; femoral rotation (palpate condyles)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Genu valgum/varum (feet together, 2 finger spaces normal)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Patella: normal, baja, alta; edema; VMO atrophy<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Tibial varum/valgum; favoring one side<sup class="cite"><a href="#ref-2">2</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Stand:</b> “Stand evenly; any pain just standing?”</p></div>
+<div class="miss"><b>Commonly missed</b> Ignoring foot pronation or a rigid foot driving the knee.</div>
+<div class="decide"><b>Decide</b><ul><li>Valgus / femoral MR → <a href="#tx-tfrval">Treatment: Tibiofemoral rotation with valgus (TFRval)</a></li><li>Varus → <a href="#tx-tfrvar">Treatment: Tibiofemoral rotation with varus (TFRvar)</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e3" data-id="e3" data-v="eval" data-tme="5" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Functional tasks</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Watch loaded flexion and find the movement fault.</p>
+<p class="meta2"><span class="pos">Standing</span> · ≈<span class="tm">5</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="do"><h4>Do</h4><ul><li>Gait: knee extended at terminal stance, ≈60° flexion in swing<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Double/single-leg squat, step down: valgus moment, hip–knee–foot relation<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Crouch with overpressure (highly provocative)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Return to sport: star excursion balance<sup class="cite"><a href="#ref-2">2</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Step down:</b> “Step down slowly from this step.”</p></div>
+<div class="miss"><b>Commonly missed</b> Doing crouch early in an irritable knee.</div>
+<div class="decide"><b>Decide</b><ul><li>Valgus with loading → <a href="#tx-tfrval">Treatment: Tibiofemoral rotation with valgus (TFRval)</a></li><li>Pain with squat/stairs → <a href="#tx-pfp">Treatment: Patellofemoral pain</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e4" data-id="e4" data-v="eval" data-tme="5" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>AROM, PROM and end-feel</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Measure range and grade irritability.</p>
+<p class="meta2"><span class="pos">Supine</span> · ≈<span class="tm">5</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="do"><h4>Do</h4><ul><li>Flexion (check soft-tissue approximation both sides) and extension<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Symptoms before end-feel = high; at end-feel = moderate; with OP = low<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Extensor lag on active extension<sup class="cite"><a href="#ref-2">2</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>PROM:</b> “Tell me when you feel it stop.”</p></div>
+<div class="miss"><b>Commonly missed</b> Missing a small extension loss.</div>
+<div class="decide"><b>Decide</b><ul><li>Capsular, flexion &gt; extension → <a href="#tx-oa">Treatment: Knee OA (stiffness / mobility deficits)</a></li><li>Limited, capsular → <a href="#s-e5">Step: Joint play</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e5" data-id="e5" data-v="eval" data-tme="5" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Joint play</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Find the stiff joint: tibiofemoral, patellofemoral or proximal tibiofibular.</p>
+<p class="meta2"><span class="pos">Supine / seated</span> · ≈<span class="tm">5</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="do"><h4>Do</h4><ul><li>TF open pack ≈25° flexion: AP and PA<sup class="cite"><a href="#ref-2">2</a></sup></li><li>PF open pack ≈20°: resting position first, then medial/lateral glide, medial tilt, superior/inferior glide<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-4">4</a></sup></li><li>Proximal TF: posterior/medial force; watch the common fibular nerve<sup class="cite"><a href="#ref-5">5</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Glide:</b> “Relax your thigh; tell me if this is your pain.”</p></div>
+<div class="miss"><b>Commonly missed</b> Mobilizing the patella without checking its resting position first.</div>
+<div class="decide"><b>Decide</b><ul><li>TF hypomobile → <a href="#tx-oa">Treatment: Knee OA (stiffness / mobility deficits)</a></li><li>Patellar hypomobile / tilted → <a href="#tx-pfp">Treatment: Patellofemoral pain</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e6" data-id="e6" data-v="eval" data-tme="5" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Muscle performance and length</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Find weak or painful muscles and length limits.</p>
+<p class="meta2"><span class="pos">Supine / prone</span> · ≈<span class="tm">5</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="do"><h4>Do</h4><ul><li>MMT glute max (check hamstring-dominant extension), quads, hamstrings, glute med<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Static: quads (supine/prone), hamstrings (prone)<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-4">4</a></sup></li><li>Thomas (quad length) and 90/90 hamstrings, then CR<sup class="cite"><a href="#ref-4">4</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Static:</b> “Hold here, don't let me move you.”</p></div>
+<div class="miss"><b>Commonly missed</b> Skipping the hip: weak glutes drive many knee faults.</div>
+<div class="decide"><b>Decide</b><ul><li>Weak glutes → <a href="#tx-tfrval">Treatment: Tibiofemoral rotation with valgus (TFRval)</a></li><li>Painful static hamstrings → <a href="#s-e8">Step: Palpation</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e7" data-id="e7" data-v="eval" data-tme="7" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Special tests</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Rule out fracture, then test ligaments and menisci.</p>
+<p class="meta2"><span class="pos">Supine / prone</span> · ≈<span class="tm">7</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="focus" data-p="serious"><b>For this presentation</b> Ottawa: X-ray if any one is present.<sup class="cite"><a href="#ref-2">2</a></sup></div>
+<div class="focus" data-p="medial"><b>For this presentation</b> Valgus at 30° is most specific for MCL; McMurray and joint line for meniscus.<sup class="cite"><a href="#ref-2">2</a></sup></div>
+<div class="do"><h4>Do</h4><ul><li>Ottawa knee rules (age &gt;55, isolated patellar tenderness, fibular head tenderness, can't flex to 90°, can't bear weight)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Valgus/varus at 0° then 30°; Lachman 30°, anterior drawer; posterior drawer, sag, quad active test; dial &gt;10°<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Meniscal composite incl. McMurray<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-6">6</a></sup></li><li>PFP: squat, stairs, prolonged sitting reproduce pain<sup class="cite"><a href="#ref-2">2</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>McMurray:</b> “Tell me if this clicks or brings on your pain.”</p></div>
+<div class="miss"><b>Commonly missed</b> Calling valgus laxity at 0° MCL only: &gt;5 mm at 0° → check cruciates.</div>
+<div class="stopbox"><b>Stop and refer</b> Any Ottawa rule positive → X-ray.<sup class="cite"><a href="#ref-2">2</a></sup> <a href="#stop">All stop-and-refer lines</a></div>
+<div class="decide"><b>Decide</b><ul><li>Ligament laxity → <a href="#tx-lig">Treatment: Ligament sprain (stability / movement coordination)</a></li><li>Composite ≥3 → <a href="#tx-mensc">Treatment: Meniscal tear</a></li><li>Ottawa positive → <a href="#stop">Stop and refer</a></li></ul></div>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">1 table · 1 note</span><span class="chev">›</span></summary><div class="detin"><div class="tbl-wrap"><table><thead><tr><th>Composite positives</th><th>Sn</th><th>Sp</th></tr></thead><tbody>
+<tr><td>5</td><td data-label="Sn">11.2%</td><td data-label="Sp">99.0%</td></tr><tr><td>≥3</td><td data-label="Sn">30.8%</td><td data-label="Sp">90.2%</td></tr><tr><td>≥1</td><td data-label="Sn">76.6%</td><td data-label="Sp">43.1%</td></tr>
+</tbody></table></div><p class="cap">Meniscal composite score.<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-6">6</a></sup></p>
+<div class="callout">Tuning fork tests may help rule out fracture but aren't reliable enough for routine use.<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-7">7</a></sup></div><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e8" data-id="e8" data-v="eval" data-tme="4" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Palpation</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Confirm the tissue in the area of pain or with a muscular end-feel.</p>
+<p class="meta2"><span class="pos">Supine / prone</span> · ≈<span class="tm">4</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="do"><h4>Do</h4><ul><li>Clockwise from quad tendon: VMO, medial retinaculum, MCL, medial joint line, fat pad, patellar tendon, tibial tubercle, pes anserine<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Lateral: fibular head, LCL, lateral retinaculum, VL, ITB<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Posterior: hamstring tendons, medial gastroc, popliteal fossa<sup class="cite"><a href="#ref-2">2</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Palpate:</b> “Is this tender spot your pain?”</p></div>
+<div class="miss"><b>Commonly missed</b> Palpating before the tests narrow it down.</div>
+<div class="decide"><b>Decide</b><ul><li>Inferior pole tender → <a href="#tx-ptend">Treatment: Patellar tendinopathy</a></li><li>Joint line tender → <a href="#tx-mensc">Treatment: Meniscal tear</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e9" data-id="e9" data-v="eval" data-tme="4" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Movement system tests</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Name the TF rotation syndrome.</p>
+<p class="meta2"><span class="pos">Standing / supine</span> · ≈<span class="tm">4</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="do"><h4>Do</h4><ul><li>Single-leg stance and step-down for rotation with valgus<sup class="cite"><a href="#ref-8">8</a></sup></li><li>Thomas: does the tibia laterally rotate?<sup class="cite"><a href="#ref-8">8</a></sup></li><li>Version test: femur and tibia moving together or separately?<sup class="cite"><a href="#ref-8">8</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>SLS:</b> “Stand on one leg; I'll watch your knee.”</p></div>
+<div class="miss"><b>Commonly missed</b> Strengthening hip abduction that pulls the tibia further laterally.</div>
+<div class="decide"><b>Decide</b><ul><li>TFRval → <a href="#tx-tfrval">Treatment: Tibiofemoral rotation with valgus (TFRval)</a></li><li>TFRvar → <a href="#tx-tfrvar">Treatment: Tibiofemoral rotation with varus (TFRvar)</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-f1" data-id="f1" data-v="fu" data-tme="" data-tmf="5" data-s>
+<header class="sh"><span class="num">00</span><h3>Check in</h3><span class="vtag">FOLLOW-UP</span></header>
+<p class="why">Find what changed and whether the plan still fits.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">5</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>Symptoms and function vs last visit<sup class="cite"><a href="#ref-3">3</a></sup></li><li>HEP done? Soreness rules respected? <span class="lab">general</span></li><li>New red flags or referral signs <span class="lab">general</span></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Change:</b> “What's different since last time, and how did you feel the day after?”</p></div>
+<div class="decide stages"><b>By visit <span class="lab">general</span></b><ul><li><b>Visits 2–3:</b> Re-test the key sign; confirm the HEP and load changes are happening.</li><li><b>Visits 4–6:</b> Progress one ladder rung if the knee's irritability allows; quality before reps.</li><li><b>Re-eval point:</b> Re-measure everything from the eval.</li><li><b>Not improving:</b> Re-screen red flags and referral sources, re-classify, consider referral.</li></ul></div>
+<div class="miss"><b>Commonly missed</b> Progressing when soreness lasted into the next day.</div>
+<div class="decide"><b>Decide</b><ul><li>New red flags → <a href="#stop">Stop and refer</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-f2" data-id="f2" data-v="fu" data-tme="" data-tmf="6" data-s>
+<header class="sh"><span class="num">00</span><h3>Re-test key signs</h3><span class="vtag">FOLLOW-UP</span></header>
+<p class="why">Re-measure the sign that defined the pattern.</p>
+<p class="meta2"><span class="pos">Varies</span> · ≈<span class="tm">6</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>Painful task (step-down, squat)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>ROM and end-feel<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Key special test<sup class="cite"><a href="#ref-2">2</a></sup></li></ul></div>
+<div class="miss"><b>Commonly missed</b> Re-testing in a different position than the eval.</div>
+<div class="decide"><b>Decide</b><ul><li>Better → <a href="#s-f3">Step: Decide</a></li><li>Worse → <a href="#stop">Stop and refer</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-f3" data-id="f3" data-v="fu" data-tme="" data-tmf="2" data-s>
+<header class="sh"><span class="num">00</span><h3>Decide</h3><span class="vtag">FOLLOW-UP</span></header>
+<p class="why">Progress, hold, change or refer.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">2</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>Better → one ladder rung <span class="lab">inference</span></li><li>Same → check dose and technique <span class="lab">general</span></li><li>Worse → re-screen, refer <span class="lab">general</span></li></ul></div>
+<div class="miss"><b>Commonly missed</b> Changing several variables at once.</div>
+<div class="decide"><b>Decide</b><ul><li>Progress → <a href="#ladders">Progression ladders</a></li><li>Re-classify → <a href="#classify">Classify and treat</a></li><li>Refer → <a href="#stop">Stop and refer</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-b1" data-id="b1" data-v="both" data-tme="8" data-tmf="25" data-s>
+<header class="sh"><span class="num">00</span><h3>Classify and treat</h3><span class="vtag">BOTH VISITS</span></header>
+<p class="why">Match findings to a pattern and give its treatment.</p>
+<p class="meta2"><span class="pos">Varies</span> · ≈<span class="tm">8</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>Locate, confirm tissue, name the movement fault<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-8">8</a></sup></li><li>Mobilize by irritability<sup class="cite"><a href="#ref-5">5</a></sup></li><li>Make normal activities therapeutic<sup class="cite"><a href="#ref-8">8</a></sup></li></ul></div>
+<div class="miss"><b>Commonly missed</b> Treating the painful tissue without changing the movement or load that irritates it.</div>
+<div class="decide"><b>Decide</b><ul><li>Not sure which fits → <a href="#classify">Classify and treat</a></li><li>Handout → <a href="#hep">Home program handouts</a></li></ul></div>
+<div class="pick"><h4>Pick the pattern</h4><div class="chips"><button class="pchip" data-pat="pfp" aria-pressed="false">Patellofemoral pain</button><button class="pchip" data-pat="ptend" aria-pressed="false">Patellar tendinopathy</button><button class="pchip" data-pat="oa" aria-pressed="false">Knee OA (stiffness / mobility deficits)</button><button class="pchip" data-pat="lig" aria-pressed="false">Ligament sprain (stability / movement coordination)</button><button class="pchip" data-pat="mensc" aria-pressed="false">Meniscal tear</button><button class="pchip" data-pat="itb" aria-pressed="false">ITB syndrome</button><button class="pchip" data-pat="tfrval" aria-pressed="false">Tibiofemoral rotation with valgus (TFRval)</button><button class="pchip" data-pat="tfrvar" aria-pressed="false">Tibiofemoral rotation with varus (TFRvar)</button></div><p class="likelynote">Outlined = likely for this presentation <span class="lab">inference</span></p><div class="ppanel" id="pp-pfp" hidden><h5>Patellofemoral pain</h5><ul><li>Correct the loaded-flexion fault (hip IR/ADD, valgus)<sup class="cite"><a href="#ref-8">8</a></sup></li><li>Glute max/med strengthening (side plank, single-limb squat, clam, front plank with hip extension)<sup class="cite"><a href="#ref-9">9</a></sup></li><li>Patellar mobilization (medial glide/tilt) and patellar taping<sup class="cite"><a href="#ref-4">4</a>,<a href="#ref-5">5</a></sup></li><li>Stairs: forefoot slightly off the step, lean forward, push with back leg to cut joint load<sup class="cite"><a href="#ref-8">8</a></sup></li></ul>
+<p><b>Tell them:</b> Going down stairs loads the kneecap ≈4.6× body weight; changing how you step reduces it.<sup class="cite"><a href="#ref-8">8</a></sup></p><p class="lad"><b>Ladder:</b> Isometric glutes, quad sets → <b>Corrected squat/step-down</b> → Single-limb squat, jumping <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-pfp">Full card</a> · <a href="#hep-pfp">Patient handout</a></p></div><div class="ppanel" id="pp-ptend" hidden><h5>Patellar tendinopathy</h5><ul><li>Progressive tendon loading guided by irritability<sup class="cite"><a href="#ref-3">3</a>,<a href="#ref-9">9</a></sup></li><li>Address hip and ankle contributors in the kinetic chain<sup class="cite"><a href="#ref-8">8</a></sup></li></ul>
+<p><b>Tell them:</b> Tendons like load that's increased gradually; pain that settles by the next day is OK. <span class="lab">inference</span></p><p class="lad"><b>Ladder:</b> Isometrics → <b>Slow heavy loading</b> → Plyometrics / landing <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-ptend">Full card</a> · <a href="#hep-ptend">Patient handout</a></p></div><div class="ppanel" id="pp-oa" hidden><h5>Knee OA (stiffness / mobility deficits)</h5><ul><li>TF mobilization by irritability: Gr I–II open pack (high) → Gr III–IV toward end range with sustained holds (low)<sup class="cite"><a href="#ref-5">5</a></sup></li><li>Flexion: AP tibia; extension: PA proximal tibia prone ± ER (screw-home)<sup class="cite"><a href="#ref-5">5</a></sup></li><li>MWM medial/lateral glide with flexion<sup class="cite"><a href="#ref-5">5</a></sup></li><li>Strengthen glute max/min and quads; stretch hams/gastroc<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-9">9</a></sup></li><li>Upright bike once ≈105° flexion<sup class="cite"><a href="#ref-9">9</a></sup></li></ul>
+<p><b>Tell them:</b> Moving and strengthening helps arthritic knees; we'll work on range first. <span class="lab">inference</span></p><p class="lad"><b>Ladder:</b> Gr I–II, PROM → AROM → <b>Gr III–IV + end-range holds (TERT)</b> → Closed-chain strength, bike, functional tasks <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-oa">Full card</a> · <a href="#hep-oa">Patient handout</a></p></div><div class="ppanel" id="pp-lig" hidden><h5>Ligament sprain (stability / movement coordination)</h5><ul><li>Follow surgical/MD protocol for ROM and loading<sup class="cite"><a href="#ref-9">9</a></sup></li><li>Progress open and closed chain, surfaces, directions<sup class="cite"><a href="#ref-9">9</a></sup></li><li>Healing: ligament grade II ≈3 wk, grade III 5 wk–1 yr<sup class="cite"><a href="#ref-1">1</a></sup></li></ul>
+<p><b>Tell them:</b> Ligaments take weeks to months; we'll build control so the knee feels stable.<sup class="cite"><a href="#ref-1">1</a></sup> <span class="lab">inference</span></p><p class="lad"><b>Ladder:</b> Protected ROM, quad activation → <b>Closed-chain strength, balance</b> → Agility, return-to-sport tests <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-lig">Full card</a> · <a href="#hep-lig">Patient handout</a></p></div><div class="ppanel" id="pp-mensc" hidden><h5>Meniscal tear</h5><ul><li>Restore ROM within irritability; MWM if pain-limited<sup class="cite"><a href="#ref-5">5</a></sup></li><li>Quad and hip strengthening; progress loading<sup class="cite"><a href="#ref-9">9</a></sup></li><li>Refer for imaging if locked or failing to progress <span class="lab">inference</span></li></ul>
+<p><b>Tell them:</b> Catching or locking that won't clear needs a doctor's look. <span class="lab">inference</span></p><p class="lad"><b>Ladder:</b> AROM, quad sets → <b>Closed-chain strength</b> → Pivoting tasks <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-mensc">Full card</a> · <a href="#hep-mensc">Patient handout</a></p></div><div class="ppanel" id="pp-itb" hidden><h5>ITB syndrome</h5><ul><li>Ask which synergists aren't working rather than just stretching ITB<sup class="cite"><a href="#ref-8">8</a></sup></li><li>Strengthen posterolateral hip (glute med eccentrics, deep ERs)<sup class="cite"><a href="#ref-8">8</a></sup></li><li>STM to TFL and glutes<sup class="cite"><a href="#ref-5">5</a></sup></li></ul>
+<p><b>Tell them:</b> The fix is usually at the hip, not the band itself.<sup class="cite"><a href="#ref-8">8</a></sup></p><p class="lad"><b>Ladder:</b> Isometric abduction/ER → <b>Eccentric glute med</b> → Running with cues <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-itb">Full card</a> · <a href="#hep-itb">Patient handout</a></p></div><div class="ppanel" id="pp-tfrval" hidden><h5>Tibiofemoral rotation with valgus (TFRval)</h5><ul><li>Show what causes and what relieves the pain; walk relaxing quads, rolling over the foot<sup class="cite"><a href="#ref-8">8</a></sup></li><li>Strengthen deep hip lateral rotators; careful with abduction pulling the tibia laterally<sup class="cite"><a href="#ref-8">8</a></sup></li><li>Stretch countering tibial LR; seated band ER; sit-to-stand without knee MR<sup class="cite"><a href="#ref-8">8</a></sup></li></ul>
+<p><b>Tell them:</b> You can change your knee pain by changing how your knee rotates.<sup class="cite"><a href="#ref-8">8</a></sup></p><p class="lad"><b>Ladder:</b> Cued SLS / sit-to-stand → <b>Deep hip ER strengthening</b> → Stairs and sport tasks <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-tfrval">Full card</a> · <a href="#hep-tfrval">Patient handout</a></p></div><div class="ppanel" id="pp-tfrvar" hidden><h5>Tibiofemoral rotation with varus (TFRvar)</h5><ul><li>Reduce adductor moment: slight foot ER, femurs closer, shift weight laterally<sup class="cite"><a href="#ref-8">8</a></sup></li><li>Heel lift for lack of DF; stretch gastroc/soleus<sup class="cite"><a href="#ref-8">8</a></sup></li><li>Posterolateral hip strengthening; stop pivoting on the foot<sup class="cite"><a href="#ref-8">8</a></sup></li></ul>
+<p><b>Tell them:</b> A 20% higher varus load at the knee is linked to six times the risk of medial OA, so how you walk matters.<sup class="cite"><a href="#ref-8">8</a></sup></p><p class="lad"><b>Ladder:</b> Gait cues → <b>Hip strengthening</b> → Daily tasks as therapy <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-tfrvar">Full card</a> · <a href="#hep-tfrvar">Patient handout</a></p></div></div>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">8 treatment cards</span><span class="chev">›</span></summary><div class="detin"><div class="txgrid"><div class="txcard" id="tx-pfp" data-s><h5>Patellofemoral pain</h5><p class="small"><b>Fits:</b> Pain behind or around the kneecap with squatting, stairs, jumping, prolonged sitting; gradual onset after a jump in activity; ages ≈12–30<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></p><ul><li>Correct the loaded-flexion fault (hip IR/ADD, valgus)<sup class="cite"><a href="#ref-8">8</a></sup></li><li>Glute max/med strengthening (side plank, single-limb squat, clam, front plank with hip extension)<sup class="cite"><a href="#ref-9">9</a></sup></li><li>Patellar mobilization (medial glide/tilt) and patellar taping<sup class="cite"><a href="#ref-4">4</a>,<a href="#ref-5">5</a></sup></li><li>Stairs: forefoot slightly off the step, lean forward, push with back leg to cut joint load<sup class="cite"><a href="#ref-8">8</a></sup></li></ul><p class="small"><b>Tell them:</b> Going down stairs loads the kneecap ≈4.6× body weight; changing how you step reduces it.<sup class="cite"><a href="#ref-8">8</a></sup></p><p class="small"><a href="#hep-pfp">Patient handout</a></p></div><div class="txcard" id="tx-ptend" data-s><h5>Patellar tendinopathy</h5><p class="small"><b>Fits:</b> Pain at the inferior patellar pole with jumping/landing, running, squatting, stairs (descending); warms up then worse after; ages ≈15–40<sup class="cite"><a href="#ref-1">1</a></sup></p><ul><li>Progressive tendon loading guided by irritability<sup class="cite"><a href="#ref-3">3</a>,<a href="#ref-9">9</a></sup></li><li>Address hip and ankle contributors in the kinetic chain<sup class="cite"><a href="#ref-8">8</a></sup></li></ul><p class="small"><b>Tell them:</b> Tendons like load that's increased gradually; pain that settles by the next day is OK. <span class="lab">inference</span></p><p class="small"><a href="#hep-ptend">Patient handout</a></p></div><div class="txcard" id="tx-oa" data-s><h5>Knee OA (stiffness / mobility deficits)</h5><p class="small"><b>Fits:</b> Age &gt;50; morning stiffness, pain with prolonged positions; flexion loss &gt; extension; hypomobile TF joint; antalgic gait<sup class="cite"><a href="#ref-1">1</a></sup></p><ul><li>TF mobilization by irritability: Gr I–II open pack (high) → Gr III–IV toward end range with sustained holds (low)<sup class="cite"><a href="#ref-5">5</a></sup></li><li>Flexion: AP tibia; extension: PA proximal tibia prone ± ER (screw-home)<sup class="cite"><a href="#ref-5">5</a></sup></li><li>MWM medial/lateral glide with flexion<sup class="cite"><a href="#ref-5">5</a></sup></li><li>Strengthen glute max/min and quads; stretch hams/gastroc<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-9">9</a></sup></li><li>Upright bike once ≈105° flexion<sup class="cite"><a href="#ref-9">9</a></sup></li></ul><p class="small"><b>Tell them:</b> Moving and strengthening helps arthritic knees; we'll work on range first. <span class="lab">inference</span></p><p class="small"><a href="#hep-oa">Patient handout</a></p></div><div class="txcard" id="tx-lig" data-s><h5>Ligament sprain (stability / movement coordination)</h5><p class="small"><b>Fits:</b> MCL: valgus mechanism, medial pain. LCL: varus. ACL: pop, swelling, giving way. PCL: posterior pain, sag<sup class="cite"><a href="#ref-1">1</a></sup></p><ul><li>Follow surgical/MD protocol for ROM and loading<sup class="cite"><a href="#ref-9">9</a></sup></li><li>Progress open and closed chain, surfaces, directions<sup class="cite"><a href="#ref-9">9</a></sup></li><li>Healing: ligament grade II ≈3 wk, grade III 5 wk–1 yr<sup class="cite"><a href="#ref-1">1</a></sup></li></ul><p class="small"><b>Tell them:</b> Ligaments take weeks to months; we'll build control so the knee feels stable.<sup class="cite"><a href="#ref-1">1</a></sup> <span class="lab">inference</span></p><p class="small"><a href="#hep-lig">Patient handout</a></p></div><div class="txcard" id="tx-mensc" data-s><h5>Meniscal tear</h5><p class="small"><b>Fits:</b> Catching/locking, clicking, joint line pain, swelling; medial or lateral<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></p><ul><li>Restore ROM within irritability; MWM if pain-limited<sup class="cite"><a href="#ref-5">5</a></sup></li><li>Quad and hip strengthening; progress loading<sup class="cite"><a href="#ref-9">9</a></sup></li><li>Refer for imaging if locked or failing to progress <span class="lab">inference</span></li></ul><p class="small"><b>Tell them:</b> Catching or locking that won't clear needs a doctor's look. <span class="lab">inference</span></p><p class="small"><a href="#hep-mensc">Patient handout</a></p></div><div class="txcard" id="tx-itb" data-s><h5>ITB syndrome</h5><p class="small"><b>Fits:</b> Lateral pain at the distal femoral epicondyle during flexion/extension (worst ≈30°); runners/walkers<sup class="cite"><a href="#ref-1">1</a></sup></p><ul><li>Ask which synergists aren't working rather than just stretching ITB<sup class="cite"><a href="#ref-8">8</a></sup></li><li>Strengthen posterolateral hip (glute med eccentrics, deep ERs)<sup class="cite"><a href="#ref-8">8</a></sup></li><li>STM to TFL and glutes<sup class="cite"><a href="#ref-5">5</a></sup></li></ul><p class="small"><b>Tell them:</b> The fix is usually at the hip, not the band itself.<sup class="cite"><a href="#ref-8">8</a></sup></p><p class="small"><a href="#hep-itb">Patient handout</a></p></div><div class="txcard" id="tx-tfrval" data-s><h5>Tibiofemoral rotation with valgus (TFRval)</h5><p class="small"><b>Fits:</b> Femoral adduction/MR on the tibia (or tibial abduction/LR) creating valgus; painful positions improve when corrected<sup class="cite"><a href="#ref-8">8</a></sup></p><ul><li>Show what causes and what relieves the pain; walk relaxing quads, rolling over the foot<sup class="cite"><a href="#ref-8">8</a></sup></li><li>Strengthen deep hip lateral rotators; careful with abduction pulling the tibia laterally<sup class="cite"><a href="#ref-8">8</a></sup></li><li>Stretch countering tibial LR; seated band ER; sit-to-stand without knee MR<sup class="cite"><a href="#ref-8">8</a></sup></li></ul><p class="small"><b>Tell them:</b> You can change your knee pain by changing how your knee rotates.<sup class="cite"><a href="#ref-8">8</a></sup></p><p class="small"><a href="#hep-tfrval">Patient handout</a></p></div><div class="txcard" id="tx-tfrvar" data-s><h5>Tibiofemoral rotation with varus (TFRvar)</h5><p class="small"><b>Fits:</b> Varus thrust, often supinated foot lacking DF, knee hyperextension; medial compartment loading<sup class="cite"><a href="#ref-8">8</a></sup></p><ul><li>Reduce adductor moment: slight foot ER, femurs closer, shift weight laterally<sup class="cite"><a href="#ref-8">8</a></sup></li><li>Heel lift for lack of DF; stretch gastroc/soleus<sup class="cite"><a href="#ref-8">8</a></sup></li><li>Posterolateral hip strengthening; stop pivoting on the foot<sup class="cite"><a href="#ref-8">8</a></sup></li></ul><p class="small"><b>Tell them:</b> A 20% higher varus load at the knee is linked to six times the risk of medial OA, so how you walk matters.<sup class="cite"><a href="#ref-8">8</a></sup></p><p class="small"><a href="#hep-tfrvar">Patient handout</a></p></div></div><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article>
+<article class="step" id="s-b2" data-id="b2" data-v="both" data-tme="4" data-tmf="5" data-s>
+<header class="sh"><span class="num">00</span><h3>Re-test and educate</h3><span class="vtag">BOTH VISITS</span></header>
+<p class="why">Show change in-session and set expectations.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">4</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>Re-test the task<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Show what causes and relieves the pain<sup class="cite"><a href="#ref-8">8</a></sup></li><li>HEP only when they can do it correctly alone<sup class="cite"><a href="#ref-9">9</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Soreness:</b> “Some soreness is OK if it's gone by the next day.” <span class="lab">example</span></p></div>
+<div class="miss"><b>Commonly missed</b> Sending them home without the change to their aggravating task.</div>
+<div class="decide"><b>Decide</b><ul><li>Handout → <a href="#hep">Home program handouts</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-b3" data-id="b3" data-v="both" data-tme="3" data-tmf="3" data-s>
+<header class="sh"><span class="num">00</span><h3>Document</h3><span class="vtag">BOTH VISITS</span></header>
+<p class="why">Record findings and goals in measurable terms.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">3</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>Ligament tests with angle and side<sup class="cite"><a href="#ref-2">2</a></sup></li><li>ROM and end-feel<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Pattern, plan, goals <span class="lab">general</span></li></ul></div>
+<div class="miss"><b>Commonly missed</b> Writing a test as “+” without side, position or what it reproduced.</div>
+<div class="decide"><b>Decide</b><ul><li>Note skeleton → <a href="#note">Note skeleton</a></li><li>Phrase bank → <a href="#phrases">Note phrase bank</a></li></ul></div>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">1 table</span><span class="chev">›</span></summary><div class="detin"><div class="tbl-wrap"><table><thead><tr><th>Goal</th><th>Template</th><th>Example</th></tr></thead><tbody><tr><td>Stairs</td><td data-label="Template">Pt will ascend/descend ___ flights with ≤__/10</td><td data-label="Example">2 flights with ≤1/10 anterior knee pain <span class="lab">example</span></td></tr><tr><td>ROM</td><td data-label="Template">Knee flexion ___°</td><td data-label="Example">120° to squat <span class="lab">example</span></td></tr><tr><td>Function</td><td data-label="Template">Single-leg squat ___ reps without valgus</td><td data-label="Example">10 reps without valgus <span class="lab">example</span></td></tr></tbody></table></div><p class="cap">Goal templates. <span class="lab">general</span></p><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article></div></div></section>
+<section id="classify" class="sec"><h2>Classify and treat</h2><p class="lede2">Locate the pain (anterior, medial, lateral, posterior), confirm the tissue, then name the movement fault that loads it. The knee sits in the middle of the kinetic chain.<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-8">8</a></sup></p>
+<div class="tbl-wrap"><table><thead><tr><th>Pattern</th><th>Key findings</th><th>Matched treatment</th></tr></thead><tbody><tr data-s><td><a href="#tx-pfp">Patellofemoral pain</a></td><td data-label="Key findings">Pain behind or around the kneecap with squatting, stairs, jumping, prolonged sitting; gradual onset after a jump in activity; ages ≈12–30<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup><br><b>Confirm:</b> Diagnosis of exclusion: pain reproduced with squatting, stairs and prolonged sitting; often hip IR/ADD and valgus with loaded flexion<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></td><td data-label="Matched treatment"><ul><li>Correct the loaded-flexion fault (hip IR/ADD, valgus)<sup class="cite"><a href="#ref-8">8</a></sup></li><li>Glute max/med strengthening (side plank, single-limb squat, clam, front plank with hip extension)<sup class="cite"><a href="#ref-9">9</a></sup></li><li>Patellar mobilization (medial glide/tilt) and patellar taping<sup class="cite"><a href="#ref-4">4</a>,<a href="#ref-5">5</a></sup></li><li>Stairs: forefoot slightly off the step, lean forward, push with back leg to cut joint load<sup class="cite"><a href="#ref-8">8</a></sup></li></ul><a href="#tx-pfp">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-ptend">Patellar tendinopathy</a></td><td data-label="Key findings">Pain at the inferior patellar pole with jumping/landing, running, squatting, stairs (descending); warms up then worse after; ages ≈15–40<sup class="cite"><a href="#ref-1">1</a></sup><br><b>Confirm:</b> Tender inferior pole; pain with resisted extension and decline squat<sup class="cite"><a href="#ref-1">1</a></sup></td><td data-label="Matched treatment"><ul><li>Progressive tendon loading guided by irritability<sup class="cite"><a href="#ref-3">3</a>,<a href="#ref-9">9</a></sup></li><li>Address hip and ankle contributors in the kinetic chain<sup class="cite"><a href="#ref-8">8</a></sup></li></ul><a href="#tx-ptend">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-oa">Knee OA (stiffness / mobility deficits)</a></td><td data-label="Key findings">Age &gt;50; morning stiffness, pain with prolonged positions; flexion loss &gt; extension; hypomobile TF joint; antalgic gait<sup class="cite"><a href="#ref-1">1</a></sup><br><b>Confirm:</b> Capsular end-feel, painful end ranges, palpable deformity<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></td><td data-label="Matched treatment"><ul><li>TF mobilization by irritability: Gr I–II open pack (high) → Gr III–IV toward end range with sustained holds (low)<sup class="cite"><a href="#ref-5">5</a></sup></li><li>Flexion: AP tibia; extension: PA proximal tibia prone ± ER (screw-home)<sup class="cite"><a href="#ref-5">5</a></sup></li><li>MWM medial/lateral glide with flexion<sup class="cite"><a href="#ref-5">5</a></sup></li><li>Strengthen glute max/min and quads; stretch hams/gastroc<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-9">9</a></sup></li><li>Upright bike once ≈105° flexion<sup class="cite"><a href="#ref-9">9</a></sup></li></ul><a href="#tx-oa">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-lig">Ligament sprain (stability / movement coordination)</a></td><td data-label="Key findings">MCL: valgus mechanism, medial pain. LCL: varus. ACL: pop, swelling, giving way. PCL: posterior pain, sag<sup class="cite"><a href="#ref-1">1</a></sup><br><b>Confirm:</b> Valgus/varus at 0° and 30°; Lachman (30°) and anterior drawer; posterior drawer, sag, quad active test<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-4">4</a></sup></td><td data-label="Matched treatment"><ul><li>Follow surgical/MD protocol for ROM and loading<sup class="cite"><a href="#ref-9">9</a></sup></li><li>Progress open and closed chain, surfaces, directions<sup class="cite"><a href="#ref-9">9</a></sup></li><li>Healing: ligament grade II ≈3 wk, grade III 5 wk–1 yr<sup class="cite"><a href="#ref-1">1</a></sup></li></ul><a href="#tx-lig">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-mensc">Meniscal tear</a></td><td data-label="Key findings">Catching/locking, clicking, joint line pain, swelling; medial or lateral<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup><br><b>Confirm:</b> Composite: catching/locking history, pain with forced hyperextension, pain with max flexion, joint line tenderness, McMurray. 5/5 Sp 99%<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-6">6</a></sup></td><td data-label="Matched treatment"><ul><li>Restore ROM within irritability; MWM if pain-limited<sup class="cite"><a href="#ref-5">5</a></sup></li><li>Quad and hip strengthening; progress loading<sup class="cite"><a href="#ref-9">9</a></sup></li><li>Refer for imaging if locked or failing to progress <span class="lab">inference</span></li></ul><a href="#tx-mensc">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-itb">ITB syndrome</a></td><td data-label="Key findings">Lateral pain at the distal femoral epicondyle during flexion/extension (worst ≈30°); runners/walkers<sup class="cite"><a href="#ref-1">1</a></sup><br><b>Confirm:</b> Reproduced near 30° flexion; motor coordination impairments above and below the knee<sup class="cite"><a href="#ref-1">1</a></sup></td><td data-label="Matched treatment"><ul><li>Ask which synergists aren't working rather than just stretching ITB<sup class="cite"><a href="#ref-8">8</a></sup></li><li>Strengthen posterolateral hip (glute med eccentrics, deep ERs)<sup class="cite"><a href="#ref-8">8</a></sup></li><li>STM to TFL and glutes<sup class="cite"><a href="#ref-5">5</a></sup></li></ul><a href="#tx-itb">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-tfrval">Tibiofemoral rotation with valgus (TFRval)</a></td><td data-label="Key findings">Femoral adduction/MR on the tibia (or tibial abduction/LR) creating valgus; painful positions improve when corrected<sup class="cite"><a href="#ref-8">8</a></sup><br><b>Confirm:</b> Single-leg stance/step-down valgus; Thomas test tibial LR; TFL-dominant hip flexion<sup class="cite"><a href="#ref-8">8</a></sup></td><td data-label="Matched treatment"><ul><li>Show what causes and what relieves the pain; walk relaxing quads, rolling over the foot<sup class="cite"><a href="#ref-8">8</a></sup></li><li>Strengthen deep hip lateral rotators; careful with abduction pulling the tibia laterally<sup class="cite"><a href="#ref-8">8</a></sup></li><li>Stretch countering tibial LR; seated band ER; sit-to-stand without knee MR<sup class="cite"><a href="#ref-8">8</a></sup></li></ul><a href="#tx-tfrval">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-tfrvar">Tibiofemoral rotation with varus (TFRvar)</a></td><td data-label="Key findings">Varus thrust, often supinated foot lacking DF, knee hyperextension; medial compartment loading<sup class="cite"><a href="#ref-8">8</a></sup><br><b>Confirm:</b> Gait/stance varus; consider femoral retroversion<sup class="cite"><a href="#ref-8">8</a></sup></td><td data-label="Matched treatment"><ul><li>Reduce adductor moment: slight foot ER, femurs closer, shift weight laterally<sup class="cite"><a href="#ref-8">8</a></sup></li><li>Heel lift for lack of DF; stretch gastroc/soleus<sup class="cite"><a href="#ref-8">8</a></sup></li><li>Posterolateral hip strengthening; stop pivoting on the foot<sup class="cite"><a href="#ref-8">8</a></sup></li></ul><a href="#tx-tfrvar">Full treatment card</a></td></tr></tbody></table></div></section><section id="stop" class="sec"><h2>Stop and refer</h2><div class="stopgrid"><div class="stopcard bad" data-s><h4>Refer now</h4><ul><li>Fracture (patella, proximal tibia/fibula, distal femur): pain, can't bear weight; any Ottawa rule positive → X-ray<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></li><li>DVT: leg swelling, calf cramping, severe pain, bluish color (Wells score)<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Compartment syndrome; peripheral arterial occlusive disease; septic arthritis<sup class="cite"><a href="#ref-1">1</a></sup></li></ul></div><div class="stopcard bad" data-s><h4>Referral sources</h4><ul><li>N/T or referred pain from L/S, SIJ or hip<sup class="cite"><a href="#ref-1">1</a></sup></li></ul></div><div class="stopcard gap" data-s><h4>Precautions</h4><ul><li>Follow post-surgical protocols for ROM and strength limits<sup class="cite"><a href="#ref-9">9</a></sup></li><li>Proximal TF mobilization: common fibular nerve<sup class="cite"><a href="#ref-5">5</a></sup></li><li>Crouch with overpressure is highly provocative<sup class="cite"><a href="#ref-2">2</a></sup></li></ul></div></div></section><section id="reeval" class="sec"><h2>Re-eval & discharge</h2><p class="lede2">When to re-measure and how to close the episode. <span class="lab">general</span></p><div class="mini"><article class="mstep" data-s><header><span class="num">R1</span><h4>When to re-evaluate</h4></header><ul><li>At the clinic/payer interval, or with a plateau, flare or new symptoms <span class='lab'>general</span></li></ul></article><article class="mstep" data-s><header><span class="num">R2</span><h4>Re-measure everything from the eval</h4></header><ul><li>Functional tasks, ROM, joint play, MMT, special tests, palpation <span class='lab'>general</span></li></ul></article><article class="mstep" data-s><header><span class="num">R3</span><h4>Decide</h4></header><ul><li>Continue · change · refer · discharge <span class='lab'>general</span></li></ul></article><article class="mstep" data-s><header><span class="num">R4</span><h4>Discharge</h4></header><ul><li>Goals met, independent HEP, flare plan <span class='lab'>general</span></li></ul><p class='ex'>“Single-leg squat ×10 without valgus or pain; stairs pain-free; independent HEP. D/C.” <span class='lab'>example</span></p></article></div></section><section id="work" class="sec"><h2>Work injury</h2><p class="lede2">For occupational and workers' comp visits. Follow clinic and state rules. <span class="lab">general</span></p><div class="mini"><article class="mstep" data-s><header><span class="num">W1</span><h4>Job intake</h4></header><ul><li>Kneeling, squatting, stairs, ladders, pivoting on the foot <span class='lab'>general</span></li></ul></article><article class="mstep" data-s><header><span class="num">W2</span><h4>Test the job as tasks</h4></header><ul><li>Timed kneeling, squat depth, stair count, carry <span class='lab'>general</span></li></ul></article><article class="mstep" data-s><header><span class="num">W3</span><h4>Restrictions</h4></header><ul><li>e.g., no kneeling &gt;5 min; avoid ladders <span class='lab'>example</span></li></ul></article><article class="mstep" data-s><header><span class="num">W4</span><h4>Return-to-work stages</h4></header><ul><li>Modified duty → graded hours/tasks → full duty, tied to re-tests <span class='lab'>general</span></li></ul></article><article class="mstep" data-s><header><span class="num">W5</span><h4>Documentation</h4></header><ul><li>Objective task changes, status, restrictions, next re-check <span class='lab'>general</span></li></ul></article></div></section><section id="note" class="sec"><h2>Note skeleton <span class="lab">general</span></h2>
+<div class="notebox" data-v="eval"><pre id="note-eval">S: ___ y/o reports ___ knee pain (location ___) x ___. MOI ___. Locking/catching ___. Giving way ___. Red flags ___. Goal ___.
+O: Posture ___. Gait ___; squat/step-down ___. ROM flex ___ ext ___; end-feel ___. Joint play TF ___ PF ___. MMT ___. Special: Ottawa ___, valgus 0/30 ___, varus 0/30 ___, Lachman ___, post drawer ___, McMurray ___. Palpation ___.
+A: Findings consistent with ___.
+P: ___. HEP ___. Goals ___.</pre><button class="copy" data-copy="#note-eval" type="button">Copy</button></div>
+<div class="notebox" data-v="fu"><pre id="note-fu">S: Pt reports ___ since last visit. HEP ___. Soreness after last visit: ___.
+O: Re-test: step-down ___, flexion ___° (was ___). Tx: ___. Post-tx: ___.
+A: ___ toward goals.
+P: Progress ___; HEP: ___.</pre><button class="copy" data-copy="#note-fu" type="button">Copy</button></div></section><section id="qr" class="sec"><h2>Quick reference</h2>
+<nav class="qjump"><ol class="rl"><li><a href="#pocket">Pocket sheet</a></li><li><a href="#tests">Tests at a glance</a></li><li><a href="#norms">Landmarks and norms</a></li><li><a href="#ladders">Progression ladders</a></li><li><a href="#hep">Home program handouts</a></li><li><a href="#phrases">Note phrase bank</a></li><li><a href="#menu">Exercise menu</a></li></ol></nav>
+<div class="qblock" id="pocket"><h3>Pocket sheet</h3><ul class="pocketlist"><li><b>Ottawa:</b> &gt;55, isolated patella tenderness, fibular head tenderness, can't flex 90°, can't bear weight<sup class="cite"><a href="#ref-2">2</a></sup></li>
+<li><b>MCL/LCL:</b> 0° then 30°<sup class="cite"><a href="#ref-2">2</a></sup></li><li><b>Meniscus:</b> composite of 5<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-6">6</a></sup></li><li><b>PFP:</b> squat, stairs, sitting<sup class="cite"><a href="#ref-2">2</a></sup></li><li><b>Open pack:</b> TF 25°, PF 20°<sup class="cite"><a href="#ref-2">2</a></sup></li></ul><button id="printpocket" type="button">Print pocket sheet</button></div>
+<div class="qblock" id="tests"><h3>Tests at a glance</h3><div class="tbl-wrap"><table><thead><tr><th>Test</th><th>Position</th><th>Positive</th></tr></thead><tbody><tr data-s><td><a href="#s-e7">Ottawa knee rules</a></td><td data-label="Position">Seated/standing</td><td data-label="Positive">Any 1 → X-ray<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td><a href="#s-e7">Valgus 0° / 30°</a></td><td data-label="Position">Supine</td><td data-label="Positive">&gt;5 mm laxity, pain<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td><a href="#s-e7">Varus 0° / 30°</a></td><td data-label="Position">Supine</td><td data-label="Positive">Laxity (30° isolates LCL)<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td><a href="#s-e7">Lachman</a></td><td data-label="Position">Supine, 30°</td><td data-label="Positive">Laxity, soft end-feel<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td><a href="#s-e7">Posterior drawer / sag / quad active</a></td><td data-label="Position">Supine</td><td data-label="Positive">&gt;6 mm, sag, tibia pulled forward<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td><a href="#s-e7">Dial test</a></td><td data-label="Position">Prone</td><td data-label="Positive">&gt;10° vs other side<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td><a href="#s-e7">McMurray</a></td><td data-label="Position">Supine</td><td data-label="Positive">Pain or click<sup class="cite"><a href="#ref-2">2</a></sup></td></tr></tbody></table></div></div>
+<div class="qblock" id="norms"><h3>Landmarks and norms</h3><div class="tbl-wrap"><table class="t2"><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr data-s><td>Genu valgum</td><td>2 finger spaces with feet together<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td>Gait</td><td>≈60° flexion in swing<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td>TF open pack</td><td>≈25° flexion<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td>PF open pack</td><td>≈20° flexion<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td>Bike</td><td>≈105° flexion<sup class="cite"><a href="#ref-9">9</a></sup></td></tr><tr data-s><td>PF load</td><td>Down stairs 4.6×, up 3.3× BW<sup class="cite"><a href="#ref-8">8</a></sup></td></tr><tr data-s><td>Walking JRF</td><td>2.5–3× BW<sup class="cite"><a href="#ref-8">8</a></sup></td></tr></tbody></table></div></div>
+<div class="qblock" id="ladders"><h3>Exercise progression ladders</h3><p class="small">Order: <span class="lab">inference</span>; exercises from the treatment cards.</p><div class="tbl-wrap"><table><thead><tr><th>Goal</th><th>Regress</th><th>Start</th><th>Progress</th></tr></thead><tbody><tr data-s><td><a href="#tx-pfp">Load tolerance with good alignment</a></td><td data-label="Regress">Isometric glutes, quad sets</td><td data-label="Start">Corrected squat/step-down</td><td data-label="Progress">Single-limb squat, jumping</td></tr><tr data-s><td><a href="#tx-ptend">Tendon capacity</a></td><td data-label="Regress">Isometrics</td><td data-label="Start">Slow heavy loading</td><td data-label="Progress">Plyometrics / landing</td></tr><tr data-s><td><a href="#tx-oa">Knee ROM and strength</a></td><td data-label="Regress">Gr I–II, PROM → AROM</td><td data-label="Start">Gr III–IV + end-range holds (TERT)</td><td data-label="Progress">Closed-chain strength, bike, functional tasks</td></tr><tr data-s><td><a href="#tx-lig">Stability and control</a></td><td data-label="Regress">Protected ROM, quad activation</td><td data-label="Start">Closed-chain strength, balance</td><td data-label="Progress">Agility, return-to-sport tests</td></tr><tr data-s><td><a href="#tx-mensc">Pain-free ROM and load</a></td><td data-label="Regress">AROM, quad sets</td><td data-label="Start">Closed-chain strength</td><td data-label="Progress">Pivoting tasks</td></tr><tr data-s><td><a href="#tx-itb">Hip control</a></td><td data-label="Regress">Isometric abduction/ER</td><td data-label="Start">Eccentric glute med</td><td data-label="Progress">Running with cues</td></tr><tr data-s><td><a href="#tx-tfrval">Rotation control</a></td><td data-label="Regress">Cued SLS / sit-to-stand</td><td data-label="Start">Deep hip ER strengthening</td><td data-label="Progress">Stairs and sport tasks</td></tr><tr data-s><td><a href="#tx-tfrvar">Lower varus load</a></td><td data-label="Regress">Gait cues</td><td data-label="Start">Hip strengthening</td><td data-label="Progress">Daily tasks as therapy</td></tr></tbody></table></div></div>
+<div class="qblock" id="hep"><h3>Home program handouts</h3><div class="hepgrid"><div class="hep" id="hep-pfp" data-s><h4>Patellofemoral pain: home program</h4><ol><li>Glute exercises: side plank, clams, bridges</li><li>Step-downs with the knee lined up over the foot</li><li>On stairs, lean forward slightly and push through the back leg</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Change how you take stairs.</p>
+<p><b>Stop and call us if:</b> calf swelling or cramping, a hot swollen knee with fever, locking you can't undo, or not being able to bear weight. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-8">8</a>,<a href="#ref-9">9</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-ptend" data-s><h4>Patellar tendinopathy: home program</h4><ol><li>Hold-without-moving thigh exercises</li><li>Slow, heavy loading your therapist progresses</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Load gradually.</p>
+<p><b>Stop and call us if:</b> calf swelling or cramping, a hot swollen knee with fever, locking you can't undo, or not being able to bear weight. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-1">1</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-oa" data-s><h4>Knee OA (stiffness / mobility deficits): home program</h4><ol><li>Bend and straighten the knee often</li><li>Thigh and hip strengthening</li><li>Stationary bike when you can bend enough</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Keep moving.</p>
+<p><b>Stop and call us if:</b> calf swelling or cramping, a hot swollen knee with fever, locking you can't undo, or not being able to bear weight. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-9">9</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-lig" data-s><h4>Ligament sprain (stability / movement coordination): home program</h4><ol><li>Quad activation exercises</li><li>Balance and step exercises as allowed</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Build control.</p>
+<p><b>Stop and call us if:</b> calf swelling or cramping, a hot swollen knee with fever, locking you can't undo, or not being able to bear weight. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-9">9</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-mensc" data-s><h4>Meniscal tear: home program</h4><ol><li>Gentle bending and straightening</li><li>Thigh and hip strengthening</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Report locking.</p>
+<p><b>Stop and call us if:</b> calf swelling or cramping, a hot swollen knee with fever, locking you can't undo, or not being able to bear weight. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-9">9</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-itb" data-s><h4>ITB syndrome: home program</h4><ol><li>Hip strengthening your therapist sets</li><li>Running cues we practiced</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Fix at the hip.</p>
+<p><b>Stop and call us if:</b> calf swelling or cramping, a hot swollen knee with fever, locking you can't undo, or not being able to bear weight. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-8">8</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-tfrval" data-s><h4>Tibiofemoral rotation with valgus (TFRval): home program</h4><ol><li>Sit-to-stand keeping the knee from turning in</li><li>Seated band hip rotation</li><li>Walk with relaxed thighs, rolling over your foot</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Don't let the knee turn in.</p>
+<p><b>Stop and call us if:</b> calf swelling or cramping, a hot swollen knee with fever, locking you can't undo, or not being able to bear weight. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-8">8</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-tfrvar" data-s><h4>Tibiofemoral rotation with varus (TFRvar): home program</h4><ol><li>Walk with feet slightly turned out and knees closer</li><li>Calf stretches</li><li>Hip strengthening</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Shift weight slightly outward.</p>
+<p><b>Stop and call us if:</b> calf swelling or cramping, a hot swollen knee with fever, locking you can't undo, or not being able to bear weight. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-8">8</a></sup></p><button class="printhep" type="button">Print</button></div></div></div>
+<div class="qblock" id="phrases"><h3>Note phrase bank <span class="lab">example</span></h3><div class="phgrid"><div class="phg" data-s><h4>S</h4><p class="phr"><span>Pt reports anterior knee pain with stairs and prolonged sitting.</span> <button class="copy" type="button">Copy</button></p></div><div class="phg" data-s><h4>O</h4><p class="phr"><span>Single-leg step-down R: dynamic valgus with hip IR/ADD, reproducing pain; reduced with correction.</span> <button class="copy" type="button">Copy</button></p><p class="phr"><span>Valgus stress 30° (+) R, 1+ laxity, pain.</span> <button class="copy" type="button">Copy</button></p><p class="phr"><span>Meniscal composite 4/5 positive.</span> <button class="copy" type="button">Copy</button></p></div><div class="phg" data-s><h4>A</h4><p class="phr"><span>Findings consistent with PFP with TFRval movement impairment.</span> <button class="copy" type="button">Copy</button></p></div><div class="phg" data-s><h4>P</h4><p class="phr"><span>Glute med/max strengthening; step-down retraining; patellar taping medial glide.</span> <button class="copy" type="button">Copy</button></p></div><div class="phg" data-s><h4>Work</h4><p class="phr"><span>Avoid kneeling &gt;5 min.</span> <button class="copy" type="button">Copy</button></p></div><div class="phg" data-s><h4>Re-eval</h4><p class="phr"><span>Step-down ×10 pain-free.</span> <button class="copy" type="button">Copy</button></p></div></div></div>
+<div class="qblock" id="menu"><h3>Exercise menu</h3><div class="tbl-wrap"><table class="t2"><thead><tr><th>Goal</th><th>Options</th></tr></thead><tbody><tr data-s><td>Mobility</td><td>TF AP/PA, AP with distraction, MWM, patellar glides, proximal TF<sup class="cite"><a href="#ref-5">5</a></sup></td></tr><tr data-s><td>Strength</td><td>Glute max/med (&gt;70% MVIC options), quads, hamstrings<sup class="cite"><a href="#ref-9">9</a></sup></td></tr><tr data-s><td>Movement</td><td>TFRval/TFRvar retraining, stairs strategy<sup class="cite"><a href="#ref-8">8</a></sup></td></tr><tr data-s><td>Length</td><td>Thomas CR, 90/90 CR, gastroc/soleus<sup class="cite"><a href="#ref-4">4</a>,<a href="#ref-8">8</a></sup></td></tr></tbody></table></div></div></section><section id="open" class="sec"><h2>Open questions</h2><details class="oq" data-s><summary>Tissue-diagnosis detail</summary><p>The longer tissue-diagnosis reference wasn't pulled in; tests and patterns come from the exam and pattern-recognition material.</p></details><details class="oq" data-s><summary>Visit times, goals, work-injury steps</summary><p>Beyond the sources and labeled <span class='lab'>general</span>.</p></details><details class="oq" data-s><summary>Practice cases</summary><p>Live in the study guide, not here.</p></details></section><section id="library" class="sec slib"><h2>Study library</h2><div class="libgrid"><div class="libcard"><h3>Study guides</h3><ul><li><a href="https://claude.ai/artifact/LRVHtKbkadeevn4mBDR8Xz" target="_blank" rel="noopener">Lumbar Spine · Study Guide</a> <span class="rtag r-lumbar">Lumbar</span><span class="ldesc">Red flags, CPR, PIT, neuro screen and MDT.</span></li><li><a href="https://claude.ai/artifact/5oCTNhQDJusWLF2vuGQbZw" target="_blank" rel="noopener">Cervical Spine · Study Guide</a> <span class="rtag r-cervical">Cervical</span><span class="ldesc">Screening, classification, headaches, glides.</span></li><li><a href="https://claude.ai/artifact/98J1wCfdocF1C6rmLWg58A" target="_blank" rel="noopener">Thoracic Spine · Study Guide</a> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Visceral screen, breathing, TOS, MSI.</span></li><li><a href="https://claude.ai/artifact/JaN4wreYDkgVEaPquG5DqZ" target="_blank" rel="noopener">Shoulder &amp; TMJ · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Exam, special tests and cases.</span></li><li><a href="https://claude.ai/artifact/QJ96AoSpxe1zdgYS2tj4uL" target="_blank" rel="noopener">Elbow, Wrist &amp; Hand · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Elbow, wrist and hand exam and treatment.</span></li><li><a href="https://claude.ai/artifact/Ga6Dn78sWy6ged3ZPPHiGX" target="_blank" rel="noopener">Balance &amp; Gait · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Postural control, assessment, treatment.</span></li><li><a href="https://claude.ai/artifact/8YVyT294RTbPSYtUmmuW9E" target="_blank" rel="noopener">Neurologic PT · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Neuro exam, tone, functional training.</span></li><li><a href="https://claude.ai/artifact/KpjUNuD8fH8ynRx7anTM3B" target="_blank" rel="noopener">Neurologic Practice Management · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Neurologic practice management.</span></li><li><a href="https://claude.ai/artifact/4h5FmF8mQDo3iCjKmXnqGu" target="_blank" rel="noopener">Motor Control &amp; Learning · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Theories, skill acquisition, mobility.</span></li><li><a href="https://claude.ai/artifact/NioVviMTEbqc7MHNgwMxZL" target="_blank" rel="noopener">Patient Education &amp; Supervision · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Teaching, health literacy, supervision rules.</span></li><li><a href="https://claude.ai/artifact/382VM1dof44DwZMcz6rjqY" target="_blank" rel="noopener">Biostatistics · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Describing data and testing differences.</span></li></ul></div><div class="libcard"><h3>Playbooks</h3><ul><li><a href="https://claude.ai/artifact/3upK8wyK5ix2X6awWWmJiL" target="_blank" rel="noopener">Low Back · Playbook</a> <span class="rtag r-lumbar">Lumbar</span><span class="ldesc">Eval and follow-up flow for low back patients.</span></li><li><a href="https://claude.ai/artifact/QevcvEHgHJYgHXCQYYsS7Q" target="_blank" rel="noopener">Thoracic Spine · Playbook</a> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Eval and follow-up flow for thoracic patients.</span></li><li><a href="https://claude.ai/artifact/KHrNcU9qm9uKZ3MnZNzfGG" target="_blank" rel="noopener">Elbow · Playbook</a> <span class="rtag r-general">General</span><span class="ldesc">Eval and follow-up flow for elbow patients.</span></li><li><a href="https://claude.ai/artifact/SDPLXvdYNa3FtEAvPuYYMD" target="_blank" rel="noopener">Wrist &amp; Hand · Playbook</a> <span class="rtag r-general">General</span><span class="ldesc">Eval and follow-up flow for wrist and hand patients.</span></li><li><a href="https://claude.ai/artifact/7DEo6u5Rmg8ja6N9osg88m" target="_blank" rel="noopener">Shoulder · Playbook</a> <span class="rtag r-general">General</span><span class="ldesc">Eval and follow-up flow for shoulder patients.</span></li><li><a href="https://claude.ai/artifact/Ls5kDzbKVEmZCd8aGnrjhw" target="_blank" rel="noopener">Hip · Playbook</a> <span class="rtag r-general">General</span><span class="ldesc">Eval and follow-up flow for hip patients.</span></li><li><span class="cur">Knee · Playbook</span> <span class="rtag this">THIS PAGE</span> <span class="rtag r-general">General</span><span class="ldesc">Eval and follow-up flow for knee patients.</span></li><li><a href="https://claude.ai/artifact/9nPmzdD2E6QZbga9qrmqVw" target="_blank" rel="noopener">Ankle &amp; Foot · Playbook</a> <span class="rtag r-general">General</span><span class="ldesc">Eval and follow-up flow for ankle and foot patients.</span></li><li><a href="https://claude.ai/artifact/K2ZNSgrrKVkZfQWv5joaw2" target="_blank" rel="noopener">Balance &amp; Gait · Playbook</a> <span class="rtag r-general">General</span><span class="ldesc">Measures, diagnosis and treatment flow.</span></li><li><a href="https://claude.ai/artifact/EujDfTWtheC8hazcmGyAJc" target="_blank" rel="noopener">Neurologic PT · Playbook</a> <span class="rtag r-general">General</span><span class="ldesc">Choosing and running neuro exam techniques.</span></li></ul></div><div class="libcard"><h3>Practical reviews</h3><ul><li><a href="https://claude.ai/artifact/LAYe8UkdndRZtxqneXTaKj" target="_blank" rel="noopener">Special Tests — Photo Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Special tests with photos.</span></li><li><a href="https://claude.ai/artifact/XKibVe6K89Tjpjmc5E2Xyh" target="_blank" rel="noopener">Joint Mobilizations — Photo Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Mobilization techniques with photos.</span></li><li><a href="https://claude.ai/artifact/5UYQ55oWRyQoJLkhjydZxw" target="_blank" rel="noopener">Sample Cases — Thoracic, Elbow, Wrist &amp; Hand</a> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Practice cases.</span></li><li><a href="https://claude.ai/artifact/BosP2dS77goCoQ6zgpenj9" target="_blank" rel="noopener">Vestibular Skills Check: Tests &amp; Treatments</a> <span class="rtag r-general">General</span><span class="ldesc">Vestibular tests and treatments.</span></li></ul></div><div class="libcard"><h3>References and tools</h3><ul><li><a href="https://claude.ai/artifact/2F3xx3sbernfyTGL8S3h7A" target="_blank" rel="noopener">Special Tests &amp; ROM · Reference</a> <span class="rtag r-spine">Spine</span><span class="ldesc">Shoulder, cervical and TMJ tests and ROM norms.</span></li><li><a href="https://claude.ai/artifact/TxSZpN1hUmPDzTHS73J9Cq" target="_blank" rel="noopener">Differential Dx — Thoracic, Elbow, Wrist &amp; Hand</a> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Differential diagnosis reference.</span></li><li><a href="https://claude.ai/artifact/GRXB53QA2S3YdtkgXqQUKW" target="_blank" rel="noopener">Differentials Chart · Thoracic, Elbow, Wrist &amp; Hand</a> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Differentials chart.</span></li><li><a href="https://claude.ai/artifact/UAfTS1w2KcPEr3aeJT71p4" target="_blank" rel="noopener">Treatment by Dx — Thoracic, Elbow, Wrist &amp; Hand</a> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Treatment by diagnosis.</span></li><li><a href="https://claude.ai/artifact/EwX2xVgiRXr6n8okU95rhG" target="_blank" rel="noopener">Balance &amp; Gait · Test Manual</a> <span class="rtag r-general">General</span><span class="ldesc">Setup, scoring, norms and cutoffs.</span></li><li><a href="https://claude.ai/artifact/AhXaQ2jocmhMamjtCAhBp4" target="_blank" rel="noopener">Outcome Bench</a> <span class="rtag r-general">General</span><span class="ldesc">Score outcome measures with cutoffs.</span></li><li><a href="https://claude.ai/artifact/9NRHZYXSDA3Tjhhadf5ohv" target="_blank" rel="noopener">Cervical Spine · Review Radio</a> <span class="rtag r-cervical">Cervical</span><span class="ldesc">Audio review with quiz breaks.</span></li><li><a href="https://claude.ai/artifact/JRVCceughnoNSz8SyJqSei" target="_blank" rel="noopener">Motor Control &amp; Learning · Review Radio</a> <span class="rtag r-general">General</span><span class="ldesc">Audio review with quiz breaks.</span></li></ul></div><div class="libcard"><h3>Cheat sheets</h3><ul><li><a href="https://claude.ai/artifact/DJQVerzxqGmoFPSRwCQhD5" target="_blank" rel="noopener">Cervical Spine · Cheat Sheet</a> <span class="rtag r-cervical">Cervical</span><span class="ldesc">Front-and-back hand-copy summary.</span></li><li><a href="https://claude.ai/artifact/4hdEwBZKsPfiF5FETPcL7o" target="_blank" rel="noopener">Special Tests · Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Special tests summary.</span></li><li><a href="https://claude.ai/artifact/C5yZncaeVCuj3juKDwJ3JC" target="_blank" rel="noopener">Neurologic PT · Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Neuro PT summary.</span></li><li><a href="https://claude.ai/artifact/VwzNbNjzCBkLpCxGvUFhmW" target="_blank" rel="noopener">Motor Control &amp; Learning · Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Theories, plasticity, postural control.</span></li><li><a href="https://claude.ai/artifact/FMftHqDmE6d7Qn5SyMTyxV" target="_blank" rel="noopener">UE Motor Control Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Upper-extremity motor control.</span></li><li><a href="https://claude.ai/artifact/B5rNcUuyMMaA64tW2YEcZ7" target="_blank" rel="noopener">Patient Education &amp; Supervision · Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Education, adherence, supervision.</span></li><li><a href="https://claude.ai/artifact/Y2EGPX18EJBqG5SSNL6zH2" target="_blank" rel="noopener">Biostatistics · Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Biostatistics summary.</span></li></ul></div></div></section>
+<section id="refs" class="sec"><h2>References</h2><ol class="refs" id="reflist"><li id="ref-1">Introduction to the knee: subjective, red flags and clinical pattern recognition. Unpublished clinical reference; 2026.</li><li id="ref-2">Examination of the knee: posture through special tests. Unpublished clinical reference; 2026.</li><li id="ref-3">The examination process: intake, irritability, red flags and test order. Unpublished clinical reference; 2026.</li><li id="ref-4">Knee skills checklist. Unpublished clinical reference; 2026.</li><li id="ref-5">Treatment of the knee: soft tissue and joint mobilization. Unpublished clinical reference; 2026.</li><li id="ref-6">Lowery DJ, Farley TD, Wing DW, Sterett WI, Steadman JR. A clinical composite score accurately detects meniscal pathology. <i>Arthroscopy</i>. 2006;22(11):1174-1179. <a href="https://doi.org/10.1016/j.arthro.2006.06.014" target="_blank" rel="noopener">doi:10.1016/j.arthro.2006.06.014</a></li><li id="ref-7">Mugunthan K, Doust J, Kurz B, Glasziou P. Is there sufficient evidence for tuning fork tests in diagnosing fractures? A systematic review. <i>BMJ Open</i>. 2014;4(8):e005238. <a href="https://doi.org/10.1136/bmjopen-2014-005238" target="_blank" rel="noopener">doi:10.1136/bmjopen-2014-005238</a></li><li id="ref-8">Movement system diagnoses of the knee. Unpublished clinical reference; 2026.</li><li id="ref-9">Therapeutic exercise for knee rehabilitation. Unpublished clinical reference; 2026.</li></ol></section>
+<footer class="foot"><p><span class="lab">example</span> illustrative wording · <span class="lab">inference</span> reasoned from the sources, not stated · <span class="lab">general</span> common clinical practice beyond the sources. Numbers are references.</p><p>Not a substitute for clinical judgment.</p></footer>
+</div>
+<div id="sheet" hidden><div class="sbk" data-close></div><div class="spanel" role="dialog" aria-modal="true" aria-label="Jump to"><div class="shd"><b>Jump to</b><button data-close type="button">Close</button></div>
+<p class="slab" id="sheetlab">STEPS · INITIAL EVAL</p><ol class="rl" id="sheetsteps"></ol><p class="slab">SECTIONS</p><ol class="rl sec-ol">
+<li><a href="#flow">Visit flow</a></li><li><a href="#classify">Classify and treat</a></li><li><a href="#stop">Stop and refer</a></li><li><a href="#reeval">Re-eval &amp; discharge</a></li><li><a href="#work">Work injury</a></li><li><a href="#note">Note skeleton</a></li><li><a href="#qr">Quick reference</a></li><li><a href="#open">Open questions</a></li><li><a href="#library">Library</a></li><li><a href="#refs">References</a></li></ol></div></div><script>(function(){
+var P="knpb:";
+function get(k,d){try{var v=localStorage.getItem(P+k);return v===null?d:v}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(P+k,v)}catch(e){}}
+var CORE={"anterior": ["e1", "e2", "e3", "e4", "e5", "e8"], "medial": ["e1", "e3", "e4", "e7", "e8"], "lateral": ["e1", "e2", "e3", "e7", "e8", "e9"], "posterior": ["e1", "e4", "e6", "e7", "e8"], "serious": ["e1", "e2", "e7"]}, LIKELY={"anterior": ["pfp", "ptend", "tfrval"], "medial": ["oa", "lig", "mensc"], "lateral": ["itb", "lig", "mensc", "tfrvar"], "posterior": ["oa", "lig"], "serious": []};
+var B=document.body, $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var steps=$$('.step'), ctl=$('#ctl'), q=$('#q');
+var st={visit:get('visit','eval'),path:get('path','all'),view:get('view','steps'),search:''};
+if(!/^(eval|fu)$/.test(st.visit))st.visit='eval';
+if(!(st.path in CORE)&&st.path!=='all')st.path='all';
+if(!/^(steps|pos)$/.test(st.view))st.view='steps';
+
+function inVisit(s){var v=s.dataset.v;return v==='both'||v===st.visit}
+function isDim(s){return s.classList.contains('dimmed')&&!s.classList.contains('forced')}
+function visSteps(){return steps.filter(inVisit)}
+function liveSteps(){return visSteps().filter(function(s){return !isDim(s)&&!s.classList.contains('nomatch')})}
+
+function applyDim(){
+  steps.forEach(function(s){
+    var dim=false;
+    if(st.visit==='eval'&&st.path!=='all'&&!st.search&&s.dataset.v==='eval'){dim=CORE[st.path].indexOf(s.dataset.id)<0}
+    s.classList.toggle('dimmed',dim);
+  });
+}
+function renumber(){
+  var vs=visSteps(),n=0,map={};
+  vs.forEach(function(s){n++;var t=(n<10?'0':'')+n;$('.num',s).textContent=t;map[s.dataset.id]=t;s.dataset.n=t});
+  vs.forEach(function(s,i){
+    var pn=$('.pn',s);if(!pn)return;var a=vs[i-1],b=vs[i+1];
+    pn.innerHTML=(a?'<a href="#'+a.id+'">← '+a.dataset.n+' '+$('h3',a).textContent+'</a>':'<span></span>')+(b?'<a href="#'+b.id+'">'+b.dataset.n+' '+$('h3',b).textContent+' →</a>':'');
+    var tm=$('.tm',s);if(tm){var t=st.visit==='fu'?s.dataset.tmf:s.dataset.tme;if(t)tm.textContent=t}
+  });
+  $$('.stag').forEach(function(t){var id=t.dataset.for;t.textContent=map[id]?'Step '+map[id]:'Other visit'});
+  $$('#posview li').forEach(function(li){var s=document.getElementById('s-'+li.dataset.step);li.classList.toggle('dim',!!(s&&s.classList.contains('dimmed')&&!s.classList.contains('forced')))});
+  // meta
+  var live=vs.filter(function(s){return !isDim(s)}),tot=0;
+  live.forEach(function(s){tot+=parseInt(st.visit==='fu'?s.dataset.tmf:s.dataset.tme)||0});
+  var fm=$('#fmeta');if(fm)fm.textContent=live.length+' of '+vs.length+' steps · ≈'+tot+' min · '+(st.visit==='fu'?'follow-up':'initial evaluation');
+  // rail + sheet
+  var html='';vs.forEach(function(s){html+='<li'+(isDim(s)?' class="dim"':'')+'><a href="#'+s.id+'" data-step="'+s.id+'"><span class="n">'+s.dataset.n+'</span><span>'+$('h3',s).textContent+'</span></a></li>'});
+  var r=$('#rail');if(r)r.innerHTML=html;var sh=$('#sheetsteps');if(sh)sh.innerHTML=html;
+  var sl=$('#sheetlab');if(sl)sl.textContent='STEPS · '+(st.visit==='fu'?'FOLLOW-UP':'INITIAL EVAL');
+  // likely chips
+  var lk=(st.visit==='eval'&&LIKELY[st.path])||[];
+  $$('.pchip').forEach(function(c){c.classList.toggle('likely',lk.indexOf(c.dataset.pat)>=0)});
+  var ln=$('.likelynote');if(ln)ln.hidden=!lk.length;
+}
+function apply(){
+  B.dataset.visit=st.visit;B.dataset.path=st.path;B.dataset.view=st.search?'steps':st.view;
+  $$('.seg [data-visit]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.visit===st.visit)});
+  $$('.seg [data-view]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.view===st.view)});
+  var sel=$('#path');if(sel)sel.value=st.path;
+  var pos=st.view==='pos'&&!st.search&&st.visit==='eval';
+  $('#posview').hidden=!pos;$('#sgrid').hidden=pos;
+  applyDim();renumber();onScroll();
+}
+// controls
+$$('.seg [data-visit]').forEach(function(b){b.addEventListener('click',function(){st.visit=b.dataset.visit;set('visit',st.visit);apply()})});
+$$('.seg [data-view]').forEach(function(b){b.addEventListener('click',function(){st.view=b.dataset.view;set('view',st.view);apply()})});
+$('#path').addEventListener('change',function(){st.path=this.value;set('path',st.path);steps.forEach(function(s){s.classList.remove('forced')});apply()});
+$$('.showany').forEach(function(b){b.addEventListener('click',function(){b.closest('.step').classList.add('forced');renumber()})});
+$('#expall').addEventListener('click',function(){
+  var open=this.textContent==='Expand all';
+  $$('#flow details').forEach(function(d){d.open=open});this.textContent=open?'Collapse all':'Expand all';
+});
+$$('.hidedet').forEach(function(b){b.addEventListener('click',function(){var d=b.closest('details');d.open=false;var s=b.closest('.step');if(s)s.scrollIntoView({block:'start'})})});
+// pattern chips
+$$('.pchip').forEach(function(c){c.addEventListener('click',function(){
+  var p=$('#pp-'+c.dataset.pat),on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);p.hidden=!on;
+})});
+// search
+var items=$$('[data-s]');
+q.addEventListener('input',function(){
+  var v=q.value.trim().toLowerCase();st.search=v;
+  items.forEach(function(it){var hit=!v||it.textContent.toLowerCase().indexOf(v)>=0;it.classList.toggle('nomatch',!hit);if(v&&hit)$$('details',it).forEach(function(d){d.open=true})});
+  $$('.sec').forEach(function(sec){if(sec.id==='refs'||sec.id==='library')return;var its=$$('[data-s]',sec);if(!its.length)return;var any=its.some(function(i){return !i.classList.contains('nomatch')&&getComputedStyle(i).display!=='none'});sec.classList.toggle('nomatch',!!v&&!any)});
+  apply();
+});
+// navigation
+function ensureVisible(el){
+  var s=el.closest('.step');
+  if(s){var v=s.dataset.v;if(v!=='both'&&v!==st.visit){st.visit=v;set('visit',v)}s.classList.add('forced')}
+  var pv=el.closest('#posview');
+  if(el.closest('#sgrid')&&st.view==='pos'){st.view='steps';set('view','steps')}
+  var dv=el.closest('[data-v]');if(dv&&!s){var v2=dv.dataset.v;if(v2!=='both'&&v2!==st.visit){st.visit=v2;set('visit',v2)}}
+  if(el.closest('.nomatch')||el.classList.contains('nomatch')){q.value='';q.dispatchEvent(new Event('input'))}
+  apply();
+  var p=el.parentElement;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement}
+  if(el.classList.contains('ppanel')){el.hidden=false;var c=$('.pchip[data-pat="'+el.id.slice(3)+'"]');if(c)c.setAttribute('aria-pressed','true')}
+}
+function go(h){
+  var el=document.getElementById(h.slice(1));if(!el)return;
+  ensureVisible(el);
+  requestAnimationFrame(function(){el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(function(){el.classList.remove('flash')},900)});
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href');if(h.length<2)return;
+  if(a.closest('#posview')){st.view='steps';set('view','steps')}
+  e.preventDefault();var inSheet=a.closest('#sheet');if(inSheet)closeSheet(true);go(h);
+});
+// sheet
+var sheet=$('#sheet'),lastFocus=null;
+function openSheet(){lastFocus=document.activeElement;sheet.hidden=false;B.classList.add('sheet-open');var c=$('#sheetsteps a.cur')||$('#sheetsteps a');if(c)c.focus()}
+function closeSheet(nofocus){sheet.hidden=true;B.classList.remove('sheet-open');if(!nofocus&&lastFocus)lastFocus.focus()}
+$('#jumpbtn').addEventListener('click',openSheet);
+$$('[data-close]',sheet).forEach(function(b){b.addEventListener('click',function(){closeSheet()})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)closeSheet()});
+// progress
+var cur=null,ticking=false;
+function onScroll(){
+  var off=ctl.getBoundingClientRect().height+24,lv=liveSteps(),c=null;
+  var posOn=!$('#posview').hidden;
+  if(!posOn)lv.forEach(function(s){if(s.getBoundingClientRect().top<=off)c=s});
+  var flow=$('#flow'),fb=flow.getBoundingClientRect().bottom,txt;
+  var vlab=st.visit==='fu'?'Follow-up':'Initial eval';
+  if(st.search){txt=items.filter(function(i){return !i.classList.contains('nomatch')&&i.offsetParent!==null}).length+' matches'}
+  else if(posOn&&fb>off){txt=vlab+' · By position'}
+  else if(fb<=off){var secs=$$('.sec').filter(function(s){return s.id!=='flow'}),cs=null;secs.forEach(function(s){if(s.getBoundingClientRect().top<=off)cs=s});txt=cs?$('h2',cs).textContent:vlab;c=null}
+  else if(c){txt=vlab+' · '+c.dataset.n+' of '+visSteps().length+' · '+$('h3',c).textContent}
+  else txt=vlab;
+  $('#progtxt').textContent=txt;cur=c;
+  $$('.rail a,#sheetsteps a').forEach(function(a){a.classList.toggle('cur',!!c&&a.dataset.step===c.id)});
+  var i=c?lv.indexOf(c):-1;
+  $('#prev').disabled=posOn||i<=0;$('#next').disabled=posOn||i>=lv.length-1;
+}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;onScroll()})}},{passive:true});
+function step(d){var lv=liveSteps(),i=cur?lv.indexOf(cur):-1,n=lv[Math.max(0,Math.min(lv.length-1,i+d))];if(n)go('#'+n.id)}
+$('#prev').addEventListener('click',function(){step(-1)});$('#next').addEventListener('click',function(){step(1)});
+// copy
+function clean(el){var c=el.cloneNode(true);$$('sup.cite,.lab,button',c).forEach(function(x){x.remove()});c.innerHTML=c.innerHTML.replace(/<br\s*\/?>/g,'\n');return c.textContent.trim()}
+function copy(t,btn){
+  function ok(){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o},1200)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb();
+  function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}ta.remove()}
+}
+$$('.copy').forEach(function(b){b.addEventListener('click',function(){var tg=b.dataset.copy?$(b.dataset.copy):b.closest('.phr').querySelector('span');copy(clean(tg),b)})});
+// print
+var opened=[];
+window.addEventListener('beforeprint',function(){opened=$$('details:not([open])');opened.forEach(function(d){d.open=true})});
+window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false});B.classList.remove('pocketprint','hepprint');$$('.printme').forEach(function(x){x.classList.remove('printme')})});
+$('#printpocket').addEventListener('click',function(){B.classList.add('pocketprint');window.print()});
+$$('.printhep').forEach(function(b){b.addEventListener('click',function(){b.closest('.hep').classList.add('printme');B.classList.add('hepprint');window.print()})});
+apply();
+})();
+</script></body></html>

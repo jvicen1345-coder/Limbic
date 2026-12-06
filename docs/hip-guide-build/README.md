@@ -1,3 +1,5 @@
+> **Superseded.** The served `hip-examination` guide is now the author's visit-flow playbook, built from `docs/visit-flow-playbooks/`. This folder documents the earlier sourced guide, which is in git history.
+
 # Building the hip guide
 
 Follows `docs/joint-playbook-template.md`, which puts verification third for a reason: the
