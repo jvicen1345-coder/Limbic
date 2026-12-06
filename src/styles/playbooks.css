@@ -1162,6 +1162,13 @@ button.playbook-maskwrap:focus-visible {
   display: flex;
   flex-direction: column;
 }
+/* A playbook wants the whole width: the left navigation panel steps aside while one is
+   open, and comes back on any other page. The breadcrumb above the frame is the way back.
+   Scoped with :has() so the shared shell (components/shell) is untouched; the mobile top
+   bar and bottom nav stay, as the sidebar is already hidden below 800px. */
+.app-root:has(.guide-frame-page) .app-sidebar {
+  display: none;
+}
 .guide-frame-bar {
   flex-shrink: 0;
   padding: 12px 20px 10px;
