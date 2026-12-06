@@ -1,3 +1,5 @@
+> **Superseded.** The served `knee-examination` guide is now the author's visit-flow playbook, built from `docs/visit-flow-playbooks/`. This folder documents the earlier sourced guide, which is in git history.
+
 # Building the knee guide
 
 Follows `docs/joint-playbook-template.md`, same five steps as the hip build in

@@ -33,22 +33,24 @@ test.describe("Library search", () => {
     await grantLimbicStudent(email);
 
     await page.goto(PAGE);
-    await page.locator(BOX).fill("Thessaly");
+    await page.locator(BOX).fill("Lachman");
 
     const hits = page.locator(".libsearch-hit");
     await expect(hits.first()).toBeVisible({ timeout: 15000 });
 
-    // Thessaly is a knee test and appears in no other guide, so every hit must be the knee's.
+    // Lachman is a knee test and appears in no other guide, so every hit must be the knee's.
     const guides = await page.locator(".libsearch-hit-guide").allTextContents();
     expect(guides.length).toBeGreaterThan(0);
     for (const guide of guides) expect(guide).toBe("Knee");
 
     // The result has to land on a section, not the top of a quarter-megabyte document.
     const href = await hits.first().locator("a").getAttribute("href");
-    expect(href).toMatch(/^\/student\/guides\/knee-examination#.+/);
+    // The knee opens inside the shell (lib/guides.ts inShell), which passes the hash on to the
+    // framed document.
+    expect(href).toMatch(/^\/student\/playbooks\/knee-examination#.+/);
 
     // And it has to show why it matched.
-    await expect(hits.first().locator("mark")).toContainText(/thessaly/i);
+    await expect(hits.first().locator("mark")).toContainText(/lachman/i);
   });
 
   test("searches prose the in-page filter cannot reach", async ({ page }) => {
@@ -57,16 +59,16 @@ test.describe("Library search", () => {
     await grantLimbicStudent(email);
 
     await page.goto(PAGE);
-    // This sentence lives in a `p.statnote`, which each playbook's own Filter box does not
-    // index — it collects table rows, numcells, references, drill cases and callouts only.
-    // Finding it here is the whole reason this index exists.
-    await page.locator(BOX).fill("Apley sums");
+    // This sentence is a plain paragraph in the knee's visit flow — not a table row, callout
+    // or reference, which is all an in-page filter would reach. Baker's cyst appears in no
+    // other document.
+    await page.locator(BOX).fill("Baker's cyst");
 
     const first = page.locator(".libsearch-hit").first();
     await expect(first).toBeVisible({ timeout: 15000 });
     await expect(first.locator(".libsearch-hit-guide")).toHaveText("Knee");
-    await expect(first.locator("a")).toHaveAttribute("href", "/student/guides/knee-examination#special");
-    await expect(first.locator(".libsearch-hit-kind")).toHaveText(/stat note/i);
+    await expect(first.locator("a")).toHaveAttribute("href", "/student/playbooks/knee-examination#flow");
+    await expect(first.locator(".libsearch-hit-kind")).toHaveText(/discussion/i);
   });
 
   test("never shows a free-tier reader text from a guide they have not unlocked", async ({ page }) => {
@@ -92,7 +94,7 @@ test.describe("Library search", () => {
     expect(results).not.toMatch(/Hawkins-Kennedy/i);
 
     // Their own guide still answers.
-    await page.locator(BOX).fill("Thessaly");
+    await page.locator(BOX).fill("Lachman");
     await expect(page.locator(".libsearch-hit").first()).toBeVisible({ timeout: 15000 });
     await expect(page.locator(".libsearch-hit-guide").first()).toHaveText("Knee");
   });

@@ -2,13 +2,18 @@
  * The examination guides served whole from content/playbooks/.
  *
  * These are complete HTML documents — their own stylesheet, scripts and dark-mode palette —
- * rather than content in lib/playbooks/ rendered by a React page. Every clinical value in
- * them is individually sourced, and each page carries the provenance machinery that says
- * which values are measured, which are only convention, which the studies argue about, and
- * which could not be traced to anything at all. Re-expressing that in another content model
- * would mean re-typing several hundred sourced figures, and a paraphrase that drifts by one
- * decimal is indistinguishable from the real thing until a student quotes it in an exam. So
- * the bytes are the deliverable.
+ * rather than content in lib/playbooks/ rendered by a React page. There are two kinds:
+ *
+ *  - the examination guides (neurologic, joint mobilization, muscle OINA), where every
+ *    clinical value is individually sourced and the page carries the provenance machinery
+ *    that says which values are measured, which are convention and which are contested;
+ *  - the regional visit-flow playbooks (`layout: "visit-flow"`), the author's eval and
+ *    follow-up flows built from their course materials, adapted only in palette and hooks by
+ *    docs/visit-flow-playbooks/adapt.py.
+ *
+ * Re-expressing either in another content model would mean re-typing hundreds of values, and
+ * a paraphrase that drifts by one decimal is indistinguishable from the real thing until a
+ * student quotes it in an exam. So the bytes are the deliverable.
  *
  * This registry is the single source of truth for which guides exist: the route handler
  * allowlists from it, and the hub and the resources tab build their cards from it. Adding a
@@ -105,15 +110,19 @@ export const GUIDES: Guide[] = [
     references: 12,
   },
   {
+    // Slug kept from the examination guide this replaced, so readers who spent their free pick
+    // on it, and links already shared, still lead here.
     slug: "shoulder-examination",
     name: "Shoulder",
     description:
-      "A full shoulder screen in the order you’d perform it. Every value says where it came from — what the literature measured, what is only convention, and what the studies still argue about — with 83 sources linked, a taught lane for what your own program says, and a practice plan built from what you miss.",
+      "The shoulder visit as you run it: an initial eval and a follow-up, filtered by presentation \u2014 pain overhead or a painful arc, weakness or night pain in an older adult, a stiff shoulder losing ER, instability or a thrower, or a possible serious cause. It watches the scapula, finds the critical event, tests the cuff and labrum, then routes into eight patterns treated by irritability.",
     short:
-      "A full shoulder screen in the order you’d perform it, with every value marked as measured, convention or contested, and 83 sources linked.",
-    sections: 13,
-    items: 32,
-    references: 83,
+      "The shoulder eval and follow-up, filtered by presentation: scapula, critical event, cuff and labrum, then eight patterns treated by irritability.",
+    sections: 10,
+    items: 15,
+    references: 9,
+    layout: "visit-flow",
+    inShell: true,
   },
   {
     slug: "elbow",
@@ -173,37 +182,49 @@ export const GUIDES: Guide[] = [
     inShell: true,
   },
   {
+    // Slug kept from the examination guide this replaced, so readers who spent their free pick
+    // on it, and links already shared, still lead here.
     slug: "hip-examination",
     name: "Hip",
     description:
-      "The hip screen in sequence, from the lumbar and SI clearing tests to the syndromes. Includes what the FADIR test’s sensitivity does and does not buy you, and why the capsular pattern fails as a diagnostic — 22 values are flagged as having no traceable source rather than filled in.",
+      "The hip visit as you run it: an initial eval and a follow-up, filtered by presentation \u2014 anterior hip or groin pain, lateral trochanteric pain, buttock pain, a stiff hip in an older adult, or trauma and a possible serious cause. Each step localizes the pain and grades irritability, then routes into five patterns from OA and FAI to gluteal tendinopathy.",
     short:
-      "The hip screen in sequence, with what FADIR’s sensitivity buys you, why the capsular pattern fails, and 22 values flagged as untraceable rather than filled in.",
-    sections: 12,
-    items: 12,
-    references: 13,
+      "The hip eval and follow-up, filtered by presentation, from groin and lateral pain to the stiff older hip.",
+    sections: 10,
+    items: 15,
+    references: 11,
+    layout: "visit-flow",
+    inShell: true,
   },
   {
+    // Slug kept from the examination guide this replaced, so readers who spent their free pick
+    // on it, and links already shared, still lead here.
     slug: "knee-examination",
     name: "Knee",
     description:
-      "The knee screen, built on the openly published guideline rather than around it. Covers why a test’s headline accuracy depends on who performed it and on whom, and why the Ottawa knee rule’s “high diagnostic performance” sits beside an AUC of 0.54.",
+      "The knee visit as you run it: an initial eval and a follow-up, filtered by presentation \u2014 anterior, medial, lateral or posterior knee pain, or acute trauma and a possible serious cause. Each step locates the pain, screens red flags and tests the ligaments and menisci, then routes into eight patterns from patellofemoral pain to the tibiofemoral rotation syndromes.",
     short:
-      "The knee screen built on the openly published guideline — including why a test’s headline accuracy depends on who performed it and on whom.",
-    sections: 12,
-    items: 37,
-    references: 12,
+      "The knee eval and follow-up, filtered by where it hurts: red flags, ligaments and menisci, then eight treatment patterns.",
+    sections: 10,
+    items: 15,
+    references: 9,
+    layout: "visit-flow",
+    inShell: true,
   },
   {
+    // Slug kept from the examination guide this replaced, so readers who spent their free pick
+    // on it, and links already shared, still lead here.
     slug: "ankle-examination",
-    name: "Ankle",
+    name: "Ankle & Foot",
     description:
-      "The best-evidenced joint in the series — two graded guidelines carry 34 current recommendations between them — and the one with the worst honest prognosis: two in five people who seek care for a first sprain develop chronic instability. The special tests are recommended without any published accuracy, which the guide says rather than filling in.",
+      "The ankle and foot visit as you run it: an initial eval and a follow-up, filtered by presentation \u2014 an acute sprain, plantar heel pain, posterior heel or Achilles pain, arch or foot-posture pain, or a possible fracture, rupture or vascular cause. It routes into seven patterns from lateral ankle sprain and plantar fasciitis to the foot-posture syndromes.",
     short:
-      "The best-evidenced joint here, and the worst honest prognosis: two in five first sprains that seek care become chronic instability.",
-    sections: 12,
-    items: 13,
-    references: 6,
+      "The ankle and foot eval and follow-up: sprains, heel pain, tendinopathy and foot-posture syndromes.",
+    sections: 10,
+    items: 15,
+    references: 14,
+    layout: "visit-flow",
+    inShell: true,
   },
 ];
 
