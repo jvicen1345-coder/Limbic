@@ -59,8 +59,9 @@ export type Guide = {
 
 /** In the order the hub and the Boards tab list them: the two whole-body references first
  *  (muscle OINA and MMT, then joint mobilization), then the regions from the top of the body
- *  down — the neurologic screen, which starts at the cranial nerves, then shoulder, low back,
- *  hip, knee and ankle. */
+ *  down — the neurologic screen, which starts at the cranial nerves, then the upper limb
+ *  (shoulder, elbow, wrist and hand), the spine (thoracic, low back) and the lower limb (hip,
+ *  knee, ankle). */
 /* A regional guide's `name` is the region alone ("Hip", "Low Back"): the hub sits under
  * "Playbooks", so "Hip Examination Playbook" said the same thing three times. The guides
  * that are not a region — the neurologic screen, joint mobilization, muscle OINA — keep
@@ -115,10 +116,50 @@ export const GUIDES: Guide[] = [
     references: 83,
   },
   {
-    // An eval and follow-up flow rather than an examination checklist, so it carries the
-    // visit-flow layout above. Served as authored except for Limbic's palette, fonts, a link
-    // back to the hub and the citation check every guide exposes — the build script and its
-    // notes are in docs/low-back-playbook-build/.
+    slug: "elbow",
+    name: "Elbow",
+    description:
+      "The elbow visit as you run it: an initial eval and a follow-up, filtered by presentation \u2014 stiffness after injury or surgery, lateral pain with grip, medial pain, numbness or forearm ache, a thrower or giving way, or a possible serious cause. Each step says what to do, what to say, what gets missed and when to stop and refer, then routes into eight patterns from epicondylosis to the three nerve entrapments and PLRI.",
+    short:
+      "The elbow eval and follow-up, filtered by presentation, from stiffness and epicondylosis to nerve entrapment and instability.",
+    sections: 10,
+    items: 14,
+    references: 12,
+    layout: "visit-flow",
+    inShell: true,
+  },
+  {
+    slug: "wrist-hand",
+    name: "Wrist & Hand",
+    description:
+      "The wrist and hand visit as you run it: an initial eval and a follow-up, filtered by presentation \u2014 radial-side pain, numbness from thumb to ring finger, ulnar-side pain or tingling, after a fracture or cast, or an acute injury with a suspected fracture. Each step sorts trauma from overuse, neural from local and radial from ulnar, then routes into eight patterns from De Quervain\u2019s and carpal tunnel to the TFCC.",
+    short:
+      "The wrist and hand eval and follow-up, sorting trauma from overuse, neural from local and radial from ulnar.",
+    sections: 10,
+    items: 14,
+    references: 8,
+    layout: "visit-flow",
+    inShell: true,
+  },
+  {
+    slug: "thoracic-spine",
+    name: "Thoracic Spine",
+    description:
+      "The mid-back visit as you run it: an initial eval and a follow-up, filtered by presentation \u2014 a stiff mid-back, rib or breathing pain, arm symptoms with elevation, postural or movement pain, or a possible visceral or serious cause. It screens the viscera first, then routes into seven patterns from mobility deficits and rib dysfunction to the movement syndromes and neurogenic thoracic outlet syndrome.",
+    short:
+      "The mid-back, rib and thoracic outlet eval and follow-up, with the visceral screen first and seven treatment patterns.",
+    sections: 10,
+    items: 13,
+    references: 9,
+    layout: "visit-flow",
+    inShell: true,
+  },
+  {
+    // The visit-flow playbooks (elbow, wrist-hand, thoracic-spine, low-back) are eval and
+    // follow-up flows rather than examination checklists, so they carry the visit-flow layout
+    // above. Each is served as authored except for Limbic's palette, fonts, a link back to the
+    // hub and the citation check every guide exposes — the build script, the source artifacts
+    // and their notes are in docs/visit-flow-playbooks/.
     slug: "low-back",
     name: "Low Back",
     description:

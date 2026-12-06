@@ -1,0 +1,676 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wrist & Hand · Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>:root{
+  --bg:#f4f6f3; --surface:#ffffff; --surface-2:#e9eee7; --ink:#18221b; --ink-2:#4a5a4f; --line:#d3ddd4; --line-strong:#b4c2b7;
+  --accent:#1f6a4a; --accent-soft:#dcefe4; --accent-ink:#ffffff;
+  --gap:#8a5a00; --gap-bg:#fdf3dc; --gap-line:#e8c878;
+  --ok:#1f7a4d; --ok-bg:#e1f3e9; --bad:#b3261e; --bad-bg:#fbe5e3;
+  --display:"Literata",Georgia,serif; --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#101511; --surface:#161d18; --surface-2:#1f2822; --ink:#e4ece6; --ink-2:#a3b5a8; --line:#2c3a31; --line-strong:#3e5145;
+  --accent:#7fd0a3; --accent-soft:#1d3427; --accent-ink:#0f1511;
+  --gap:#f0c56a; --gap-bg:#2d2513; --gap-line:#5c4a20; --ok:#6fd09c; --ok-bg:#15301f; --bad:#f08c84; --bad-bg:#3a1a18; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#101511; --surface:#161d18; --surface-2:#1f2822; --ink:#e4ece6; --ink-2:#a3b5a8; --line:#2c3a31; --line-strong:#3e5145;
+  --accent:#7fd0a3; --accent-soft:#1d3427; --accent-ink:#0f1511;
+  --gap:#f0c56a; --gap-bg:#2d2513; --gap-line:#5c4a20; --ok:#6fd09c; --ok-bg:#15301f; --bad:#f08c84; --bad-bg:#3a1a18; color-scheme:dark;}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.55;padding:0 16px 64px;overflow-wrap:anywhere}
+body.sheet-open{overflow:hidden}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3,h4,h5{font-family:var(--display);font-weight:650;margin:0;line-height:1.2}
+h4,h5{font-family:var(--body);font-weight:600;font-size:14px}
+p{margin:0}
+a{color:var(--accent)}
+ul,ol{margin:6px 0;padding-left:20px}
+li{margin:2px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.small{font-size:13.5px;color:var(--ink-2)}
+.mast{padding:28px 0 12px;display:grid;gap:10px}
+.mast h1{font-size:clamp(30px,6vw,44px)}
+.lede{font-size:17px;color:var(--ink-2)}
+.byline{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.sgcard{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--surface);text-decoration:none;color:var(--ink);max-width:520px}
+.sgcard span:last-child{font-size:13.5px;color:var(--ink-2)}
+.howto{font-size:14px;color:var(--ink-2)}
+/* labels + cites */
+.lab{display:inline-block;font-family:var(--mono);font-size:10px;line-height:1.3;padding:0 5px;border:1px dashed var(--line-strong);border-radius:4px;color:var(--ink-2);vertical-align:1px;text-transform:lowercase;font-weight:400;letter-spacing:0}
+sup.cite{font-family:var(--mono);font-size:10px;line-height:0;color:var(--ink-2)}
+sup.cite a{color:var(--ink-2);text-decoration:none}
+/* control bar */
+.ctl{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:6px 12px;font-size:13.5px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.seg.sm button{padding:4px 10px;font-size:12.5px}
+.prog{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.prog button{border:1px solid var(--line-strong);background:var(--surface);border-radius:6px;width:30px;height:30px;flex:none}
+.prog button:disabled{opacity:.35;cursor:default}
+#progtxt{font-family:var(--mono);font-size:12px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;text-align:center}
+#jumpbtn{border:1px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:8px;padding:6px 12px;font-size:13.5px}
+@media (max-width:560px){.ctl .seg{order:0}#jumpbtn{order:1;margin-left:auto}.prog{order:2;flex-basis:100%}}
+.searchrow{padding:10px 0}
+#q{width:100%;padding:9px 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+/* sections */
+.sec{padding:26px 0 8px;scroll-margin-top:70px}
+.sec>h2{font-size:24px;margin-bottom:10px}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:10px}
+.sechead h2{font-size:24px}
+.fmeta{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.lede2{color:var(--ink-2);margin-bottom:10px;font-size:14.5px}
+.ftools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.psel{display:flex;align-items:center;gap:8px;position:relative}
+.psel span{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+.psel select{appearance:none;-webkit-appearance:none;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23889'/%3E%3C/svg%3E") no-repeat right 10px center;padding:6px 28px 6px 10px;font:inherit;font-size:14px;color:var(--ink);max-width:100%}
+.obtn{margin-left:auto;border:1px solid var(--line-strong);background:none;border-radius:8px;padding:5px 10px;font-size:13px}
+@media (max-width:560px){.psel{flex-basis:100%;flex-wrap:wrap}.psel select{flex:1;width:100%}.obtn{margin-left:auto}}
+body[data-visit="fu"] .psel, body[data-visit="fu"] .ftools .seg{display:none}
+.pnotes{margin:8px 0 12px}
+.pnote{display:none;font-size:14px;color:var(--ink-2);padding:6px 10px;border-left:3px solid var(--accent)}
+body[data-path="all"] .pnote[data-p="all"],body[data-path="acute"] .pnote[data-p="acute"],body[data-path="leg"] .pnote[data-p="leg"],body[data-path="chronic"] .pnote[data-p="chronic"],body[data-path="buttock"] .pnote[data-p="buttock"],body[data-path="serious"] .pnote[data-p="serious"]{display:block}
+body[data-visit="fu"] .pnote{display:none!important}
+body[data-visit="eval"] [data-v="fu"]{display:none!important}
+body[data-visit="fu"] [data-v="eval"]{display:none!important}
+/* grid + rail */
+.sgrid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:start}
+.rail{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}
+@media (max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}.rail{display:none}}
+ol.rl,.rail ol{list-style:none;margin:0;padding:0}
+ol.rl li a,.rail li a{display:grid;grid-template-columns:2.4em 1fr;padding:6px 7px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:14px}
+ol.rl li a:hover,.rail li a:hover{background:var(--surface)}
+ol.rl li a .n,.rail li a .n{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);padding-top:2px}
+ol.rl li a.cur,.rail li a.cur{font-weight:600}
+ol.rl li a.cur .n,.rail li a.cur .n{color:var(--accent)}
+.sec-ol,.qjump ol{counter-reset:n}
+.sec-ol li a::before,.qjump ol li a::before{counter-increment:n;content:counter(n,decimal-leading-zero);font-family:var(--mono);font-size:11.5px;color:var(--ink-2);padding-top:2px}
+@media (min-width:700px){.qjump ol,.sec-ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+.rail li.dim a{opacity:.45}
+/* step card */
+.steps{display:grid;gap:16px;min-width:0}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;scroll-margin-top:70px;display:grid;gap:10px;min-width:0}
+.sh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sh .num{font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:500}
+.sh h3{font-size:19px;flex:1;min-width:0}
+.vtag,.rtag{font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:1px 6px;border-radius:4px;background:var(--surface-2);color:var(--ink-2)}
+.why{color:var(--ink-2);font-size:14.5px}
+.meta2{font-family:var(--mono);font-size:11.5px;color:var(--ink-2)}
+.meta2 .tm{font:inherit}
+.dimnote{display:none;font-size:13.5px;color:var(--ink-2)}
+.showany{border:1px solid var(--line-strong);background:none;border-radius:6px;padding:2px 8px;font-size:12.5px;margin-left:6px}
+.step.dimmed:not(.forced)>*:not(.sh):not(.meta2):not(.dimnote){display:none!important}
+.step.dimmed:not(.forced){opacity:.75;border-style:dashed}
+.step.dimmed:not(.forced) .dimnote{display:block}
+.focus{display:none;border:1px solid var(--accent);border-left-width:4px;border-radius:8px;padding:8px 10px;background:var(--accent-soft);font-size:14.5px}
+body[data-visit="eval"][data-path="acute"] .focus[data-p="acute"],body[data-visit="eval"][data-path="leg"] .focus[data-p="leg"],body[data-visit="eval"][data-path="chronic"] .focus[data-p="chronic"],body[data-visit="eval"][data-path="buttock"] .focus[data-p="buttock"],body[data-visit="eval"][data-path="serious"] .focus[data-p="serious"]{display:block}
+.do h4,.say h4,.pick h4{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);font-weight:500;margin-bottom:2px}
+.do ul{margin:0}
+.say{border-left:3px solid var(--line-strong);padding:4px 0 4px 12px;font-size:14.5px;display:grid;gap:3px}
+.say .more{font-size:12.5px;color:var(--ink-2);font-family:var(--mono)}
+.say.full{margin-bottom:10px}
+.miss{background:var(--gap-bg);border:1px solid var(--gap-line);border-radius:8px;padding:8px 10px;font-size:14px}
+.miss b{color:var(--gap)}
+.stopbox{background:var(--bad-bg);border:1px solid var(--bad);border-radius:8px;padding:8px 10px;font-size:14px}
+.stopbox b{color:var(--bad)}
+.decide{border:1.5px dashed var(--accent);border-radius:8px;padding:8px 10px;font-size:14px}
+.decide ul{margin:4px 0 0}
+.golinks{display:flex;flex-wrap:wrap;gap:6px}
+.go{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;padding:3px 8px;border:1px solid var(--line-strong);border-radius:20px;text-decoration:none;color:var(--ink-2)}
+/* pattern chips */
+.pick{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.pchip{border:1px solid var(--line-strong);background:var(--surface);border-radius:20px;padding:4px 10px;font-size:13px}
+.pchip.likely{outline:2px solid var(--accent);outline-offset:1px}
+.pchip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.likelynote{font-size:12px;color:var(--ink-2);margin-top:6px}
+.ppanel{margin-top:10px;padding:10px;border-radius:8px;background:var(--accent-soft);font-size:14px;scroll-margin-top:70px}
+.ppanel h5{font-size:15px;margin-bottom:4px}
+.lad,.plinks{margin-top:6px}
+/* full detail */
+details.det{border:0}
+details.det>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:8px;cursor:pointer}
+details.det>summary::-webkit-details-marker{display:none}
+.dl{font-weight:600;font-size:14px}
+details.det[open] .dl{font-size:0}
+details.det[open] .dl::after{content:"Hide detail";font-size:14px}
+.dc{font-family:var(--mono);font-size:11px;color:var(--ink-2);flex:1;min-width:0}
+.chev{font-size:18px;transition:transform .15s;line-height:1}
+details.det[open] .chev{transform:rotate(90deg)}
+.detin{padding:12px 0 0;display:grid;gap:10px;min-width:0}
+.hdwrap{text-align:center}
+.hidedet{border:1px solid var(--line-strong);background:var(--surface);border-radius:20px;padding:5px 14px;font-size:13px}
+.callout{border-left:3px solid var(--accent);padding:6px 10px;background:var(--surface-2);border-radius:0 8px 8px 0;font-size:14px}
+.cap{font-size:12.5px;color:var(--ink-2)}
+details.fig>summary{cursor:pointer;font-size:14px;color:var(--accent)}
+figure{margin:8px 0 0;padding:10px;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+figure svg{display:block;width:100%;height:auto;max-width:100%}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:6px}
+.pn{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.pn a{text-decoration:none}
+/* tables */
+.tbl-wrap{container-type:inline-size;width:100%}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface)}
+th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:500;padding:8px;border-bottom:1px solid var(--line-strong)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{background:var(--surface-2);font-weight:600;width:28%}
+td ul{margin:0;padding-left:18px}
+@container (max-width:600px){
+  table,thead,tbody,tr,td{display:block!important;width:100%!important}
+  thead{display:none!important}
+  tbody{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  tr{border-top:1px solid var(--line)}
+  tr:first-child{border-top:0}
+  td{border:0!important;padding:2px 12px!important;background:none!important}
+  td:first-child{padding:10px 12px 2px!important;font-weight:600}
+  td:last-child{padding-bottom:10px!important}
+  td[data-label]::before{content:attr(data-label) "  ";font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+  table.t2 td[data-label]::before{content:none}
+}
+/* position view */
+.posgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin-top:10px}
+.posgrp{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.posgrp h4{font-family:var(--display);font-size:16px;margin-bottom:6px}
+.posgrp ul{padding-left:16px}
+.posgrp li.dim{opacity:.4}
+.stag{font-family:var(--mono);font-size:10px;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 4px;white-space:nowrap}
+/* stop cards */
+.stopgrid,.mini,.txgrid,.hepgrid,.phgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+.stopcard{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--bad);border-radius:10px;padding:12px;font-size:14px}
+.stopcard.gap{border-top-color:var(--gap)}
+.stopcard h4{font-size:15px;margin-bottom:4px}
+.mstep{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.mstep header{display:flex;gap:8px;align-items:baseline}
+.mstep .num{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.ex{font-size:13.5px;color:var(--ink-2);font-style:italic;margin-top:4px}
+.txcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;scroll-margin-top:70px}
+.txcard h5{font-size:15px;margin-bottom:4px;font-family:var(--display)}
+.notebox{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.notebox pre{white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;margin:0 0 8px}
+.copy,.printhep,#printpocket{border:1px solid var(--line-strong);background:var(--surface);border-radius:6px;padding:3px 10px;font-size:12.5px}
+.qblock{margin-top:18px;scroll-margin-top:70px}
+.qblock h3{font-size:19px;margin-bottom:8px}
+#pocket{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.pocketlist{font-size:14px}
+.hep{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;display:grid;gap:6px;scroll-margin-top:70px}
+.phg{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.phr{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:13.5px;padding:4px 0;border-top:1px solid var(--line)}
+.phr:first-of-type{border-top:0}
+.phr .copy{flex:none}
+details.oq{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gap);border-radius:8px;padding:8px 12px;margin-bottom:8px}
+details.oq summary{cursor:pointer;font-weight:600}
+details.oq p{margin-top:6px;font-size:14px}
+/* library */
+.libgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.libcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.libcard h3{font-size:17px;margin-bottom:6px}
+.libcard ul{list-style:none;padding:0}
+.libcard li{padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.libcard li:first-child{border-top:0}
+.libcard a{font-weight:600;text-decoration:none}
+.ldesc{display:block;font-size:12.5px;color:var(--ink-2)}
+.slib .rtag{font-size:10px;text-transform:uppercase}
+.slib{--c-cerv:#2f5d9a;--c-cerv-bg:#e3ecf8;--c-thor:#8a5a00;--c-thor-bg:#fdf3dc;--c-lumb:#1f6a4a;--c-lumb-bg:#dcefe4;--c-spine:#6b3fa0;--c-spine-bg:#efe6f8;--c-gen:#555;--c-gen-bg:#ececec}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .slib{--c-cerv:#9cc0f0;--c-cerv-bg:#1b2a3f;--c-thor:#f0c56a;--c-thor-bg:#2d2513;--c-lumb:#7fd0a3;--c-lumb-bg:#1d3427;--c-spine:#cfb1f2;--c-spine-bg:#2c2140;--c-gen:#bbb;--c-gen-bg:#2a2a2a}}
+:root[data-theme="dark"] .slib{--c-cerv:#9cc0f0;--c-cerv-bg:#1b2a3f;--c-thor:#f0c56a;--c-thor-bg:#2d2513;--c-lumb:#7fd0a3;--c-lumb-bg:#1d3427;--c-spine:#cfb1f2;--c-spine-bg:#2c2140;--c-gen:#bbb;--c-gen-bg:#2a2a2a}
+.r-cervical{color:var(--c-cerv);background:var(--c-cerv-bg)}.r-thoracic{color:var(--c-thor);background:var(--c-thor-bg)}.r-lumbar{color:var(--c-lumb);background:var(--c-lumb-bg)}.r-spine{color:var(--c-spine);background:var(--c-spine-bg)}.r-general{color:var(--c-gen);background:var(--c-gen-bg)}
+.rtag.this{background:var(--accent);color:var(--accent-ink)}
+.cur{font-weight:600}
+ol.refs{font-size:13px;padding-left:24px}
+ol.refs li{margin:4px 0}
+.foot{border-top:1px solid var(--line);margin-top:30px;padding-top:12px;font-size:13px;color:var(--ink-2);display:grid;gap:4px}
+/* sheet */
+#sheet{position:fixed;inset:0;z-index:50}
+.sbk{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.spanel{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:640px;max-height:82vh;overflow:auto;background:var(--bg);border-radius:16px 16px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+.shd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.shd button{border:1px solid var(--line-strong);background:var(--surface);border-radius:6px;padding:3px 10px}
+.slab{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--ink-2);margin:10px 0 4px}
+.flash{outline:3px solid var(--accent);outline-offset:3px;transition:outline-color .8s}
+/* search */
+.nomatch{display:none!important}
+@media (max-width:560px){.step,.sec,.txcard,.hep,.qblock,.ppanel{scroll-margin-top:106px}}
+/* print */
+@media print{.ctl,.searchrow,.ftools,#sheet,.rail,.copy,.printhep,#printpocket,.hidedet{display:none!important}body{background:#fff;color:#000}}
+body.pocketprint *{visibility:hidden}body.pocketprint #pocket,body.pocketprint #pocket *{visibility:visible}body.pocketprint #pocket{position:absolute;left:0;top:0;width:100%}
+body.hepprint *{visibility:hidden}body.hepprint .printme,body.hepprint .printme *{visibility:visible}body.hepprint .printme{position:absolute;left:0;top:0;width:100%}
+body[data-path="all"] .pnote[data-p="all"],body[data-path="radial"] .pnote[data-p="radial"],body[data-path="median"] .pnote[data-p="median"],body[data-path="ulnar"] .pnote[data-p="ulnar"],body[data-path="postfx"] .pnote[data-p="postfx"],body[data-path="serious"] .pnote[data-p="serious"]{display:block}body[data-visit="eval"][data-path="radial"] .focus[data-p="radial"],body[data-visit="eval"][data-path="median"] .focus[data-p="median"],body[data-visit="eval"][data-path="ulnar"] .focus[data-p="ulnar"],body[data-visit="eval"][data-path="postfx"] .focus[data-p="postfx"],body[data-visit="eval"][data-path="serious"] .focus[data-p="serious"]{display:block}</style></head><body data-visit="eval" data-path="all" data-view="steps"><div class="wrap">
+<header class="mast"><p class="eyebrow">Orthopaedic physical therapy · Wrist and hand</p><h1>Wrist & Hand Playbook</h1>
+<p class="lede">Eval and follow-up flow for wrist and hand pain: sort trauma vs overuse, neural vs local, radial vs ulnar.</p>
+<p class="byline">Jonathan Vicencio, SPT · Updated Dec 4, 2026</p>
+<a class="sgcard" href="https://claude.ai/artifact/QJ96AoSpxe1zdgYS2tj4uL" target="_blank" rel="noopener"><span class="eyebrow">For students in class</span><b>Elbow, Wrist & Hand · Study Guide</b><span>Key points, cases, quizzes and practical prep →</span></a>
+<p class="howto">Pick the visit and the presentation, then work down the steps. ☰ Jump to gets you anywhere; the green Full detail bar opens tables and figures.</p></header>
+<div class="ctl" id="ctl"><div class="seg" role="group" aria-label="Visit"><button data-visit="eval" type="button">Initial eval</button><button data-visit="fu" type="button">Follow-up</button></div>
+<div class="prog"><button id="prev" type="button" aria-label="Previous step">←</button><span id="progtxt">Initial eval</span><button id="next" type="button" aria-label="Next step">→</button></div>
+<button id="jumpbtn" type="button">☰ Jump to</button></div>
+<div class="searchrow"><input id="q" type="search" placeholder="Search tests, signs, treatments…" aria-label="Search the playbook"></div>
+<section id="flow" class="sec"><div class="sechead"><h2>Visit flow</h2><p class="fmeta"><span id="fmeta"></span> <span class="lab">general</span></p></div>
+<div class="ftools"><label class="psel"><span>Presentation</span><select id="path"><option value="all">All steps</option><option value="radial">Radial-side pain, no N/T</option><option value="median">N/T thumb to ring finger</option><option value="ulnar">Ulnar-side pain or N/T</option><option value="postfx">After fracture or cast</option><option value="serious">Acute injury / suspected fracture</option></select></label>
+<div class="seg sm" role="group" aria-label="View"><button data-view="steps" type="button">Steps</button><button data-view="pos" type="button">By position</button></div>
+<button id="expall" type="button" class="obtn">Expand all</button></div>
+<div class="pnotes"><p class="pnote" data-p="all">Every eval step is shown.</p><p class="pnote" data-p="radial">No trauma, no sensory change: De Quervain's, intersection syndrome, EPL/FPL tendinopathy, 1st CMC OA.<sup class="cite"><a href="#ref-1">1</a></sup></p><p class="pnote" data-p="median">Screen the neck, TOS and elbow sites before blaming the carpal tunnel.<sup class="cite"><a href="#ref-2">2</a></sup></p><p class="pnote" data-p="ulnar">Neural → cubital tunnel, FCU, Guyon's or C8. No trauma → ECU, ulnocarpal impaction, laxity. Trauma → TFCC, ECU subluxation, hook of hamate.<sup class="cite"><a href="#ref-2">2</a></sup></p><p class="pnote" data-p="postfx">Edema first, then AROM, then strength; mobilize only when cleared.<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></p><p class="pnote" data-p="serious">Snuffbox tenderness after a fall = assume scaphoid fracture until ruled out. Screen, observe, document, refer.<sup class="cite"><a href="#ref-2">2</a></sup></p></div>
+<div id="posview" hidden><p class="small">Grouped by patient position so you change position as few times as possible. Order is an <span class="lab">example</span>.</p><div class="posgrid"><div class="posgrp"><h4>Seated</h4><ul><li data-step="e1" data-v="eval"><a href="#s-e1">Interview: trauma, neural, region</a> <span class="stag" data-for="e1">Step</span></li><li data-step="e2" data-v="eval"><a href="#s-e2">Observation both hands</a> <span class="stag" data-for="e2">Step</span></li><li data-step="e3" data-v="eval"><a href="#s-e3">Neck screen, TOS screen, ULTT</a> <span class="stag" data-for="e3">Step</span></li><li data-step="e4" data-v="eval"><a href="#s-e4">Wrist, forearm and thumb ROM</a> <span class="stag" data-for="e4">Step</span></li><li data-step="e5" data-v="eval"><a href="#s-e5">Radiocarpal, MCP/IP and CMC glides</a> <span class="stag" data-for="e5">Step</span></li><li data-step="e6" data-v="eval"><a href="#s-e6">Finkelstein, grind, tear test, palpation, sensory screen</a> <span class="stag" data-for="e6">Step</span></li><li data-step="e7" data-v="eval"><a href="#s-e7">Sensation, MMT, Tinel, Phalen, compression, pronator tests</a> <span class="stag" data-for="e7">Step</span></li><li data-step="e8" data-v="eval"><a href="#s-e8">ECU synergy, fovea sign, TFCC stress, ulnar nerve sites</a> <span class="stag" data-for="e8">Step</span></li><li data-step="f1" data-v="fu"><a href="#s-f1">Check in</a> <span class="stag" data-for="f1">Step</span></li><li data-step="f2" data-v="fu"><a href="#s-f2">Re-test</a> <span class="stag" data-for="f2">Step</span></li><li data-step="f3" data-v="fu"><a href="#s-f3">Decide</a> <span class="stag" data-for="f3">Step</span></li><li data-step="b1" data-v="both"><a href="#s-b1">Treatment</a> <span class="stag" data-for="b1">Step</span></li></ul></div><div class="posgrp"><h4>Supine</h4><ul><li data-step="e5" data-v="eval"><a href="#s-e5">DRUJ glides</a> <span class="stag" data-for="e5">Step</span></li></ul></div><div class="posgrp"><h4>Back to seated</h4><ul><li data-step="b2" data-v="both"><a href="#s-b2">Re-test, education</a> <span class="stag" data-for="b2">Step</span></li><li data-step="b3" data-v="both"><a href="#s-b3">Document</a> <span class="stag" data-for="b3">Step</span></li></ul></div></div></div>
+<div class="sgrid" id="sgrid"><nav class="rail" aria-label="Steps"><ol id="rail"></ol></nav><div class="steps"><article class="step" id="s-e1" data-id="e1" data-v="eval" data-tme="8" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Subjective: trauma, nerve, region</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Split the differential fast: trauma or not, neural or not, which side.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">8</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="focus" data-p="median"><b>For this presentation</b> Is N/T or pain worse? Point to the N/T (dorsal and volar). What wakes you, and what relieves it?<sup class="cite"><a href="#ref-1">1</a></sup></div>
+<div class="focus" data-p="serious"><b>For this presentation</b> Fall on an outstretched hand? Snuffbox pain? Deformity?<sup class="cite"><a href="#ref-2">2</a></sup></div>
+<div class="do"><h4>Do</h4><ul><li>Traumatic onset? → fracture, dislocation, tendon/ligament/cartilage tear, acute nerve compression<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></li><li>Neural disturbance (N/T, night symptoms)? → splits the differential in half<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Which region: radial, median, ulnar<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Aggravating tasks, occupation, hobbies; DASH<sup class="cite"><a href="#ref-1">1</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Night:</b> “Is it pain or tingling that wakes you, and what do you do to relieve it?”</p><p><b>Tasks:</b> “What are you usually doing when it starts?”</p><p class="more">1 more cue in Full detail</p></div>
+<div class="miss"><b>Commonly missed</b> Not asking the neural question first; it is the fastest way to halve the list.</div>
+<div class="stopbox"><b>Stop and refer</b> Snuffbox tenderness after trauma → assume scaphoid fracture until ruled out.<sup class="cite"><a href="#ref-2">2</a></sup> <a href="#stop">All stop-and-refer lines</a></div>
+<div class="decide"><b>Decide</b><ul><li>Trauma / suspected fracture → <a href="#stop">Stop and refer</a></li><li>Neural symptoms → <a href="#s-e3">Step: Proximal screen</a></li><li>Radial, no N/T → <a href="#s-e6">Step: Radial-side tests</a></li></ul></div>
+<p class="golinks"><a class="go" href="https://claude.ai/artifact/QJ96AoSpxe1zdgYS2tj4uL#key" target="_blank" rel="noopener">STUDY GUIDE · Key points</a><a class="go" href="https://claude.ai/artifact/QJ96AoSpxe1zdgYS2tj4uL#confused" target="_blank" rel="noopener">STUDY GUIDE · Common confusions</a></p>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">1 figure · patient cues</span><span class="chev">›</span></summary><div class="detin"><div class="say full"><h4>All patient cues <span class="lab">example</span></h4><p><b>Night:</b> “Is it pain or tingling that wakes you, and what do you do to relieve it?”</p><p><b>Tasks:</b> “What are you usually doing when it starts?”</p><p><b>Fall:</b> “Did you land on that hand?”</p></div><details class="fig"><summary>Figure: Branch points for any wrist/hand complaint</summary><figure><svg viewBox="0 0 360 170" role="img" aria-label="Decision branches" style="width:100%;height:auto"><defs><marker id="br-a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="currentColor"/></marker></defs>
+<g font-family="IBM Plex Mono,monospace" font-size="10" fill="currentColor">
+<rect x="120" y="6" width="120" height="26" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="148" y="23">Trauma?</text>
+<line x1="150" y1="32" x2="70" y2="58" stroke="currentColor" marker-end="url(#br-a)"/><line x1="210" y1="32" x2="290" y2="58" stroke="currentColor" marker-end="url(#br-a)"/>
+<text x="76" y="44">yes</text><text x="256" y="44">no</text>
+<rect x="10" y="60" width="130" height="44" rx="6" fill="var(--bad-bg)" stroke="var(--bad)"/><text x="18" y="78">Fracture, tear,</text><text x="18" y="94">dislocation</text>
+<rect x="220" y="60" width="130" height="26" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="236" y="77">Neural sx?</text>
+<line x1="250" y1="86" x2="210" y2="118" stroke="currentColor" marker-end="url(#br-a)"/><line x1="320" y1="86" x2="330" y2="118" stroke="currentColor" marker-end="url(#br-a)"/>
+<rect x="150" y="120" width="110" height="44" rx="6" fill="none" stroke="currentColor"/><text x="158" y="138">Nerve: CTS,</text><text x="158" y="154">ulnar, C6–C8</text>
+<rect x="268" y="120" width="88" height="44" rx="6" fill="none" stroke="currentColor"/><text x="274" y="138">Tendon,</text><text x="274" y="154">joint, laxity</text>
+</g></svg><figcaption>Branch points for any wrist/hand complaint. Original schematic.<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></figcaption></figure></details><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e2" data-id="e2" data-v="eval" data-tme="3" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Observation</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Look for swelling, deformity, atrophy and posture clues.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">3</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="do"><h4>Do</h4><ul><li>Edema, scar, pin sites, dinner-fork deformity<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></li><li>Thenar or hypothenar/interosseous atrophy<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Thumb: shoulder sign, 1st MC collapse, web contracture, MP posture<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Visible ECU snapping with rotation<sup class="cite"><a href="#ref-2">2</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Look:</b> “Rest both hands palm down, then palm up.”</p></div>
+<div class="miss"><b>Commonly missed</b> Missing thenar atrophy, which moves CTS to advanced.</div>
+<div class="decide"><b>Decide</b><ul><li>Marked thenar atrophy → <a href="#stop">Stop and refer</a></li><li>Thumb collapse → <a href="#tx-cmc">Treatment: 1st CMC osteoarthritis (basilar thumb)</a></li></ul></div>
+<p class="golinks"><a class="go" href="https://claude.ai/artifact/QJ96AoSpxe1zdgYS2tj4uL#numbers" target="_blank" rel="noopener">STUDY GUIDE · Key numbers</a></p>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e3" data-id="e3" data-v="eval" data-tme="5" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Proximal screen</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Rule out the neck, thoracic outlet and elbow before blaming the wrist.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">5</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="focus" data-p="median"><b>For this presentation</b> Cervical cluster, TOS (whole-hand N/T) and median sites at the elbow come first.<sup class="cite"><a href="#ref-2">2</a></sup></div>
+<div class="do"><h4>Do</h4><ul><li>Cervical: dermatome/myotome (C6 wrist extension) or radiculopathy cluster<sup class="cite"><a href="#ref-2">2</a></sup></li><li>TOS: whole-hand N/T, more middle/ring than thumb<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Elbow entrapment sites; ULTT median or ulnar bias<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Neck:</b> “Does turning or tilting your head change the hand symptoms?”</p></div>
+<div class="miss"><b>Commonly missed</b> Treating CTS for weeks when the neck reproduces it.</div>
+<div class="decide"><b>Decide</b><ul><li>Neck reproduces → <a href="#stop">Stop and refer</a></li><li>Median positive at wrist only → <a href="#s-e7">Step: Median nerve tests</a></li></ul></div>
+<p class="golinks"><a class="go" href="https://claude.ai/artifact/QJ96AoSpxe1zdgYS2tj4uL#confused" target="_blank" rel="noopener">STUDY GUIDE · Common confusions</a></p>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e4" data-id="e4" data-v="eval" data-tme="5" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>AROM, PROM and goniometry</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Measure range and end-feel, and watch how they move.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">5</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="do"><h4>Do</h4><ul><li>Wrist flexion 80°, extension 70°, RD 20°, UD 30°; pronation/supination<sup class="cite"><a href="#ref-3">3</a></sup></li><li>After ORIF, check for FPL/FDP adherence (in Full detail)<sup class="cite"><a href="#ref-1">1</a></sup></li><li>1st CMC: extension 20°, flexion 15° (subtract neutral), palmar abduction 70°<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Change adjacent joint position: soft tissue vs joint<sup class="cite"><a href="#ref-1">1</a></sup></li><li>They take the path of least resistance; redirect it<sup class="cite"><a href="#ref-1">1</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Gonio:</b> “Let your wrist bend down as far as it goes.”</p></div>
+<div class="miss"><b>Commonly missed</b> Reading the CMC goniometer without subtracting the ≈20° neutral.</div>
+<div class="decide"><b>Decide</b><ul><li>Hypomobile → <a href="#s-e5">Step: Joint play</a></li><li>Painful end-range RD/UD → <a href="#s-e6">Step: Radial-side tests</a></li></ul></div>
+<p class="golinks"><a class="go" href="https://claude.ai/artifact/QJ96AoSpxe1zdgYS2tj4uL#numbers" target="_blank" rel="noopener">STUDY GUIDE · Key numbers</a></p>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">1 table · 2 notes</span><span class="chev">›</span></summary><div class="detin"><div class="tbl-wrap"><table><thead><tr><th>Motion</th><th>Norm</th><th>End feel</th></tr></thead><tbody>
+<tr><td>Flexion</td><td data-label="Norm">80°</td><td data-label="End feel">Firm (dorsal capsule/ligaments)</td></tr>
+<tr><td>Extension</td><td data-label="Norm">70°</td><td data-label="End feel">Firm; occasionally hard</td></tr>
+<tr><td>Radial deviation</td><td data-label="Norm">20°</td><td data-label="End feel">Hard (scaphoid on styloid) or firm</td></tr>
+<tr><td>Ulnar deviation</td><td data-label="Norm">30°</td><td data-label="End feel">Firm</td></tr>
+</tbody></table></div><p class="cap">Wrist norms (AAOS).<sup class="cite"><a href="#ref-3">3</a></sup></p>
+<div class="callout">FPL/FDP adherence (post-ORIF): compare active vs passive flexion of the thumb IP / finger DIP. Passive available but active short = adherence or lag; passive also short = joint or contracture. Then check extrinsic flexor tightness: finger/thumb extension that is less with the wrist extended than flexed points to flexor adherence. <span class="lab">general</span></div>
+<div class="callout">Wrist extension goniometer (ulnar approach): axis over triquetrum, stationary arm along ulnar midline toward olecranon, moving arm parallel to 5th metacarpal.<sup class="cite"><a href="#ref-3">3</a></sup></div><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e5" data-id="e5" data-v="eval" data-tme="5" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Joint play</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Find the stiff joint and the glide that treats it.</p>
+<p class="meta2"><span class="pos">Supine / seated</span> · ≈<span class="tm">5</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="focus" data-p="postfx"><b>For this presentation</b> Only after the doctor clears joint mobilization.<sup class="cite"><a href="#ref-2">2</a></sup></div>
+<div class="do"><h4>Do</h4><ul><li>DRUJ in ≈10° supination: volar radial glide → pronation; dorsal → supination<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Radiocarpal (convex carpals): glide opposite the motion<sup class="cite"><a href="#ref-3">3</a></sup></li><li>MCP/IP (concave phalanx): glide with the motion<sup class="cite"><a href="#ref-3">3</a></sup></li><li>1st CMC: flex/ext glide with; abd/add glide opposite<sup class="cite"><a href="#ref-3">3</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Glide:</b> “I'll move this small joint; tell me if it's your pain.”</p></div>
+<div class="miss"><b>Commonly missed</b> Applying the wrist rule to the fingers: radiocarpal is opposite, MCP/IP are with.</div>
+<div class="decide"><b>Decide</b><ul><li>Hypomobile → <a href="#tx-stiff">Treatment: Wrist/hand mobility deficit (post-fracture or immobilization)</a></li></ul></div>
+<p class="golinks"><a class="go" href="https://claude.ai/artifact/QJ96AoSpxe1zdgYS2tj4uL#skills" target="_blank" rel="noopener">STUDY GUIDE · Practical skills</a></p>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">1 table · 1 figure · 1 note</span><span class="chev">›</span></summary><div class="detin"><div class="tbl-wrap"><table><thead><tr><th>Radiocarpal glide</th><th>Increases</th><th>Forearm</th></tr></thead><tbody>
+<tr><td>Dorsal</td><td data-label="Increases">Flexion</td><td data-label="Forearm">Supinated</td></tr>
+<tr><td>Volar</td><td data-label="Increases">Extension</td><td data-label="Forearm">Pronated</td></tr>
+<tr><td>Ulnar</td><td data-label="Increases">Radial deviation</td><td data-label="Forearm">Neutral, thumb up</td></tr>
+<tr><td>Radial</td><td data-label="Increases">Ulnar deviation</td><td data-label="Forearm">Neutral, thumb down</td></tr>
+</tbody></table></div><p class="cap">Radiocarpal glides.<sup class="cite"><a href="#ref-3">3</a></sup></p>
+<div class="callout">Open pack: DRUJ 10° supination; radiocarpal neutral + slight UD; midcarpal neutral/slight flexion + UD; 1st CMC midway; MCP/IP slight flexion. Start Gr I–II in open pack, progress to end range for III–IV.<sup class="cite"><a href="#ref-3">3</a></sup></div><details class="fig"><summary>Figure: Convex–concave rule in the hand</summary><figure><svg viewBox="0 0 360 120" role="img" aria-label="Glide rule" style="width:100%;height:auto"><g font-family="IBM Plex Mono,monospace" font-size="10" fill="currentColor">
+<rect x="10" y="14" width="160" height="92" rx="8" fill="var(--gap-bg)" stroke="var(--gap)"/><text x="20" y="34">RADIOCARPAL</text><text x="20" y="52">convex carpals</text><text x="20" y="70">glide OPPOSITE</text><text x="20" y="88">dorsal → flexion</text>
+<rect x="190" y="14" width="160" height="92" rx="8" fill="var(--ok-bg)" stroke="var(--ok)"/><text x="200" y="34">MCP / IP</text><text x="200" y="52">concave phalanx</text><text x="200" y="70">glide WITH motion</text><text x="200" y="88">volar → flexion</text>
+</g></svg><figcaption>Convex–concave rule in the hand. Original schematic.<sup class="cite"><a href="#ref-3">3</a></sup></figcaption></figure></details><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e6" data-id="e6" data-v="eval" data-tme="6" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Radial-side tests</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Separate De Quervain's, intersection syndrome, CMC OA and radial nerve.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">6</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="focus" data-p="radial"><b>For this presentation</b> Palpation location decides De Quervain's vs intersection; always screen superficial radial nerve first.<sup class="cite"><a href="#ref-2">2</a></sup></div>
+<div class="do"><h4>Do</h4><ul><li>Finkelstein; resisted APL/EPB; palpate 1st compartment<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Intersection: tender proximal to Lister's, painful resisted wrist extension<sup class="cite"><a href="#ref-2">2</a></sup></li><li>CMC: basilar grind, resisted pinch, tear test, CMC palpation<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-4">4</a></sup></li><li>Sensory screen dorsoradial hand (superficial radial nerve, C6)<sup class="cite"><a href="#ref-2">2</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Finkelstein:</b> “Tuck your thumb in your fist; I'll bend your wrist toward your little finger.”</p><p><b>Tear test:</b> “Tear this paper into small pieces.”</p></div>
+<div class="miss"><b>Commonly missed</b> Diagnosing De Quervain's without the sensory screen for the superficial radial nerve.</div>
+<div class="decide"><b>Decide</b><ul><li>Finkelstein +, 1st compartment tender → <a href="#tx-dq">Treatment: De Quervain's tenosynovitis</a></li><li>Tender proximal to Lister's → <a href="#tx-inter">Treatment: Intersection syndrome</a></li><li>Grind + → <a href="#tx-cmc">Treatment: 1st CMC osteoarthritis (basilar thumb)</a></li></ul></div>
+<p class="golinks"><a class="go" href="https://claude.ai/artifact/QJ96AoSpxe1zdgYS2tj4uL#skills" target="_blank" rel="noopener">STUDY GUIDE · Practical skills</a></p>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">1 table</span><span class="chev">›</span></summary><div class="detin"><div class="tbl-wrap"><table><thead><tr><th>Finding</th><th>Intersection</th><th>De Quervain's</th></tr></thead><tbody>
+<tr><td>Tenderness</td><td data-label="Intersection">Distal forearm, proximal to Lister's</td><td data-label="De Quervain's">1st dorsal compartment / radial styloid</td></tr>
+<tr><td>Resisted wrist extension</td><td data-label="Intersection">Painful</td><td data-label="De Quervain's">Not typically</td></tr>
+<tr><td>Resisted thumb abd/ext</td><td data-label="Intersection">Not the main provoker</td><td data-label="De Quervain's">Painful</td></tr>
+</tbody></table></div><p class="cap">Differentiation.<sup class="cite"><a href="#ref-2">2</a></sup></p><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e7" data-id="e7" data-v="eval" data-tme="6" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Median nerve tests</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Confirm CTS, grade it, and rule out pronator syndrome.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">6</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="focus" data-p="median"><b>For this presentation</b> Score Bickel's 6 criteria; marked atrophy = advanced.<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-5">5</a></sup></div>
+<div class="do"><h4>Do</h4><ul><li>Sensory (light touch / 2-point) thumb to radial ring; MMT APB and OP<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-3">3</a></sup></li><li>Tinel at carpal tunnel; Phalen original, reverse, modified (≤60 s); carpal compression (≤30 s)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Pronator: compression, resisted pronation elbow flexed, resisted supination elbow flexed, resisted long-finger FDS<sup class="cite"><a href="#ref-2">2</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Phalen:</b> “Press the backs of your hands together and hold; tell me if tingling starts.”</p></div>
+<div class="miss"><b>Commonly missed</b> Missing pronator syndrome: forearm pain, no night symptoms, hand AND forearm symptoms.</div>
+<div class="stopbox"><b>Stop and refer</b> Advanced CTS (marked atrophy and weakness) → surgical consult.<sup class="cite"><a href="#ref-2">2</a></sup> <a href="#stop">All stop-and-refer lines</a></div>
+<div class="decide"><b>Decide</b><ul><li>Wrist tests positive → <a href="#tx-cts">Treatment: Carpal tunnel syndrome (median nerve)</a></li><li>Forearm tests positive → <a href="#s-e3">Step: Proximal screen</a></li></ul></div>
+<p class="golinks"><a class="go" href="https://claude.ai/artifact/QJ96AoSpxe1zdgYS2tj4uL#skills" target="_blank" rel="noopener">STUDY GUIDE · Practical skills</a></p>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">1 table · 2 notes</span><span class="chev">›</span></summary><div class="detin"><div class="tbl-wrap"><table><thead><tr><th>Feature</th><th>CTS</th><th>Pronator syndrome</th></tr></thead><tbody>
+<tr><td>Pain</td><td data-label="CTS">Wrist</td><td data-label="Pronator">Forearm</td></tr>
+<tr><td>Night symptoms</td><td data-label="CTS">Yes</td><td data-label="Pronator">No</td></tr>
+<tr><td>Aggravated by</td><td data-label="CTS">Repetitive wrist motion</td><td data-label="Pronator">Repetitive elbow motion</td></tr>
+<tr><td>Distribution</td><td data-label="CTS">Hand only</td><td data-label="Pronator">Hand and forearm</td></tr>
+</tbody></table></div><p class="cap">CTS vs pronator syndrome.<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></p>
+<div class="callout">CTS stages: early (&lt;1 yr, no atrophy) · intermediate (persistent N/T, minimal atrophy) · advanced (marked atrophy, weakness → surgical consult).<sup class="cite"><a href="#ref-2">2</a></sup></div>
+<div class="callout">Pressure in the tunnel rises with wrist flexion or extension (lowest at neutral), palmar pressure, full supination, sustained grip, isolated resisted finger flexion.<sup class="cite"><a href="#ref-2">2</a></sup></div><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e8" data-id="e8" data-v="eval" data-tme="6" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Ulnar-side tests</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Separate ECU, TFCC and ulnar nerve sites.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">6</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="focus" data-p="ulnar"><b>For this presentation</b> Neural question first, then trauma: that decides which tests to run.<sup class="cite"><a href="#ref-2">2</a></sup></div>
+<div class="do"><h4>Do</h4><ul><li>ECU synergy test (forearm supinated, resist thumb radial abduction, palpate ECU)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Palpate ECU through pronation/supination<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Fovea sign; TFCC stress test (axial load in UD)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Ulnar nerve: subluxation at cubital tunnel, ULTT ulnar, Tinel cubital and Guyon's, FCU selective tissue test<sup class="cite"><a href="#ref-2">2</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Synergy:</b> “Palm up; push your thumb out against my hand.”</p></div>
+<div class="miss"><b>Commonly missed</b> Not checking which intrinsics are weak: Guyon's spares FCU and FDP.</div>
+<div class="decide"><b>Decide</b><ul><li>ECU synergy + → <a href="#tx-ecu">Treatment: ECU tendonitis / subluxation</a></li><li>Fovea / stress + → <a href="#tx-tfcc">Treatment: TFCC injury</a></li><li>Ulnar nerve site + → <a href="#tx-ulnarn">Treatment: Ulnar nerve at the FCU or Guyon's canal</a></li></ul></div>
+<p class="golinks"><a class="go" href="https://claude.ai/artifact/QJ96AoSpxe1zdgYS2tj4uL#skills" target="_blank" rel="noopener">STUDY GUIDE · Practical skills</a></p>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">1 table · 2 notes</span><span class="chev">›</span></summary><div class="detin"><div class="callout">Guyon's zones: 1 (at/proximal to canal) motor + sensory · 2 motor only · 3 sensory only. Distal lesion affects ADM, ODM, FDM, lumbricals 4–5, interossei, adductor pollicis, deep FPB.<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></div>
+<div class="callout">ECU exits straight in pronation but at ≈30° in supination, which is why rotation provokes subluxation.<sup class="cite"><a href="#ref-2">2</a></sup></div>
+<div class="tbl-wrap"><table><thead><tr><th>Test</th><th>How</th><th>Positive / evidence</th></tr></thead><tbody>
+<tr><td>Sharpey's (screwdriver)</td><td data-label="How">Forearm neutral; grip over the carpal row, compress the carpus toward the ulna/DRUJ, then rotate into supination and pronation while compressing <span class="lab">general</span></td><td data-label="Positive">Pain or click. Described only in non-peer-reviewed references; no accuracy data <span class="lab">general</span></td></tr>
+<tr><td>Ulnomeniscal compression</td><td data-label="How">No published technique found under this name. Closest match is the TFCC compression test: forearm neutral, ulnar deviation with axial load <span class="lab">inference</span></td><td data-label="Positive">Pain, click or crepitus. Provocative wrist tests have limited diagnostic value<sup class="cite"><a href="#ref-6">6</a></sup></td></tr>
+</tbody></table></div><p class="cap">TFCC tests named in the source material, from outside sources.<sup class="cite"><a href="#ref-1">1</a></sup></p><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article>
+<article class="step" id="s-f1" data-id="f1" data-v="fu" data-tme="" data-tmf="5" data-s>
+<header class="sh"><span class="num">00</span><h3>Check in</h3><span class="vtag">FOLLOW-UP</span></header>
+<p class="why">Find what changed and how the splint and task changes went.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">5</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>Symptoms now vs last visit; night symptoms<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Splint wear and task modification<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Any new numbness or weakness<sup class="cite"><a href="#ref-2">2</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Splint:</b> “When have you been wearing the splint, and does it help?”</p></div>
+<div class="decide stages"><b>By visit <span class="lab">general</span></b><ul><li><b>Visits 2–3:</b> Re-test the key sign; check splint wear and task changes.</li><li><b>Visits 4–6:</b> Progress one ladder rung if no flare.</li><li><b>Re-eval point:</b> Re-measure everything from the eval.</li><li><b>Not improving:</b> Re-check proximal contributors, re-classify, consider referral.</li></ul></div>
+<div class="miss"><b>Commonly missed</b> Not asking about night symptoms in CTS follow-ups.</div>
+<div class="decide"><b>Decide</b><ul><li>New weakness → <a href="#stop">Stop and refer</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-f2" data-id="f2" data-v="fu" data-tme="" data-tmf="6" data-s>
+<header class="sh"><span class="num">00</span><h3>Re-test key signs</h3><span class="vtag">FOLLOW-UP</span></header>
+<p class="why">Re-measure the defining sign.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">6</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>Provocation test (Finkelstein, Phalen, synergy, fovea)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>ROM and edema (post-fracture)<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Sensation and MMT if neural<sup class="cite"><a href="#ref-2">2</a></sup></li></ul></div>
+<div class="miss"><b>Commonly missed</b> Not re-checking sensation after nerve treatment.</div>
+<div class="decide"><b>Decide</b><ul><li>Better → <a href="#s-f3">Step: Decide</a></li><li>Worse neuro → <a href="#stop">Stop and refer</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-f3" data-id="f3" data-v="fu" data-tme="" data-tmf="2" data-s>
+<header class="sh"><span class="num">00</span><h3>Decide</h3><span class="vtag">FOLLOW-UP</span></header>
+<p class="why">Progress, hold, change or refer.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">2</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>Better → one ladder rung <span class="lab">inference</span></li><li>Same → check splint/dose <span class="lab">general</span></li><li>Worse → re-screen, refer <span class="lab">general</span></li></ul></div>
+<div class="miss"><b>Commonly missed</b> Weaning the splint and adding load in the same week.</div>
+<div class="decide"><b>Decide</b><ul><li>Progress → <a href="#ladders">Progression ladders</a></li><li>Re-classify → <a href="#classify">Classify and treat</a></li><li>Refer → <a href="#stop">Stop and refer</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-b1" data-id="b1" data-v="both" data-tme="8" data-tmf="25" data-s>
+<header class="sh"><span class="num">00</span><h3>Classify and treat</h3><span class="vtag">BOTH VISITS</span></header>
+<p class="why">Match findings to a pattern and give its treatment.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">8</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>Use the region + trauma + neural branch points<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Pick an orthosis and starting progression<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Remember proximal contributors<sup class="cite"><a href="#ref-2">2</a></sup></li></ul></div>
+<div class="miss"><b>Commonly missed</b> Splinting without changing the task that caused it.</div>
+<div class="decide"><b>Decide</b><ul><li>Not sure which fits → <a href="#classify">Classify and treat</a></li><li>Handout → <a href="#hep">Home program handouts</a></li></ul></div>
+<div class="pick"><h4>Pick the pattern</h4><div class="chips"><button class="pchip" data-pat="dq" aria-pressed="false">De Quervain's tenosynovitis</button><button class="pchip" data-pat="inter" aria-pressed="false">Intersection syndrome</button><button class="pchip" data-pat="cmc" aria-pressed="false">1st CMC osteoarthritis (basilar thumb)</button><button class="pchip" data-pat="cts" aria-pressed="false">Carpal tunnel syndrome (median nerve)</button><button class="pchip" data-pat="ecu" aria-pressed="false">ECU tendonitis / subluxation</button><button class="pchip" data-pat="tfcc" aria-pressed="false">TFCC injury</button><button class="pchip" data-pat="ulnarn" aria-pressed="false">Ulnar nerve at the FCU or Guyon's canal</button><button class="pchip" data-pat="stiff" aria-pressed="false">Wrist/hand mobility deficit (post-fracture or immobilization)</button></div><p class="likelynote">Outlined = likely for this presentation <span class="lab">inference</span></p><div class="ppanel" id="pp-dq" hidden><h5>De Quervain's tenosynovitis</h5><ul><li>Education and task/ergonomic modification<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Forearm-based thumb spica, IP free<sup class="cite"><a href="#ref-2">2</a></sup></li><li>STM; anti-inflammatory modalities<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Eccentric loading of APL/EPB (band)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Retrain lifting/grasping and pinch with good wrist position<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Physician may inject<sup class="cite"><a href="#ref-2">2</a></sup></li></ul>
+<p><b>Tell them:</b> Rest the thumb in the splint, change how you lift and scroll, and we'll load the tendons gradually.<sup class="cite"><a href="#ref-2">2</a></sup></p><p class="lad"><b>Ladder:</b> Splint + isometrics <span class="lab">inference</span> → <b>Eccentric APL/EPB with band</b> → Functional pinch and lifting <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-dq">Full card</a> · <a href="#hep-dq">Patient handout</a></p></div><div class="ppanel" id="pp-inter" hidden><h5>Intersection syndrome</h5><ul><li>Treat the wrist extensors (ECRL/ECRB), not the thumb<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Wrist cock-up orthosis if needed<sup class="cite"><a href="#ref-2">2</a></sup></li><li>STM of wrist and thumb extensors<sup class="cite"><a href="#ref-2">2</a></sup></li></ul>
+<p><b>Tell them:</b> This is a wrist-extensor problem; rest them in the splint and change grip tasks.<sup class="cite"><a href="#ref-2">2</a></sup></p><p class="lad"><b>Ladder:</b> Cock-up splint + isometrics <span class="lab">inference</span> → <b>Wrist extension loading</b> → Grip tasks <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-inter">Full card</a> · <a href="#hep-inter">Patient handout</a></p></div><div class="ppanel" id="pp-cmc" hidden><h5>1st CMC osteoarthritis (basilar thumb)</h5><ul><li>STM thenar muscles and 1st web space; phonophoresis<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Stretch the 1st web space<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Teach a “C-pinch” to unload the joint<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Strengthen APL/EPB and the wrist<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Splint per tear test: CMC only, CMC + MP, hand-based spica<sup class="cite"><a href="#ref-1">1</a></sup></li></ul>
+<p><b>Tell them:</b> Pinch with a round “C” shape, not a flat pinch, to protect the joint.<sup class="cite"><a href="#ref-2">2</a></sup></p><p class="lad"><b>Ladder:</b> Web-space stretch + C-pinch → <b>APL/EPB strengthening</b> → Wrist strengthening + functional pinch <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-cmc">Full card</a> · <a href="#hep-cmc">Patient handout</a></p></div><div class="ppanel" id="pp-cts" hidden><h5>Carpal tunnel syndrome (median nerve)</h5><ul><li>Manual therapy to the cervical spine and every related site (shoulder to fingers)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>STM: scalenes, pec minor, pronator teres, FDS, transverse carpal ligament, palmar aponeurosis<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Carpal spreading; median nerve slider<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-7">7</a></sup></li><li>Ergonomics: neutral wrist, no heavy gripping<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Positive modified Phalen → address FDP and intrinsics<sup class="cite"><a href="#ref-2">2</a></sup></li></ul>
+<p><b>Tell them:</b> Keep your wrist straight, especially at night; nerves need space and gentle movement.<sup class="cite"><a href="#ref-2">2</a></sup></p><p class="lad"><b>Ladder:</b> Neutral-wrist positioning + education → <b>Carpal spreading + median slider</b> → Graded grip and work tasks <span class="lab">inference</span> <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-cts">Full card</a> · <a href="#hep-cts">Patient handout</a></p></div><div class="ppanel" id="pp-ecu" hidden><h5>ECU tendonitis / subluxation</h5><ul><li>Tendonitis: splint wrist neutral, avoid rotation; out for pain-free A/AAROM<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Progress isometric → eccentric → isotonic; add rotation and UD last<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Subluxation: start early, avoid rotation; may need cast in extension/RD or long-arm splint<sup class="cite"><a href="#ref-2">2</a></sup></li></ul>
+<p><b>Tell them:</b> Avoid twisting the forearm for now; we'll add it back last.<sup class="cite"><a href="#ref-2">2</a></sup></p><p class="lad"><b>Ladder:</b> Splint + pain-free AAROM → <b>Isometric → eccentric → isotonic</b> → Rotation and UD tasks <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-ecu">Full card</a> · <a href="#hep-ecu">Patient handout</a></p></div><div class="ppanel" id="pp-tfcc" hidden><h5>TFCC injury</h5><ul><li>With fracture: immobilize with the fracture, progress pro/sup slowly afterward<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Isolated tears: management depends on region (central debride; ulnar avulsion repair)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Strengthen in neutral first; pro/sup last<sup class="cite"><a href="#ref-2">2</a></sup></li></ul>
+<p><b>Tell them:</b> Avoid weight-bearing on a bent-out wrist and forceful twisting while it heals.<sup class="cite"><a href="#ref-2">2</a></sup> <span class="lab">inference</span></p><p class="lad"><b>Ladder:</b> Splint for ADLs, flex/ext AROM → <b>Pro/sup and RD/UD</b> → Strengthening, rotation last <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-tfcc">Full card</a> · <a href="#hep-tfcc">Patient handout</a></p></div><div class="ppanel" id="pp-ulnarn" hidden><h5>Ulnar nerve at the FCU or Guyon's canal</h5><ul><li>FCU: STM and stretching, nerve glides, graded exercise (sub-max isometrics → repetitive flexion/UD → resistance → job tasks)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Guyon's: avoid hypothenar pressure (padded gloves, handlebar change), STM, nerve glides; splint rarely<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Always check proximal contributors<sup class="cite"><a href="#ref-2">2</a></sup></li></ul>
+<p><b>Tell them:</b> Take pressure off the heel of the hand; padded gloves and changing tool grip help.<sup class="cite"><a href="#ref-2">2</a></sup></p><p class="lad"><b>Ladder:</b> Pressure off + glides → <b>Sub-max isometrics, repetitive flexion/UD</b> → Resistance in varied positions, job tasks <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-ulnarn">Full card</a> · <a href="#hep-ulnarn">Patient handout</a></p></div><div class="ppanel" id="pp-stiff" hidden><h5>Wrist/hand mobility deficit (post-fracture or immobilization)</h5><ul><li>Edema first: the number one early priority<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Restore AROM: find the restricting tissue, redirect the path of least resistance<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Joint mobilization once cleared by the doctor; grade by irritability<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-8">8</a></sup></li><li>Stiff fingers: maximize TERT; tendon gliding<sup class="cite"><a href="#ref-8">8</a></sup></li><li>Then strength; watch for vague sensory change<sup class="cite"><a href="#ref-1">1</a></sup></li></ul>
+<p><b>Tell them:</b> Swelling control comes first; move your fingers often, then we'll work on the wrist.<sup class="cite"><a href="#ref-1">1</a></sup></p><p class="lad"><b>Ladder:</b> Edema control + finger AROM → <b>Gr I–II → III–IV glides, AROM</b> → Sustained end-range holds, strength, grip <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-stiff">Full card</a> · <a href="#hep-stiff">Patient handout</a></p></div></div>
+<p class="golinks"><a class="go" href="https://claude.ai/artifact/QJ96AoSpxe1zdgYS2tj4uL#theories" target="_blank" rel="noopener">STUDY GUIDE · Theories / frameworks</a></p>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">8 treatment cards</span><span class="chev">›</span></summary><div class="detin"><div class="txgrid"><div class="txcard" id="tx-dq" data-s><h5>De Quervain's tenosynovitis</h5><p class="small"><b>Fits:</b> Radial wrist pain over the 1st dorsal compartment (APL/EPB); thumb flexion + UD, phone/mouse use, lifting an infant; “wet leather” crepitus<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></p><ul><li>Education and task/ergonomic modification<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Forearm-based thumb spica, IP free<sup class="cite"><a href="#ref-2">2</a></sup></li><li>STM; anti-inflammatory modalities<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Eccentric loading of APL/EPB (band)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Retrain lifting/grasping and pinch with good wrist position<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Physician may inject<sup class="cite"><a href="#ref-2">2</a></sup></li></ul><p class="small"><b>Tell them:</b> Rest the thumb in the splint, change how you lift and scroll, and we'll load the tendons gradually.<sup class="cite"><a href="#ref-2">2</a></sup></p><p class="small"><a href="#hep-dq">Patient handout</a></p></div><div class="txcard" id="tx-inter" data-s><h5>Intersection syndrome</h5><p class="small"><b>Fits:</b> Dorsal forearm pain and thickening proximal to Lister's tubercle where APL/EPB cross ECRL/ECRB<sup class="cite"><a href="#ref-2">2</a></sup></p><ul><li>Treat the wrist extensors (ECRL/ECRB), not the thumb<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Wrist cock-up orthosis if needed<sup class="cite"><a href="#ref-2">2</a></sup></li><li>STM of wrist and thumb extensors<sup class="cite"><a href="#ref-2">2</a></sup></li></ul><p class="small"><b>Tell them:</b> This is a wrist-extensor problem; rest them in the splint and change grip tasks.<sup class="cite"><a href="#ref-2">2</a></sup></p><p class="small"><a href="#hep-inter">Patient handout</a></p></div><div class="txcard" id="tx-cmc" data-s><h5>1st CMC osteoarthritis (basilar thumb)</h5><p class="small"><b>Fits:</b> Ache and stiffness at the thumb base; pain and weakness with grip/pinch; risk: female, older, higher BMI, Ehlers-Danlos<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></p><ul><li>STM thenar muscles and 1st web space; phonophoresis<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Stretch the 1st web space<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Teach a “C-pinch” to unload the joint<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Strengthen APL/EPB and the wrist<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Splint per tear test: CMC only, CMC + MP, hand-based spica<sup class="cite"><a href="#ref-1">1</a></sup></li></ul><p class="small"><b>Tell them:</b> Pinch with a round “C” shape, not a flat pinch, to protect the joint.<sup class="cite"><a href="#ref-2">2</a></sup></p><p class="small"><a href="#hep-cmc">Patient handout</a></p></div><div class="txcard" id="tx-cts" data-s><h5>Carpal tunnel syndrome (median nerve)</h5><p class="small"><b>Fits:</b> N/T in thumb, index, middle, radial ring; night symptoms; pinch weakness; thenar atrophy later; palm spared<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></p><ul><li>Manual therapy to the cervical spine and every related site (shoulder to fingers)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>STM: scalenes, pec minor, pronator teres, FDS, transverse carpal ligament, palmar aponeurosis<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Carpal spreading; median nerve slider<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-7">7</a></sup></li><li>Ergonomics: neutral wrist, no heavy gripping<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Positive modified Phalen → address FDP and intrinsics<sup class="cite"><a href="#ref-2">2</a></sup></li></ul><p class="small"><b>Tell them:</b> Keep your wrist straight, especially at night; nerves need space and gentle movement.<sup class="cite"><a href="#ref-2">2</a></sup></p><p class="small"><a href="#hep-cts">Patient handout</a></p></div><div class="txcard" id="tx-ecu" data-s><h5>ECU tendonitis / subluxation</h5><p class="small"><b>Fits:</b> Ulnar wrist pain with sport; snapping with forearm rotation (subluxation); acute: forceful flexion + supination + UD<sup class="cite"><a href="#ref-2">2</a></sup></p><ul><li>Tendonitis: splint wrist neutral, avoid rotation; out for pain-free A/AAROM<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Progress isometric → eccentric → isotonic; add rotation and UD last<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Subluxation: start early, avoid rotation; may need cast in extension/RD or long-arm splint<sup class="cite"><a href="#ref-2">2</a></sup></li></ul><p class="small"><b>Tell them:</b> Avoid twisting the forearm for now; we'll add it back last.<sup class="cite"><a href="#ref-2">2</a></sup></p><p class="small"><a href="#hep-ecu">Patient handout</a></p></div><div class="txcard" id="tx-tfcc" data-s><h5>TFCC injury</h5><p class="small"><b>Fits:</b> Ulnar wrist pain after a fall with pronation; painful click with rotation; pain gripping in UD; often with distal radius fracture<sup class="cite"><a href="#ref-2">2</a></sup></p><ul><li>With fracture: immobilize with the fracture, progress pro/sup slowly afterward<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Isolated tears: management depends on region (central debride; ulnar avulsion repair)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Strengthen in neutral first; pro/sup last<sup class="cite"><a href="#ref-2">2</a></sup></li></ul><p class="small"><b>Tell them:</b> Avoid weight-bearing on a bent-out wrist and forceful twisting while it heals.<sup class="cite"><a href="#ref-2">2</a></sup> <span class="lab">inference</span></p><p class="small"><a href="#hep-tfcc">Patient handout</a></p></div><div class="txcard" id="tx-ulnarn" data-s><h5>Ulnar nerve at the FCU or Guyon's canal</h5><p class="small"><b>Fits:</b> Ring/small N/T or intrinsic weakness; FCU: proximal forearm tenderness; Guyon's: sustained hypothenar pressure (tools, mouse, cycling)<sup class="cite"><a href="#ref-2">2</a></sup></p><ul><li>FCU: STM and stretching, nerve glides, graded exercise (sub-max isometrics → repetitive flexion/UD → resistance → job tasks)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Guyon's: avoid hypothenar pressure (padded gloves, handlebar change), STM, nerve glides; splint rarely<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Always check proximal contributors<sup class="cite"><a href="#ref-2">2</a></sup></li></ul><p class="small"><b>Tell them:</b> Take pressure off the heel of the hand; padded gloves and changing tool grip help.<sup class="cite"><a href="#ref-2">2</a></sup></p><p class="small"><a href="#hep-ulnarn">Patient handout</a></p></div><div class="txcard" id="tx-stiff" data-s><h5>Wrist/hand mobility deficit (post-fracture or immobilization)</h5><p class="small"><b>Fits:</b> Stiffness and swelling after cast, ORIF or external fixation; capsular or soft-tissue limit<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></p><ul><li>Edema first: the number one early priority<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Restore AROM: find the restricting tissue, redirect the path of least resistance<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Joint mobilization once cleared by the doctor; grade by irritability<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-8">8</a></sup></li><li>Stiff fingers: maximize TERT; tendon gliding<sup class="cite"><a href="#ref-8">8</a></sup></li><li>Then strength; watch for vague sensory change<sup class="cite"><a href="#ref-1">1</a></sup></li></ul><p class="small"><b>Tell them:</b> Swelling control comes first; move your fingers often, then we'll work on the wrist.<sup class="cite"><a href="#ref-1">1</a></sup></p><p class="small"><a href="#hep-stiff">Patient handout</a></p></div></div><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article>
+<article class="step" id="s-b2" data-id="b2" data-v="both" data-tme="4" data-tmf="5" data-s>
+<header class="sh"><span class="num">00</span><h3>Re-test and educate</h3><span class="vtag">BOTH VISITS</span></header>
+<p class="why">Show change and set expectations.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">4</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>Re-test the provocation after treatment <span class="lab">general</span></li><li>Ergonomics: neutral wrist, grip changes<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Tendon remodeling is slow: ≈3 months<sup class="cite"><a href="#ref-8">8</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Nerve:</b> “Think of the nerve like a hose: we're taking the kinks out.” <span class="lab">example</span></p></div>
+<div class="miss"><b>Commonly missed</b> Not giving a timeline.</div>
+<div class="decide"><b>Decide</b><ul><li>Handout → <a href="#hep">Home program handouts</a></li></ul></div>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">1 note</span><span class="chev">›</span></summary><div class="detin"><div class="callout">Tendon loading: 3 × 10 at a non-irritating load, +1 rep per set per session to 3 × 25, then add 1 lb and restart.<sup class="cite"><a href="#ref-8">8</a></sup></div><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article>
+<article class="step" id="s-b3" data-id="b3" data-v="both" data-tme="3" data-tmf="3" data-s>
+<header class="sh"><span class="num">00</span><h3>Document</h3><span class="vtag">BOTH VISITS</span></header>
+<p class="why">Record findings and goals measurably.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">3</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>Tests with side and time to symptoms (Phalen, compression)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Goniometry and grip/pinch values <span class="lab">general</span></li><li>Pattern, orthosis, plan, goals <span class="lab">general</span></li></ul></div>
+<div class="miss"><b>Commonly missed</b> Writing “Phalen +” without time to onset.</div>
+<div class="decide"><b>Decide</b><ul><li>Note skeleton → <a href="#note">Note skeleton</a></li><li>Phrase bank → <a href="#phrases">Note phrase bank</a></li></ul></div>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">1 table</span><span class="chev">›</span></summary><div class="detin"><div class="tbl-wrap"><table><thead><tr><th>Goal</th><th>Template</th><th>Example</th></tr></thead><tbody>
+<tr><td>Function</td><td data-label="Template">Pt will ___ with ≤__/10 pain</td><td data-label="Example">Lift infant from crib with ≤2/10 <span class="lab">example</span></td></tr>
+<tr><td>Range</td><td data-label="Template">Wrist ext ___° in __ wk</td><td data-label="Example">60° for push-up from chair in 6 wk <span class="lab">example</span></td></tr>
+<tr><td>Neural</td><td data-label="Template">No night N/T for __ wk</td><td data-label="Example">Sleeps through night 5/7 nights <span class="lab">example</span></td></tr>
+</tbody></table></div><p class="cap">Goal templates. <span class="lab">general</span></p><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article></div></div></section>
+<section id="classify" class="sec"><h2>Classify and treat</h2><p class="lede2">Sort by region (radial, median, ulnar), then by trauma and neural disturbance.<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></p>
+<div class="tbl-wrap"><table><thead><tr><th>Pattern</th><th>Key findings</th><th>Matched treatment</th></tr></thead><tbody><tr data-s><td><a href="#tx-dq">De Quervain's tenosynovitis</a></td><td data-label="Key findings">Radial wrist pain over the 1st dorsal compartment (APL/EPB); thumb flexion + UD, phone/mouse use, lifting an infant; “wet leather” crepitus<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup><br><b>Confirm:</b> Finkelstein reproduces pain; painful resisted APL/EPB; local tenderness at radial styloid; sensory screen normal<sup class="cite"><a href="#ref-2">2</a></sup></td><td data-label="Matched treatment"><ul><li>Education and task/ergonomic modification<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Forearm-based thumb spica, IP free<sup class="cite"><a href="#ref-2">2</a></sup></li><li>STM; anti-inflammatory modalities<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Eccentric loading of APL/EPB (band)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Retrain lifting/grasping and pinch with good wrist position<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Physician may inject<sup class="cite"><a href="#ref-2">2</a></sup></li></ul><a href="#tx-dq">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-inter">Intersection syndrome</a></td><td data-label="Key findings">Dorsal forearm pain and thickening proximal to Lister's tubercle where APL/EPB cross ECRL/ECRB<sup class="cite"><a href="#ref-2">2</a></sup><br><b>Confirm:</b> Painful resisted wrist extension; tenderness proximal to the 1st compartment<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></td><td data-label="Matched treatment"><ul><li>Treat the wrist extensors (ECRL/ECRB), not the thumb<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Wrist cock-up orthosis if needed<sup class="cite"><a href="#ref-2">2</a></sup></li><li>STM of wrist and thumb extensors<sup class="cite"><a href="#ref-2">2</a></sup></li></ul><a href="#tx-inter">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-cmc">1st CMC osteoarthritis (basilar thumb)</a></td><td data-label="Key findings">Ache and stiffness at the thumb base; pain and weakness with grip/pinch; risk: female, older, higher BMI, Ehlers-Danlos<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup><br><b>Confirm:</b> Basilar grind reproduces pain/crepitus; painful resisted pinch; tear test shows collapse under load<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-4">4</a></sup></td><td data-label="Matched treatment"><ul><li>STM thenar muscles and 1st web space; phonophoresis<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Stretch the 1st web space<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Teach a “C-pinch” to unload the joint<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Strengthen APL/EPB and the wrist<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Splint per tear test: CMC only, CMC + MP, hand-based spica<sup class="cite"><a href="#ref-1">1</a></sup></li></ul><a href="#tx-cmc">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-cts">Carpal tunnel syndrome (median nerve)</a></td><td data-label="Key findings">N/T in thumb, index, middle, radial ring; night symptoms; pinch weakness; thenar atrophy later; palm spared<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup><br><b>Confirm:</b> Bickel's 6 criteria: median N/T, nocturnal numbness, thenar weakness/atrophy, Tinel, Phalen, lost 2-point discrimination<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-5">5</a></sup></td><td data-label="Matched treatment"><ul><li>Manual therapy to the cervical spine and every related site (shoulder to fingers)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>STM: scalenes, pec minor, pronator teres, FDS, transverse carpal ligament, palmar aponeurosis<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Carpal spreading; median nerve slider<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-7">7</a></sup></li><li>Ergonomics: neutral wrist, no heavy gripping<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Positive modified Phalen → address FDP and intrinsics<sup class="cite"><a href="#ref-2">2</a></sup></li></ul><a href="#tx-cts">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-ecu">ECU tendonitis / subluxation</a></td><td data-label="Key findings">Ulnar wrist pain with sport; snapping with forearm rotation (subluxation); acute: forceful flexion + supination + UD<sup class="cite"><a href="#ref-2">2</a></sup><br><b>Confirm:</b> ECU synergy test painful; palpable subluxation through pronation/supination<sup class="cite"><a href="#ref-2">2</a></sup></td><td data-label="Matched treatment"><ul><li>Tendonitis: splint wrist neutral, avoid rotation; out for pain-free A/AAROM<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Progress isometric → eccentric → isotonic; add rotation and UD last<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Subluxation: start early, avoid rotation; may need cast in extension/RD or long-arm splint<sup class="cite"><a href="#ref-2">2</a></sup></li></ul><a href="#tx-ecu">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-tfcc">TFCC injury</a></td><td data-label="Key findings">Ulnar wrist pain after a fall with pronation; painful click with rotation; pain gripping in UD; often with distal radius fracture<sup class="cite"><a href="#ref-2">2</a></sup><br><b>Confirm:</b> Fovea sign and TFCC stress test (axial load in UD) positive<sup class="cite"><a href="#ref-2">2</a></sup></td><td data-label="Matched treatment"><ul><li>With fracture: immobilize with the fracture, progress pro/sup slowly afterward<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Isolated tears: management depends on region (central debride; ulnar avulsion repair)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Strengthen in neutral first; pro/sup last<sup class="cite"><a href="#ref-2">2</a></sup></li></ul><a href="#tx-tfcc">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-ulnarn">Ulnar nerve at the FCU or Guyon's canal</a></td><td data-label="Key findings">Ring/small N/T or intrinsic weakness; FCU: proximal forearm tenderness; Guyon's: sustained hypothenar pressure (tools, mouse, cycling)<sup class="cite"><a href="#ref-2">2</a></sup><br><b>Confirm:</b> Site-specific Tinel, FCU selective tissue test; Guyon's affects only distal intrinsics<sup class="cite"><a href="#ref-2">2</a></sup></td><td data-label="Matched treatment"><ul><li>FCU: STM and stretching, nerve glides, graded exercise (sub-max isometrics → repetitive flexion/UD → resistance → job tasks)<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Guyon's: avoid hypothenar pressure (padded gloves, handlebar change), STM, nerve glides; splint rarely<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Always check proximal contributors<sup class="cite"><a href="#ref-2">2</a></sup></li></ul><a href="#tx-ulnarn">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-stiff">Wrist/hand mobility deficit (post-fracture or immobilization)</a></td><td data-label="Key findings">Stiffness and swelling after cast, ORIF or external fixation; capsular or soft-tissue limit<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup><br><b>Confirm:</b> Joint play hypomobile; changing adjacent joint position separates soft tissue from joint<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-3">3</a></sup></td><td data-label="Matched treatment"><ul><li>Edema first: the number one early priority<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Restore AROM: find the restricting tissue, redirect the path of least resistance<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Joint mobilization once cleared by the doctor; grade by irritability<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-8">8</a></sup></li><li>Stiff fingers: maximize TERT; tendon gliding<sup class="cite"><a href="#ref-8">8</a></sup></li><li>Then strength; watch for vague sensory change<sup class="cite"><a href="#ref-1">1</a></sup></li></ul><a href="#tx-stiff">Full treatment card</a></td></tr></tbody></table></div></section><section id="stop" class="sec"><h2>Stop and refer</h2><div class="stopgrid"><div class="stopcard bad" data-s><h4>Suspected fracture or acute injury</h4><ul><li>Snuffbox tenderness after FOOSH → assume scaphoid fracture until ruled out; may not show on X-ray until 2–4 wk<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></li><li>Proximal pole scaphoid: AVN risk, up to 20 wk to heal<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Tendon or nerve laceration, dislocation, ligament tear → refer <span class="lab">inference</span><sup class="cite"><a href="#ref-1">1</a></sup></li></ul></div><div class="stopcard bad" data-s><h4>Neural: refer</h4><ul><li>Advanced CTS: marked atrophy and weakness → surgical consult<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Neck or TOS reproduces the hand symptoms → screen and treat proximally or refer<sup class="cite"><a href="#ref-2">2</a></sup></li></ul></div><div class="stopcard bad" data-s><h4>Post-fracture cautions</h4><ul><li>Joint mobilization only when cleared by the doctor<sup class="cite"><a href="#ref-2">2</a></sup></li><li>ORIF: plate not stable enough for joint mobs at 1–2 wk post-op<sup class="cite"><a href="#ref-1">1</a></sup></li><li>External fixation: pin-tract cleanliness, adherence at pins, harder edema control<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Positive ulnar variance after radius fracture → ulnar impaction, delayed symptoms<sup class="cite"><a href="#ref-2">2</a></sup></li></ul></div><div class="stopcard gap" data-s><h4>Treatment precautions</h4><ul><li>TFCC post-op progressions depend on region; follow the surgeon's protocol<sup class="cite"><a href="#ref-2">2</a></sup></li><li>ECU subluxation does best if treated in the first few weeks<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Hypermobile proximal carpal row: immobilize first, then strengthen ECU, FCR, hypothenars<sup class="cite"><a href="#ref-8">8</a></sup></li></ul></div></div></section><section id="reeval" class="sec"><h2>Re-eval & discharge</h2><p class="lede2">When to re-measure and how to close the episode. <span class="lab">general</span></p><div class="mini"><article class="mstep" data-s><header><span class="num">R1</span><h4>When to re-evaluate</h4></header><ul><li>At the clinic/payer interval, plateau, or new N/T <span class='lab'>general</span></li></ul></article><article class="mstep" data-s><header><span class="num">R2</span><h4>Re-measure</h4></header><ul><li>Goniometry, edema, provocation tests, sensation, MMT, grip/pinch, DASH <span class='lab'>general</span></li></ul></article><article class="mstep" data-s><header><span class="num">R3</span><h4>Decide</h4></header><ul><li>Continue · change · refer · discharge <span class='lab'>general</span></li></ul></article><article class="mstep" data-s><header><span class="num">R4</span><h4>Discharge</h4></header><ul><li>Goals met, independent HEP and splint plan <span class='lab'>general</span></li></ul><p class='ex'>“Finkelstein negative, pain-free lifting; independent with HEP. D/C.” <span class='lab'>example</span></p></article></div></section><section id="work" class="sec"><h2>Work injury</h2><p class="lede2">For occupational and workers' comp visits. Follow clinic and state rules. <span class="lab">general</span></p><div class="mini"><article class="mstep" data-s><header><span class="num">W1</span><h4>Job intake</h4></header><ul><li>Tools, vibration, mouse/keyboard, pinch and grip demands, repetition <span class='lab'>general</span></li></ul></article><article class="mstep" data-s><header><span class="num">W2</span><h4>Test the job as tasks</h4></header><ul><li>Timed pinch/grip, typing time to symptoms, tool use <span class='lab'>general</span></li></ul></article><article class="mstep" data-s><header><span class="num">W3</span><h4>Restrictions</h4></header><ul><li>e.g., no power tools, 10 min typing breaks each hour, splint at work <span class='lab'>example</span></li><li>Neutral wrist workstation<sup class="cite"><a href="#ref-2">2</a></sup></li></ul></article><article class="mstep" data-s><header><span class="num">W4</span><h4>Return-to-work stages</h4></header><ul><li>Modified duty → graded hours → full duty <span class='lab'>general</span></li></ul></article><article class="mstep" data-s><header><span class="num">W5</span><h4>Documentation</h4></header><ul><li>Objective task changes, restrictions, re-check date <span class='lab'>general</span></li></ul></article></div></section><section id="note" class="sec"><h2>Note skeleton <span class="lab">general</span></h2>
+<div class="notebox" data-v="eval"><pre id="note-eval">S: ___ y/o reports ___ wrist/hand pain x ___. Trauma: Y/N (___). N/T: ___ (night: Y/N). Aggs: ___. Occupation/hobbies: ___. Goal: ___.
+O: Obs: edema ___, atrophy ___, deformity ___. Proximal screen: C/S ___, TOS ___. ROM: flex ___ ext ___ RD ___ UD ___ pro/sup ___; CMC ___. Joint play: ___. Tests: Finkelstein ___, grind ___, Tinel ___, Phalen ___ (__ s), compression ___ (__ s), ECU synergy ___, fovea ___, TFCC stress ___. Sensation ___. MMT APB/OP ___. Grip/pinch ___.
+A: Findings consistent with ___.
+P: Orthosis: ___. Tx: ___. HEP: ___. Goals: ___.</pre><button class="copy" data-copy="#note-eval" type="button">Copy</button></div>
+<div class="notebox" data-v="fu"><pre id="note-fu">S: Pt reports ___. Splint wear ___. Night sx ___.
+O: Re-test: ___ (was ___). Tx: ___.
+A: ___ toward goals.
+P: Progress ___.</pre><button class="copy" data-copy="#note-fu" type="button">Copy</button></div></section><section id="qr" class="sec"><h2>Quick reference</h2>
+<nav class="qjump"><ol class="rl"><li><a href="#pocket">Pocket sheet</a></li><li><a href="#tests">Tests at a glance</a></li><li><a href="#norms">Landmarks and norms</a></li><li><a href="#ladders">Progression ladders</a></li><li><a href="#hep">Home program handouts</a></li><li><a href="#phrases">Note phrase bank</a></li><li><a href="#menu">Exercise menu</a></li></ol></nav>
+<div class="qblock" id="pocket"><h3>Pocket sheet</h3><ul class="pocketlist">
+<li><b>Branch:</b> trauma? → neural? → region<sup class="cite"><a href="#ref-2">2</a></sup></li>
+<li><b>Snuffbox tender after fall:</b> scaphoid until proven otherwise<sup class="cite"><a href="#ref-2">2</a></sup></li>
+<li><b>Radial:</b> Finkelstein (DQ) · proximal to Lister's (intersection) · grind (CMC)<sup class="cite"><a href="#ref-2">2</a></sup></li>
+<li><b>Median:</b> Bickel 6 · Phalen ≤60 s · compression ≤30 s<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-5">5</a></sup></li>
+<li><b>Ulnar:</b> synergy (ECU) · fovea + stress (TFCC) · Guyon's zones<sup class="cite"><a href="#ref-2">2</a></sup></li>
+<li><b>Glides:</b> RC opposite · MCP/IP with · CMC flex/ext with, abd/add opposite<sup class="cite"><a href="#ref-3">3</a></sup></li></ul><button id="printpocket" type="button">Print pocket sheet</button></div>
+<div class="qblock" id="tests"><h3>Tests at a glance</h3><div class="tbl-wrap"><table><thead><tr><th>Test</th><th>Position</th><th>Positive</th></tr></thead><tbody><tr data-s><td><a href="#s-e6">Finkelstein</a></td><td data-label="Position">Seated</td><td data-label="Positive">Pain over 1st dorsal compartment<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td><a href="#s-e6">Basilar grind</a></td><td data-label="Position">Seated</td><td data-label="Positive">Pain/crepitus at 1st CMC<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td><a href="#s-e6">Tear test</a></td><td data-label="Position">Seated</td><td data-label="Positive">Thumb collapse/MP hyperextension under load<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-4">4</a></sup></td></tr><tr data-s><td><a href="#s-e7">Tinel (carpal tunnel)</a></td><td data-label="Position">Seated</td><td data-label="Positive">Tingling into median distribution<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td><a href="#s-e7">Phalen (3 versions)</a></td><td data-label="Position">Seated</td><td data-label="Positive">N/T within 60 s<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td><a href="#s-e7">Carpal compression</a></td><td data-label="Position">Seated</td><td data-label="Positive">Symptoms within 30 s<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td><a href="#s-e7">Pronator compression</a></td><td data-label="Position">Seated</td><td data-label="Positive">Median symptoms at pronator teres<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td><a href="#s-e8">ECU synergy</a></td><td data-label="Position">Seated, supinated</td><td data-label="Positive">Painful prominence/snapping<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td><a href="#s-e8">Fovea sign</a></td><td data-label="Position">Seated</td><td data-label="Positive">Pain at ulnar snuffbox<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td><a href="#s-e8">TFCC stress</a></td><td data-label="Position">Seated</td><td data-label="Positive">Ulnocarpal pain with axial load in UD<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td><a href="#s-e8">FCU selective tissue</a></td><td data-label="Position">Seated</td><td data-label="Positive">Ulnar sx with FCU contraction on stretch<sup class="cite"><a href="#ref-2">2</a></sup></td></tr></tbody></table></div></div>
+<div class="qblock" id="norms"><h3>Landmarks and norms</h3><div class="tbl-wrap"><table class="t2"><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr data-s><td>Wrist ROM</td><td>Flex 80°, ext 70°, RD 20°, UD 30°<sup class="cite"><a href="#ref-3">3</a></sup></td></tr><tr data-s><td>Thumb CMC</td><td>Ext 20°, flex 15°, palmar abd 70°<sup class="cite"><a href="#ref-3">3</a></sup></td></tr><tr data-s><td>Open pack</td><td>DRUJ 10° sup; RC neutral + slight UD; MCP/IP slight flexion<sup class="cite"><a href="#ref-3">3</a></sup></td></tr><tr data-s><td>FOOSH load</td><td>≈80% radius, 20% ulna<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td>Scaphoid</td><td>Most common carpal fracture; 60–70% of non-radius injuries<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></td></tr><tr data-s><td>CTS</td><td>Most common UE entrapment; women 40–60; 1–3% incidence<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td>Phalen / compression</td><td>≤60 s / ≤30 s<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td>ECU in supination</td><td>Exits 6th compartment at ≈30°<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td>Grades</td><td>I–II pain; III–IV mobility; 1–3 sets of 30–60 s<sup class="cite"><a href="#ref-3">3</a></sup></td></tr></tbody></table></div></div>
+<div class="qblock" id="ladders"><h3>Exercise progression ladders</h3><p class="small">Order: <span class="lab">inference</span>; exercises from the treatment cards.</p><div class="tbl-wrap"><table><thead><tr><th>Goal</th><th>Regress</th><th>Start</th><th>Progress</th></tr></thead><tbody><tr data-s><td><a href="#tx-dq">Tendon tolerance</a></td><td data-label="Regress">Splint + isometrics <span class="lab">inference</span></td><td data-label="Start">Eccentric APL/EPB with band</td><td data-label="Progress">Functional pinch and lifting</td></tr><tr data-s><td><a href="#tx-inter">Extensor tolerance</a></td><td data-label="Regress">Cock-up splint + isometrics <span class="lab">inference</span></td><td data-label="Start">Wrist extension loading</td><td data-label="Progress">Grip tasks</td></tr><tr data-s><td><a href="#tx-cmc">Thumb stability</a></td><td data-label="Regress">Web-space stretch + C-pinch</td><td data-label="Start">APL/EPB strengthening</td><td data-label="Progress">Wrist strengthening + functional pinch</td></tr><tr data-s><td><a href="#tx-cts">Median nerve mobility</a></td><td data-label="Regress">Neutral-wrist positioning + education</td><td data-label="Start">Carpal spreading + median slider</td><td data-label="Progress">Graded grip and work tasks <span class="lab">inference</span></td></tr><tr data-s><td><a href="#tx-ecu">ECU tolerance</a></td><td data-label="Regress">Splint + pain-free AAROM</td><td data-label="Start">Isometric → eccentric → isotonic</td><td data-label="Progress">Rotation and UD tasks</td></tr><tr data-s><td><a href="#tx-tfcc">Ulnar wrist tolerance</a></td><td data-label="Regress">Splint for ADLs, flex/ext AROM</td><td data-label="Start">Pro/sup and RD/UD</td><td data-label="Progress">Strengthening, rotation last</td></tr><tr data-s><td><a href="#tx-ulnarn">Unload the ulnar nerve</a></td><td data-label="Regress">Pressure off + glides</td><td data-label="Start">Sub-max isometrics, repetitive flexion/UD</td><td data-label="Progress">Resistance in varied positions, job tasks</td></tr><tr data-s><td><a href="#tx-stiff">Functional wrist/hand range</a></td><td data-label="Regress">Edema control + finger AROM</td><td data-label="Start">Gr I–II → III–IV glides, AROM</td><td data-label="Progress">Sustained end-range holds, strength, grip</td></tr></tbody></table></div></div>
+<div class="qblock" id="hep"><h3>Home program handouts</h3><div class="hepgrid"><div class="hep" id="hep-dq" data-s><h4>De Quervain's tenosynovitis: home program</h4><ol><li>Wear the thumb splint as advised</li><li>Slow thumb-out lowering with a band</li><li>Lift and grip with your wrist straight, not bent toward your little finger</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Change how you hold your phone and lift.</p>
+<p><b>Stop and call us if:</b> new numbness, weakness or loss of grip, a cold or color-changed hand, or swelling that keeps rising. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-2">2</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-inter" data-s><h4>Intersection syndrome: home program</h4><ol><li>Wear the wrist splint if advised</li><li>Gentle wrist-extension strengthening your therapist sets</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Rest the wrist extensors.</p>
+<p><b>Stop and call us if:</b> new numbness, weakness or loss of grip, a cold or color-changed hand, or swelling that keeps rising. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-2">2</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-cmc" data-s><h4>1st CMC osteoarthritis (basilar thumb): home program</h4><ol><li>Stretch the web between thumb and index finger</li><li>Pinch with a round “C” shape</li><li>Thumb and wrist strengthening</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Use a C-pinch.</p>
+<p><b>Stop and call us if:</b> new numbness, weakness or loss of grip, a cold or color-changed hand, or swelling that keeps rising. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-2">2</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-cts" data-s><h4>Carpal tunnel syndrome (median nerve): home program</h4><ol><li>Keep your wrist straight, especially at night</li><li>Nerve glide your therapist showed you</li><li>Gentle stretching of the palm and forearm</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Neutral wrist at work and in bed.</p>
+<p><b>Stop and call us if:</b> new numbness, weakness or loss of grip, a cold or color-changed hand, or swelling that keeps rising. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-2">2</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-ecu" data-s><h4>ECU tendonitis / subluxation: home program</h4><ol><li>Wear the splint; remove it for pain-free wrist movement</li><li>Hold-without-moving exercises, then slow lowering</li><li>Add forearm twisting last</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> No forearm twisting for now.</p>
+<p><b>Stop and call us if:</b> new numbness, weakness or loss of grip, a cold or color-changed hand, or swelling that keeps rising. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-2">2</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-tfcc" data-s><h4>TFCC injury: home program</h4><ol><li>Wear your splint for daily tasks</li><li>Gentle wrist bending as allowed</li><li>Strengthening with the wrist straight; twisting last</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Avoid forceful twisting and leaning on the hand.</p>
+<p><b>Stop and call us if:</b> new numbness, weakness or loss of grip, a cold or color-changed hand, or swelling that keeps rising. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-2">2</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-ulnarn" data-s><h4>Ulnar nerve at the FCU or Guyon's canal: home program</h4><ol><li>Take pressure off the heel of your hand (padded gloves)</li><li>Nerve glides</li><li>Light grip exercises as symptoms settle</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> No sustained pressure on the hypothenar.</p>
+<p><b>Stop and call us if:</b> new numbness, weakness or loss of grip, a cold or color-changed hand, or swelling that keeps rising. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-2">2</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-stiff" data-s><h4>Wrist/hand mobility deficit (post-fracture or immobilization): home program</h4><ol><li>Elevate and pump fingers to control swelling</li><li>Finger tendon glides</li><li>Hold wrist stretches at the end of the range as advised</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Swelling first, then motion.</p>
+<p><b>Stop and call us if:</b> new numbness, weakness or loss of grip, a cold or color-changed hand, or swelling that keeps rising. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-8">8</a></sup></p><button class="printhep" type="button">Print</button></div></div></div>
+<div class="qblock" id="phrases"><h3>Note phrase bank <span class="lab">example</span></h3><div class="phgrid"><div class="phg" data-s><h4>S</h4><p class="phr"><span>Pt reports radial wrist pain lifting her infant, denies N/T.</span> <button class="copy" type="button">Copy</button></p><p class="phr"><span>Pt reports nocturnal numbness thumb–middle finger relieved by shaking the hand.</span> <button class="copy" type="button">Copy</button></p></div><div class="phg" data-s><h4>O</h4><p class="phr"><span>Finkelstein (+) with pain over 1st dorsal compartment.</span> <button class="copy" type="button">Copy</button></p><p class="phr"><span>Phalen (+) at 35 s; carpal compression (+) at 20 s.</span> <button class="copy" type="button">Copy</button></p><p class="phr"><span>ECU synergy (+) R.</span> <button class="copy" type="button">Copy</button></p><p class="phr"><span>Wrist ext 45° (L 70°), firm end-feel; RC volar glide hypomobile.</span> <button class="copy" type="button">Copy</button></p></div><div class="phg" data-s><h4>A</h4><p class="phr"><span>Findings consistent with De Quervain's tenosynovitis.</span> <button class="copy" type="button">Copy</button></p><p class="phr"><span>Findings consistent with early CTS, 5/6 Bickel criteria.</span> <button class="copy" type="button">Copy</button></p></div><div class="phg" data-s><h4>P</h4><p class="phr"><span>Forearm-based thumb spica, IP free; eccentric APL/EPB with band.</span> <button class="copy" type="button">Copy</button></p><p class="phr"><span>Carpal spreading and median nerve slider; ergonomic education.</span> <button class="copy" type="button">Copy</button></p></div><div class="phg" data-s><h4>Work</h4><p class="phr"><span>Recommend neutral-wrist workstation and 10-min typing breaks hourly.</span> <button class="copy" type="button">Copy</button></p></div><div class="phg" data-s><h4>Re-eval</h4><p class="phr"><span>Wrist extension improved 45° → 65°.</span> <button class="copy" type="button">Copy</button></p></div></div></div>
+<div class="qblock" id="menu"><h3>Exercise menu</h3><div class="tbl-wrap"><table class="t2"><thead><tr><th>Goal</th><th>Options</th></tr></thead><tbody><tr data-s><td>Mobility</td><td>DRUJ, radiocarpal, midcarpal, MCP/IP, 1st CMC glides; MWM wrist and IP<sup class="cite"><a href="#ref-3">3</a>,<a href="#ref-7">7</a></sup></td></tr><tr data-s><td>Tendon</td><td>Eccentric APL/EPB; isometric → eccentric → isotonic ECU; 3 × 10 → 3 × 25<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-8">8</a></sup></td></tr><tr data-s><td>Nerve</td><td>Carpal spreading; median slider; ulnar nerve glides; STM at entrapment sites<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td>Thumb</td><td>Web-space stretch, C-pinch, APL/EPB and wrist strengthening<sup class="cite"><a href="#ref-2">2</a></sup></td></tr><tr data-s><td>Post-fracture</td><td>Edema, AROM, tendon gliding, TERT, strength<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-8">8</a></sup></td></tr></tbody></table></div></div></section><section id="open" class="sec"><h2>Open questions</h2><details class="oq" data-s><summary>Tests from outside sources</summary><p>Sharpey's and FPL/FDP adherence techniques are from common clinical descriptions with no accuracy data. No published “ulnomeniscal compression” technique was found; the TFCC compression test is shown as the closest match.<sup class="cite"><a href="#ref-6">6</a></sup></p></details><details class="oq" data-s><summary>TFCC post-op detail</summary><p>The sources mark TFCC post-op progressions as reference only.<sup class="cite"><a href="#ref-2">2</a></sup></p></details><details class="oq" data-s><summary>Visit times, goals, work-injury steps</summary><p>Beyond the sources and labeled <span class='lab'>general</span>.</p></details><details class="oq" data-s><summary>Practice cases</summary><p>Whole-visit practice cases live in the study guide, not here.</p></details></section><section id="library" class="sec slib"><h2>Study library</h2><div class="libgrid"><div class="libcard"><h3>Study guides</h3><ul><li><a href="https://claude.ai/artifact/LRVHtKbkadeevn4mBDR8Xz" target="_blank" rel="noopener">Lumbar Spine · Study Guide</a> <span class="rtag r-lumbar">Lumbar</span><span class="ldesc">Red flags, CPR, PIT, neuro screen and MDT.</span></li><li><a href="https://claude.ai/artifact/5oCTNhQDJusWLF2vuGQbZw" target="_blank" rel="noopener">Cervical Spine · Study Guide</a> <span class="rtag r-cervical">Cervical</span><span class="ldesc">Screening, classification, headaches, glides.</span></li><li><a href="https://claude.ai/artifact/98J1wCfdocF1C6rmLWg58A" target="_blank" rel="noopener">Thoracic Spine · Study Guide</a> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Visceral screen, breathing, TOS, MSI.</span></li><li><a href="https://claude.ai/artifact/JaN4wreYDkgVEaPquG5DqZ" target="_blank" rel="noopener">Shoulder &amp; TMJ · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Exam, special tests and cases.</span></li><li><a href="https://claude.ai/artifact/QJ96AoSpxe1zdgYS2tj4uL" target="_blank" rel="noopener">Elbow, Wrist &amp; Hand · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Elbow, wrist and hand exam and treatment.</span></li><li><a href="https://claude.ai/artifact/Ga6Dn78sWy6ged3ZPPHiGX" target="_blank" rel="noopener">Balance &amp; Gait · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Postural control, assessment, treatment.</span></li><li><a href="https://claude.ai/artifact/8YVyT294RTbPSYtUmmuW9E" target="_blank" rel="noopener">Neurologic PT · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Neuro exam, tone, functional training.</span></li><li><a href="https://claude.ai/artifact/KpjUNuD8fH8ynRx7anTM3B" target="_blank" rel="noopener">Neurologic Practice Management · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Neurologic practice management.</span></li><li><a href="https://claude.ai/artifact/4h5FmF8mQDo3iCjKmXnqGu" target="_blank" rel="noopener">Motor Control &amp; Learning · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Theories, skill acquisition, mobility.</span></li><li><a href="https://claude.ai/artifact/NioVviMTEbqc7MHNgwMxZL" target="_blank" rel="noopener">Patient Education &amp; Supervision · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Teaching, health literacy, supervision rules.</span></li><li><a href="https://claude.ai/artifact/382VM1dof44DwZMcz6rjqY" target="_blank" rel="noopener">Biostatistics · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Describing data and testing differences.</span></li></ul></div><div class="libcard"><h3>Playbooks</h3><ul><li><a href="https://claude.ai/artifact/3upK8wyK5ix2X6awWWmJiL" target="_blank" rel="noopener">Low Back · Playbook</a> <span class="rtag r-lumbar">Lumbar</span><span class="ldesc">Eval and follow-up flow for low back patients.</span></li><li><a href="https://claude.ai/artifact/QevcvEHgHJYgHXCQYYsS7Q" target="_blank" rel="noopener">Thoracic Spine · Playbook</a> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Eval and follow-up flow for thoracic patients.</span></li><li><a href="https://claude.ai/artifact/KHrNcU9qm9uKZ3MnZNzfGG" target="_blank" rel="noopener">Elbow · Playbook</a> <span class="rtag r-general">General</span><span class="ldesc">Eval and follow-up flow for elbow patients.</span></li><li><span class="cur">Wrist &amp; Hand · Playbook</span> <span class="rtag this">THIS PAGE</span> <span class="rtag r-general">General</span><span class="ldesc">Eval and follow-up flow for wrist and hand patients.</span></li><li><a href="https://claude.ai/artifact/7DEo6u5Rmg8ja6N9osg88m" target="_blank" rel="noopener">Shoulder · Playbook</a> <span class="rtag r-general">General</span><span class="ldesc">Shoulder exam sequence, norms and tests.</span></li><li><a href="https://claude.ai/artifact/K2ZNSgrrKVkZfQWv5joaw2" target="_blank" rel="noopener">Balance &amp; Gait · Playbook</a> <span class="rtag r-general">General</span><span class="ldesc">Measures, diagnosis and treatment flow.</span></li><li><a href="https://claude.ai/artifact/EujDfTWtheC8hazcmGyAJc" target="_blank" rel="noopener">Neurologic PT · Playbook</a> <span class="rtag r-general">General</span><span class="ldesc">Choosing and running neuro exam techniques.</span></li></ul></div><div class="libcard"><h3>Practical reviews</h3><ul><li><a href="https://claude.ai/artifact/LAYe8UkdndRZtxqneXTaKj" target="_blank" rel="noopener">Special Tests — Photo Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Special tests with photos.</span></li><li><a href="https://claude.ai/artifact/XKibVe6K89Tjpjmc5E2Xyh" target="_blank" rel="noopener">Joint Mobilizations — Photo Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Mobilization techniques with photos.</span></li><li><a href="https://claude.ai/artifact/5UYQ55oWRyQoJLkhjydZxw" target="_blank" rel="noopener">Sample Cases — Thoracic, Elbow, Wrist &amp; Hand</a> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Practice cases.</span></li><li><a href="https://claude.ai/artifact/BosP2dS77goCoQ6zgpenj9" target="_blank" rel="noopener">Vestibular Skills Check: Tests &amp; Treatments</a> <span class="rtag r-general">General</span><span class="ldesc">Vestibular tests and treatments.</span></li></ul></div><div class="libcard"><h3>References and tools</h3><ul><li><a href="https://claude.ai/artifact/2F3xx3sbernfyTGL8S3h7A" target="_blank" rel="noopener">Special Tests &amp; ROM · Reference</a> <span class="rtag r-spine">Spine</span><span class="ldesc">Shoulder, cervical and TMJ tests and ROM norms.</span></li><li><a href="https://claude.ai/artifact/TxSZpN1hUmPDzTHS73J9Cq" target="_blank" rel="noopener">Differential Dx — Thoracic, Elbow, Wrist &amp; Hand</a> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Differential diagnosis reference.</span></li><li><a href="https://claude.ai/artifact/GRXB53QA2S3YdtkgXqQUKW" target="_blank" rel="noopener">Differentials Chart · Thoracic, Elbow, Wrist &amp; Hand</a> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Differentials chart.</span></li><li><a href="https://claude.ai/artifact/UAfTS1w2KcPEr3aeJT71p4" target="_blank" rel="noopener">Treatment by Dx — Thoracic, Elbow, Wrist &amp; Hand</a> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Treatment by diagnosis.</span></li><li><a href="https://claude.ai/artifact/EwX2xVgiRXr6n8okU95rhG" target="_blank" rel="noopener">Balance &amp; Gait · Test Manual</a> <span class="rtag r-general">General</span><span class="ldesc">Setup, scoring, norms and cutoffs.</span></li><li><a href="https://claude.ai/artifact/AhXaQ2jocmhMamjtCAhBp4" target="_blank" rel="noopener">Outcome Bench</a> <span class="rtag r-general">General</span><span class="ldesc">Score outcome measures with cutoffs.</span></li><li><a href="https://claude.ai/artifact/9NRHZYXSDA3Tjhhadf5ohv" target="_blank" rel="noopener">Cervical Spine · Review Radio</a> <span class="rtag r-cervical">Cervical</span><span class="ldesc">Audio review with quiz breaks.</span></li><li><a href="https://claude.ai/artifact/JRVCceughnoNSz8SyJqSei" target="_blank" rel="noopener">Motor Control &amp; Learning · Review Radio</a> <span class="rtag r-general">General</span><span class="ldesc">Audio review with quiz breaks.</span></li></ul></div><div class="libcard"><h3>Cheat sheets</h3><ul><li><a href="https://claude.ai/artifact/DJQVerzxqGmoFPSRwCQhD5" target="_blank" rel="noopener">Cervical Spine · Cheat Sheet</a> <span class="rtag r-cervical">Cervical</span><span class="ldesc">Front-and-back hand-copy summary.</span></li><li><a href="https://claude.ai/artifact/4hdEwBZKsPfiF5FETPcL7o" target="_blank" rel="noopener">Special Tests · Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Special tests summary.</span></li><li><a href="https://claude.ai/artifact/C5yZncaeVCuj3juKDwJ3JC" target="_blank" rel="noopener">Neurologic PT · Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Neuro PT summary.</span></li><li><a href="https://claude.ai/artifact/VwzNbNjzCBkLpCxGvUFhmW" target="_blank" rel="noopener">Motor Control &amp; Learning · Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Theories, plasticity, postural control.</span></li><li><a href="https://claude.ai/artifact/FMftHqDmE6d7Qn5SyMTyxV" target="_blank" rel="noopener">UE Motor Control Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Upper-extremity motor control.</span></li><li><a href="https://claude.ai/artifact/B5rNcUuyMMaA64tW2YEcZ7" target="_blank" rel="noopener">Patient Education &amp; Supervision · Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Education, adherence, supervision.</span></li><li><a href="https://claude.ai/artifact/Y2EGPX18EJBqG5SSNL6zH2" target="_blank" rel="noopener">Biostatistics · Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Biostatistics summary.</span></li></ul></div></div></section>
+<section id="refs" class="sec"><h2>References</h2><ol class="refs" id="reflist"><li id="ref-1">Evaluation and management of the wrist and hand. Unpublished clinical reference; 2026.</li><li id="ref-2">Wrist and hand differential diagnosis: clinical tests, special tests and treatment. Unpublished clinical reference; 2026.</li><li id="ref-3">Wrist and hand assessment and mobilization: ROM norms, glides and MMT. Unpublished clinical reference; 2026.</li><li id="ref-4">Colditz JC. Dynamic loading posture of the thumb: the Colditz Tear Test. <i>J Hand Ther</i>. 2013;26(4):360-362. <a href="https://doi.org/10.1016/j.jht.2013.05.003" target="_blank" rel="noopener">doi:10.1016/j.jht.2013.05.003</a></li><li id="ref-5">Bickel KD. Carpal tunnel syndrome. <i>J Hand Surg Am</i>. 2010;35(1):147-152. <a href="https://doi.org/10.1016/j.jhsa.2009.11.003" target="_blank" rel="noopener">doi:10.1016/j.jhsa.2009.11.003</a></li><li id="ref-6">Prosser R, Harvey L, LaStayo P, Hargreaves I, Scougall P, Herbert RD. Provocative wrist tests and MRI are of limited diagnostic value for suspected wrist ligament injuries: a cross-sectional study. <i>J Physiother</i>. 2011;57(4):247-253. <a href="https://doi.org/10.1016/S1836-9553(11)70055-8" target="_blank" rel="noopener">doi:10.1016/S1836-9553(11)70055-8</a>. <a href="https://pubmed.ncbi.nlm.nih.gov/22093123/" target="_blank" rel="noopener">PMID: 22093123</a></li><li id="ref-7">Elbow, wrist and hand skills checklist. Unpublished clinical reference; 2026.</li><li id="ref-8">Elbow and hand therapeutic exercise and tendon loading. Unpublished clinical reference; 2026.</li></ol></section>
+<footer class="foot"><p><span class="lab">example</span> illustrative wording · <span class="lab">inference</span> reasoned from the sources, not stated · <span class="lab">general</span> common clinical practice beyond the sources. Numbers are references.</p><p>Not a substitute for clinical judgment.</p></footer>
+</div>
+<div id="sheet" hidden><div class="sbk" data-close></div><div class="spanel" role="dialog" aria-modal="true" aria-label="Jump to"><div class="shd"><b>Jump to</b><button data-close type="button">Close</button></div>
+<p class="slab" id="sheetlab">STEPS · INITIAL EVAL</p><ol class="rl" id="sheetsteps"></ol><p class="slab">SECTIONS</p><ol class="rl sec-ol">
+<li><a href="#flow">Visit flow</a></li><li><a href="#classify">Classify and treat</a></li><li><a href="#stop">Stop and refer</a></li><li><a href="#reeval">Re-eval &amp; discharge</a></li><li><a href="#work">Work injury</a></li><li><a href="#note">Note skeleton</a></li><li><a href="#qr">Quick reference</a></li><li><a href="#open">Open questions</a></li><li><a href="#library">Library</a></li><li><a href="#refs">References</a></li></ol></div></div><script>(function(){
+var P="whpb:";
+function get(k,d){try{var v=localStorage.getItem(P+k);return v===null?d:v}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(P+k,v)}catch(e){}}
+var CORE={"radial": ["e1", "e2", "e3", "e4", "e6"], "median": ["e1", "e2", "e3", "e7"], "ulnar": ["e1", "e2", "e3", "e4", "e8"], "postfx": ["e1", "e2", "e4", "e5"], "serious": ["e1", "e2"]}, LIKELY={"radial": ["dq", "inter", "cmc"], "median": ["cts"], "ulnar": ["ecu", "tfcc", "ulnarn"], "postfx": ["stiff"], "serious": []};
+var B=document.body, $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var steps=$$('.step'), ctl=$('#ctl'), q=$('#q');
+var st={visit:get('visit','eval'),path:get('path','all'),view:get('view','steps'),search:''};
+if(!/^(eval|fu)$/.test(st.visit))st.visit='eval';
+if(!(st.path in CORE)&&st.path!=='all')st.path='all';
+if(!/^(steps|pos)$/.test(st.view))st.view='steps';
+
+function inVisit(s){var v=s.dataset.v;return v==='both'||v===st.visit}
+function isDim(s){return s.classList.contains('dimmed')&&!s.classList.contains('forced')}
+function visSteps(){return steps.filter(inVisit)}
+function liveSteps(){return visSteps().filter(function(s){return !isDim(s)&&!s.classList.contains('nomatch')})}
+
+function applyDim(){
+  steps.forEach(function(s){
+    var dim=false;
+    if(st.visit==='eval'&&st.path!=='all'&&!st.search&&s.dataset.v==='eval'){dim=CORE[st.path].indexOf(s.dataset.id)<0}
+    s.classList.toggle('dimmed',dim);
+  });
+}
+function renumber(){
+  var vs=visSteps(),n=0,map={};
+  vs.forEach(function(s){n++;var t=(n<10?'0':'')+n;$('.num',s).textContent=t;map[s.dataset.id]=t;s.dataset.n=t});
+  vs.forEach(function(s,i){
+    var pn=$('.pn',s);if(!pn)return;var a=vs[i-1],b=vs[i+1];
+    pn.innerHTML=(a?'<a href="#'+a.id+'">← '+a.dataset.n+' '+$('h3',a).textContent+'</a>':'<span></span>')+(b?'<a href="#'+b.id+'">'+b.dataset.n+' '+$('h3',b).textContent+' →</a>':'');
+    var tm=$('.tm',s);if(tm){var t=st.visit==='fu'?s.dataset.tmf:s.dataset.tme;if(t)tm.textContent=t}
+  });
+  $$('.stag').forEach(function(t){var id=t.dataset.for;t.textContent=map[id]?'Step '+map[id]:'Other visit'});
+  $$('#posview li').forEach(function(li){var s=document.getElementById('s-'+li.dataset.step);li.classList.toggle('dim',!!(s&&s.classList.contains('dimmed')&&!s.classList.contains('forced')))});
+  // meta
+  var live=vs.filter(function(s){return !isDim(s)}),tot=0;
+  live.forEach(function(s){tot+=parseInt(st.visit==='fu'?s.dataset.tmf:s.dataset.tme)||0});
+  var fm=$('#fmeta');if(fm)fm.textContent=live.length+' of '+vs.length+' steps · ≈'+tot+' min · '+(st.visit==='fu'?'follow-up':'initial evaluation');
+  // rail + sheet
+  var html='';vs.forEach(function(s){html+='<li'+(isDim(s)?' class="dim"':'')+'><a href="#'+s.id+'" data-step="'+s.id+'"><span class="n">'+s.dataset.n+'</span><span>'+$('h3',s).textContent+'</span></a></li>'});
+  var r=$('#rail');if(r)r.innerHTML=html;var sh=$('#sheetsteps');if(sh)sh.innerHTML=html;
+  var sl=$('#sheetlab');if(sl)sl.textContent='STEPS · '+(st.visit==='fu'?'FOLLOW-UP':'INITIAL EVAL');
+  // likely chips
+  var lk=(st.visit==='eval'&&LIKELY[st.path])||[];
+  $$('.pchip').forEach(function(c){c.classList.toggle('likely',lk.indexOf(c.dataset.pat)>=0)});
+  var ln=$('.likelynote');if(ln)ln.hidden=!lk.length;
+}
+function apply(){
+  B.dataset.visit=st.visit;B.dataset.path=st.path;B.dataset.view=st.search?'steps':st.view;
+  $$('.seg [data-visit]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.visit===st.visit)});
+  $$('.seg [data-view]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.view===st.view)});
+  var sel=$('#path');if(sel)sel.value=st.path;
+  var pos=st.view==='pos'&&!st.search&&st.visit==='eval';
+  $('#posview').hidden=!pos;$('#sgrid').hidden=pos;
+  applyDim();renumber();onScroll();
+}
+// controls
+$$('.seg [data-visit]').forEach(function(b){b.addEventListener('click',function(){st.visit=b.dataset.visit;set('visit',st.visit);apply()})});
+$$('.seg [data-view]').forEach(function(b){b.addEventListener('click',function(){st.view=b.dataset.view;set('view',st.view);apply()})});
+$('#path').addEventListener('change',function(){st.path=this.value;set('path',st.path);steps.forEach(function(s){s.classList.remove('forced')});apply()});
+$$('.showany').forEach(function(b){b.addEventListener('click',function(){b.closest('.step').classList.add('forced');renumber()})});
+$('#expall').addEventListener('click',function(){
+  var open=this.textContent==='Expand all';
+  $$('#flow details').forEach(function(d){d.open=open});this.textContent=open?'Collapse all':'Expand all';
+});
+$$('.hidedet').forEach(function(b){b.addEventListener('click',function(){var d=b.closest('details');d.open=false;var s=b.closest('.step');if(s)s.scrollIntoView({block:'start'})})});
+// pattern chips
+$$('.pchip').forEach(function(c){c.addEventListener('click',function(){
+  var p=$('#pp-'+c.dataset.pat),on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);p.hidden=!on;
+})});
+// search
+var items=$$('[data-s]');
+q.addEventListener('input',function(){
+  var v=q.value.trim().toLowerCase();st.search=v;
+  items.forEach(function(it){var hit=!v||it.textContent.toLowerCase().indexOf(v)>=0;it.classList.toggle('nomatch',!hit);if(v&&hit)$$('details',it).forEach(function(d){d.open=true})});
+  $$('.sec').forEach(function(sec){if(sec.id==='refs'||sec.id==='library')return;var its=$$('[data-s]',sec);if(!its.length)return;var any=its.some(function(i){return !i.classList.contains('nomatch')&&getComputedStyle(i).display!=='none'});sec.classList.toggle('nomatch',!!v&&!any)});
+  apply();
+});
+// navigation
+function ensureVisible(el){
+  var s=el.closest('.step');
+  if(s){var v=s.dataset.v;if(v!=='both'&&v!==st.visit){st.visit=v;set('visit',v)}s.classList.add('forced')}
+  var pv=el.closest('#posview');
+  if(el.closest('#sgrid')&&st.view==='pos'){st.view='steps';set('view','steps')}
+  var dv=el.closest('[data-v]');if(dv&&!s){var v2=dv.dataset.v;if(v2!=='both'&&v2!==st.visit){st.visit=v2;set('visit',v2)}}
+  if(el.closest('.nomatch')||el.classList.contains('nomatch')){q.value='';q.dispatchEvent(new Event('input'))}
+  apply();
+  var p=el.parentElement;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement}
+  if(el.classList.contains('ppanel')){el.hidden=false;var c=$('.pchip[data-pat="'+el.id.slice(3)+'"]');if(c)c.setAttribute('aria-pressed','true')}
+}
+function go(h){
+  var el=document.getElementById(h.slice(1));if(!el)return;
+  ensureVisible(el);
+  requestAnimationFrame(function(){el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(function(){el.classList.remove('flash')},900)});
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href');if(h.length<2)return;
+  if(a.closest('#posview')){st.view='steps';set('view','steps')}
+  e.preventDefault();var inSheet=a.closest('#sheet');if(inSheet)closeSheet(true);go(h);
+});
+// sheet
+var sheet=$('#sheet'),lastFocus=null;
+function openSheet(){lastFocus=document.activeElement;sheet.hidden=false;B.classList.add('sheet-open');var c=$('#sheetsteps a.cur')||$('#sheetsteps a');if(c)c.focus()}
+function closeSheet(nofocus){sheet.hidden=true;B.classList.remove('sheet-open');if(!nofocus&&lastFocus)lastFocus.focus()}
+$('#jumpbtn').addEventListener('click',openSheet);
+$$('[data-close]',sheet).forEach(function(b){b.addEventListener('click',function(){closeSheet()})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)closeSheet()});
+// progress
+var cur=null,ticking=false;
+function onScroll(){
+  var off=ctl.getBoundingClientRect().height+24,lv=liveSteps(),c=null;
+  var posOn=!$('#posview').hidden;
+  if(!posOn)lv.forEach(function(s){if(s.getBoundingClientRect().top<=off)c=s});
+  var flow=$('#flow'),fb=flow.getBoundingClientRect().bottom,txt;
+  var vlab=st.visit==='fu'?'Follow-up':'Initial eval';
+  if(st.search){txt=items.filter(function(i){return !i.classList.contains('nomatch')&&i.offsetParent!==null}).length+' matches'}
+  else if(posOn&&fb>off){txt=vlab+' · By position'}
+  else if(fb<=off){var secs=$$('.sec').filter(function(s){return s.id!=='flow'}),cs=null;secs.forEach(function(s){if(s.getBoundingClientRect().top<=off)cs=s});txt=cs?$('h2',cs).textContent:vlab;c=null}
+  else if(c){txt=vlab+' · '+c.dataset.n+' of '+visSteps().length+' · '+$('h3',c).textContent}
+  else txt=vlab;
+  $('#progtxt').textContent=txt;cur=c;
+  $$('.rail a,#sheetsteps a').forEach(function(a){a.classList.toggle('cur',!!c&&a.dataset.step===c.id)});
+  var i=c?lv.indexOf(c):-1;
+  $('#prev').disabled=posOn||i<=0;$('#next').disabled=posOn||i>=lv.length-1;
+}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;onScroll()})}},{passive:true});
+function step(d){var lv=liveSteps(),i=cur?lv.indexOf(cur):-1,n=lv[Math.max(0,Math.min(lv.length-1,i+d))];if(n)go('#'+n.id)}
+$('#prev').addEventListener('click',function(){step(-1)});$('#next').addEventListener('click',function(){step(1)});
+// copy
+function clean(el){var c=el.cloneNode(true);$$('sup.cite,.lab,button',c).forEach(function(x){x.remove()});c.innerHTML=c.innerHTML.replace(/<br\s*\/?>/g,'\n');return c.textContent.trim()}
+function copy(t,btn){
+  function ok(){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o},1200)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb();
+  function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}ta.remove()}
+}
+$$('.copy').forEach(function(b){b.addEventListener('click',function(){var tg=b.dataset.copy?$(b.dataset.copy):b.closest('.phr').querySelector('span');copy(clean(tg),b)})});
+// print
+var opened=[];
+window.addEventListener('beforeprint',function(){opened=$$('details:not([open])');opened.forEach(function(d){d.open=true})});
+window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false});B.classList.remove('pocketprint','hepprint');$$('.printme').forEach(function(x){x.classList.remove('printme')})});
+$('#printpocket').addEventListener('click',function(){B.classList.add('pocketprint');window.print()});
+$$('.printhep').forEach(function(b){b.addEventListener('click',function(){b.closest('.hep').classList.add('printme');B.classList.add('hepprint');window.print()})});
+apply();
+})();
+</script></body></html>

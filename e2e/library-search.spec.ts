@@ -127,7 +127,7 @@ test.describe("Library search spans both pools", () => {
     // The whole point of this surface: a reader should not have to infer the scope from
     // whatever happens to come back.
     await expect(page.locator("h1")).toHaveText(/Search playbooks & study guides/i);
-    await expect(page.locator(".libsearch-scope")).toHaveText(/8 playbooks · 3 study guides/i);
+    await expect(page.locator(".libsearch-scope")).toHaveText(/11 playbooks · 3 study guides/i);
   });
 
   test("returns study-guide results, tagged as such", async ({ page }) => {
