@@ -13,11 +13,9 @@ import { getCurrentUser, hasStudentAccess, hasPlaybookAccess } from "@/lib/sessi
  * render one inside without altering it. Nothing here parses, rewrites or re-renders the
  * file; the bytes are the deliverable. See lib/guides.ts for why.
  *
- * The shoulder keeps its own route next door. It is the fixed asset the others were built
- * against and its handler documents the specific divergences it carries from the artifact it
- * came from, so it stays where a reader looking for that history will find it. A static
- * segment wins over this dynamic one, so /student/guides/shoulder-examination never reaches
- * here even though the registry lists it.
+ * Guides marked `inShell` in the registry are normally read through
+ * /student/playbooks/<slug>, which frames this response inside Limbic's shell; this route is
+ * still what serves their bytes.
  *
  * Gated on the paid LimbicStudent tier, like every other playbook — except the one slug a
  * student without that tier picked to read for free (see hasPlaybookAccess in

@@ -1,8 +1,32 @@
-"""Adapt the Low Back Playbook artifact into a served Limbic guide (content/playbooks/low-back.html).
-Content is untouched; only the palette, fonts and the hooks the guide route and tests expect change."""
+"""Adapt one visit-flow playbook artifact into a served Limbic guide.
+
+    python3 docs/visit-flow-playbooks/adapt.py sources/<slug>.html content/playbooks/<slug>.html
+
+Run with no arguments to rebuild every source in docs/visit-flow-playbooks/sources/.
+Content is untouched; only the palette, fonts and the hooks the guide route and tests expect
+change. See README.md."""
 import sys, re
+from pathlib import Path
+
+if len(sys.argv) == 1:
+    here = Path(__file__).resolve().parent
+    root = here.parent.parent
+    for source in sorted((here / "sources").glob("*.html")):
+        import subprocess
+        subprocess.run([sys.executable, __file__, str(source), str(root / "content" / "playbooks" / source.name)], check=True)
+    sys.exit(0)
+
 src, dst = sys.argv[1], sys.argv[2]
 s = open(src, encoding="utf-8").read()
+
+# Some artifacts were saved wrapped in a second, empty document (an outer doctype, head and
+# body around the real page). Keep the inner page only.
+outer = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"></head><body>\n'
+if s.startswith(outer):
+    s = s[len(outer):]
+    assert s.rstrip().endswith("</body></html>\n</body></html>"), "unexpected wrapper ending"
+    s = s.rstrip()[: -len("\n</body></html>")] + "\n"
+assert s.count("<!doctype html>") == 1 and s.count("</body>") == 1
 
 def sub1(old, new):
     global s
@@ -50,7 +74,7 @@ sub1('</style></head>',
      '@media print{.limbic-back{display:none!important}}\n</style></head>')
 
 # The how-to line names the Full detail bar by its colour, which is now Limbic's blue.
-sub1("the green Full detail bar", "the blue Full detail bar")
+s = s.replace("the green Full detail bar", "the blue Full detail bar")
 
 # Inside Limbic's shell (lib/guides.ts inShell) the page already has the app's breadcrumb and
 # navigation around the frame, so the back link is hidden there; opened on its own it stays.

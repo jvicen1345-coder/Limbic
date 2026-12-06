@@ -1,0 +1,613 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ankle & Foot · Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>:root{
+  --bg:#f4f6f3; --surface:#ffffff; --surface-2:#e9eee7; --ink:#18221b; --ink-2:#4a5a4f; --line:#d3ddd4; --line-strong:#b4c2b7;
+  --accent:#1f6a4a; --accent-soft:#dcefe4; --accent-ink:#ffffff;
+  --gap:#8a5a00; --gap-bg:#fdf3dc; --gap-line:#e8c878;
+  --ok:#1f7a4d; --ok-bg:#e1f3e9; --bad:#b3261e; --bad-bg:#fbe5e3;
+  --display:"Literata",Georgia,serif; --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#101511; --surface:#161d18; --surface-2:#1f2822; --ink:#e4ece6; --ink-2:#a3b5a8; --line:#2c3a31; --line-strong:#3e5145;
+  --accent:#7fd0a3; --accent-soft:#1d3427; --accent-ink:#0f1511;
+  --gap:#f0c56a; --gap-bg:#2d2513; --gap-line:#5c4a20; --ok:#6fd09c; --ok-bg:#15301f; --bad:#f08c84; --bad-bg:#3a1a18; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#101511; --surface:#161d18; --surface-2:#1f2822; --ink:#e4ece6; --ink-2:#a3b5a8; --line:#2c3a31; --line-strong:#3e5145;
+  --accent:#7fd0a3; --accent-soft:#1d3427; --accent-ink:#0f1511;
+  --gap:#f0c56a; --gap-bg:#2d2513; --gap-line:#5c4a20; --ok:#6fd09c; --ok-bg:#15301f; --bad:#f08c84; --bad-bg:#3a1a18; color-scheme:dark;}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.55;padding:0 16px 64px;overflow-wrap:anywhere}
+body.sheet-open{overflow:hidden}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3,h4,h5{font-family:var(--display);font-weight:650;margin:0;line-height:1.2}
+h4,h5{font-family:var(--body);font-weight:600;font-size:14px}
+p{margin:0}
+a{color:var(--accent)}
+ul,ol{margin:6px 0;padding-left:20px}
+li{margin:2px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.small{font-size:13.5px;color:var(--ink-2)}
+.mast{padding:28px 0 12px;display:grid;gap:10px}
+.mast h1{font-size:clamp(30px,6vw,44px)}
+.lede{font-size:17px;color:var(--ink-2)}
+.byline{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.sgcard{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--surface);text-decoration:none;color:var(--ink);max-width:520px}
+.sgcard span:last-child{font-size:13.5px;color:var(--ink-2)}
+.howto{font-size:14px;color:var(--ink-2)}
+/* labels + cites */
+.lab{display:inline-block;font-family:var(--mono);font-size:10px;line-height:1.3;padding:0 5px;border:1px dashed var(--line-strong);border-radius:4px;color:var(--ink-2);vertical-align:1px;text-transform:lowercase;font-weight:400;letter-spacing:0}
+sup.cite{font-family:var(--mono);font-size:10px;line-height:0;color:var(--ink-2)}
+sup.cite a{color:var(--ink-2);text-decoration:none}
+/* control bar */
+.ctl{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:6px 12px;font-size:13.5px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.seg.sm button{padding:4px 10px;font-size:12.5px}
+.prog{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.prog button{border:1px solid var(--line-strong);background:var(--surface);border-radius:6px;width:30px;height:30px;flex:none}
+.prog button:disabled{opacity:.35;cursor:default}
+#progtxt{font-family:var(--mono);font-size:12px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;text-align:center}
+#jumpbtn{border:1px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:8px;padding:6px 12px;font-size:13.5px}
+@media (max-width:560px){.ctl .seg{order:0}#jumpbtn{order:1;margin-left:auto}.prog{order:2;flex-basis:100%}}
+.searchrow{padding:10px 0}
+#q{width:100%;padding:9px 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+/* sections */
+.sec{padding:26px 0 8px;scroll-margin-top:70px}
+.sec>h2{font-size:24px;margin-bottom:10px}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:10px}
+.sechead h2{font-size:24px}
+.fmeta{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.lede2{color:var(--ink-2);margin-bottom:10px;font-size:14.5px}
+.ftools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.psel{display:flex;align-items:center;gap:8px;position:relative}
+.psel span{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+.psel select{appearance:none;-webkit-appearance:none;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23889'/%3E%3C/svg%3E") no-repeat right 10px center;padding:6px 28px 6px 10px;font:inherit;font-size:14px;color:var(--ink);max-width:100%}
+.obtn{margin-left:auto;border:1px solid var(--line-strong);background:none;border-radius:8px;padding:5px 10px;font-size:13px}
+@media (max-width:560px){.psel{flex-basis:100%;flex-wrap:wrap}.psel select{flex:1;width:100%}.obtn{margin-left:auto}}
+body[data-visit="fu"] .psel, body[data-visit="fu"] .ftools .seg{display:none}
+.pnotes{margin:8px 0 12px}
+.pnote{display:none;font-size:14px;color:var(--ink-2);padding:6px 10px;border-left:3px solid var(--accent)}
+body[data-path="all"] .pnote[data-p="all"],body[data-path="acute"] .pnote[data-p="acute"],body[data-path="leg"] .pnote[data-p="leg"],body[data-path="chronic"] .pnote[data-p="chronic"],body[data-path="buttock"] .pnote[data-p="buttock"],body[data-path="serious"] .pnote[data-p="serious"]{display:block}
+body[data-visit="fu"] .pnote{display:none!important}
+body[data-visit="eval"] [data-v="fu"]{display:none!important}
+body[data-visit="fu"] [data-v="eval"]{display:none!important}
+/* grid + rail */
+.sgrid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:start}
+.rail{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}
+@media (max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}.rail{display:none}}
+ol.rl,.rail ol{list-style:none;margin:0;padding:0}
+ol.rl li a,.rail li a{display:grid;grid-template-columns:2.4em 1fr;padding:6px 7px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:14px}
+ol.rl li a:hover,.rail li a:hover{background:var(--surface)}
+ol.rl li a .n,.rail li a .n{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);padding-top:2px}
+ol.rl li a.cur,.rail li a.cur{font-weight:600}
+ol.rl li a.cur .n,.rail li a.cur .n{color:var(--accent)}
+.sec-ol,.qjump ol{counter-reset:n}
+.sec-ol li a::before,.qjump ol li a::before{counter-increment:n;content:counter(n,decimal-leading-zero);font-family:var(--mono);font-size:11.5px;color:var(--ink-2);padding-top:2px}
+@media (min-width:700px){.qjump ol,.sec-ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+.rail li.dim a{opacity:.45}
+/* step card */
+.steps{display:grid;gap:16px;min-width:0}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;scroll-margin-top:70px;display:grid;gap:10px;min-width:0}
+.sh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sh .num{font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:500}
+.sh h3{font-size:19px;flex:1;min-width:0}
+.vtag,.rtag{font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:1px 6px;border-radius:4px;background:var(--surface-2);color:var(--ink-2)}
+.why{color:var(--ink-2);font-size:14.5px}
+.meta2{font-family:var(--mono);font-size:11.5px;color:var(--ink-2)}
+.meta2 .tm{font:inherit}
+.dimnote{display:none;font-size:13.5px;color:var(--ink-2)}
+.showany{border:1px solid var(--line-strong);background:none;border-radius:6px;padding:2px 8px;font-size:12.5px;margin-left:6px}
+.step.dimmed:not(.forced)>*:not(.sh):not(.meta2):not(.dimnote){display:none!important}
+.step.dimmed:not(.forced){opacity:.75;border-style:dashed}
+.step.dimmed:not(.forced) .dimnote{display:block}
+.focus{display:none;border:1px solid var(--accent);border-left-width:4px;border-radius:8px;padding:8px 10px;background:var(--accent-soft);font-size:14.5px}
+body[data-visit="eval"][data-path="acute"] .focus[data-p="acute"],body[data-visit="eval"][data-path="leg"] .focus[data-p="leg"],body[data-visit="eval"][data-path="chronic"] .focus[data-p="chronic"],body[data-visit="eval"][data-path="buttock"] .focus[data-p="buttock"],body[data-visit="eval"][data-path="serious"] .focus[data-p="serious"]{display:block}
+.do h4,.say h4,.pick h4{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);font-weight:500;margin-bottom:2px}
+.do ul{margin:0}
+.say{border-left:3px solid var(--line-strong);padding:4px 0 4px 12px;font-size:14.5px;display:grid;gap:3px}
+.say .more{font-size:12.5px;color:var(--ink-2);font-family:var(--mono)}
+.say.full{margin-bottom:10px}
+.miss{background:var(--gap-bg);border:1px solid var(--gap-line);border-radius:8px;padding:8px 10px;font-size:14px}
+.miss b{color:var(--gap)}
+.stopbox{background:var(--bad-bg);border:1px solid var(--bad);border-radius:8px;padding:8px 10px;font-size:14px}
+.stopbox b{color:var(--bad)}
+.decide{border:1.5px dashed var(--accent);border-radius:8px;padding:8px 10px;font-size:14px}
+.decide ul{margin:4px 0 0}
+.golinks{display:flex;flex-wrap:wrap;gap:6px}
+.go{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;padding:3px 8px;border:1px solid var(--line-strong);border-radius:20px;text-decoration:none;color:var(--ink-2)}
+/* pattern chips */
+.pick{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.pchip{border:1px solid var(--line-strong);background:var(--surface);border-radius:20px;padding:4px 10px;font-size:13px}
+.pchip.likely{outline:2px solid var(--accent);outline-offset:1px}
+.pchip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.likelynote{font-size:12px;color:var(--ink-2);margin-top:6px}
+.ppanel{margin-top:10px;padding:10px;border-radius:8px;background:var(--accent-soft);font-size:14px;scroll-margin-top:70px}
+.ppanel h5{font-size:15px;margin-bottom:4px}
+.lad,.plinks{margin-top:6px}
+/* full detail */
+details.det{border:0}
+details.det>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:8px;cursor:pointer}
+details.det>summary::-webkit-details-marker{display:none}
+.dl{font-weight:600;font-size:14px}
+details.det[open] .dl{font-size:0}
+details.det[open] .dl::after{content:"Hide detail";font-size:14px}
+.dc{font-family:var(--mono);font-size:11px;color:var(--ink-2);flex:1;min-width:0}
+.chev{font-size:18px;transition:transform .15s;line-height:1}
+details.det[open] .chev{transform:rotate(90deg)}
+.detin{padding:12px 0 0;display:grid;gap:10px;min-width:0}
+.hdwrap{text-align:center}
+.hidedet{border:1px solid var(--line-strong);background:var(--surface);border-radius:20px;padding:5px 14px;font-size:13px}
+.callout{border-left:3px solid var(--accent);padding:6px 10px;background:var(--surface-2);border-radius:0 8px 8px 0;font-size:14px}
+.cap{font-size:12.5px;color:var(--ink-2)}
+details.fig>summary{cursor:pointer;font-size:14px;color:var(--accent)}
+figure{margin:8px 0 0;padding:10px;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+figure svg{display:block;width:100%;height:auto;max-width:100%}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:6px}
+.pn{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.pn a{text-decoration:none}
+/* tables */
+.tbl-wrap{container-type:inline-size;width:100%}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface)}
+th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:500;padding:8px;border-bottom:1px solid var(--line-strong)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{background:var(--surface-2);font-weight:600;width:28%}
+td ul{margin:0;padding-left:18px}
+@container (max-width:600px){
+  table,thead,tbody,tr,td{display:block!important;width:100%!important}
+  thead{display:none!important}
+  tbody{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  tr{border-top:1px solid var(--line)}
+  tr:first-child{border-top:0}
+  td{border:0!important;padding:2px 12px!important;background:none!important}
+  td:first-child{padding:10px 12px 2px!important;font-weight:600}
+  td:last-child{padding-bottom:10px!important}
+  td[data-label]::before{content:attr(data-label) "  ";font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+  table.t2 td[data-label]::before{content:none}
+}
+/* position view */
+.posgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin-top:10px}
+.posgrp{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.posgrp h4{font-family:var(--display);font-size:16px;margin-bottom:6px}
+.posgrp ul{padding-left:16px}
+.posgrp li.dim{opacity:.4}
+.stag{font-family:var(--mono);font-size:10px;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 4px;white-space:nowrap}
+/* stop cards */
+.stopgrid,.mini,.txgrid,.hepgrid,.phgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+.stopcard{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--bad);border-radius:10px;padding:12px;font-size:14px}
+.stopcard.gap{border-top-color:var(--gap)}
+.stopcard h4{font-size:15px;margin-bottom:4px}
+.mstep{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.mstep header{display:flex;gap:8px;align-items:baseline}
+.mstep .num{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.ex{font-size:13.5px;color:var(--ink-2);font-style:italic;margin-top:4px}
+.txcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;scroll-margin-top:70px}
+.txcard h5{font-size:15px;margin-bottom:4px;font-family:var(--display)}
+.notebox{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.notebox pre{white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;margin:0 0 8px}
+.copy,.printhep,#printpocket{border:1px solid var(--line-strong);background:var(--surface);border-radius:6px;padding:3px 10px;font-size:12.5px}
+.qblock{margin-top:18px;scroll-margin-top:70px}
+.qblock h3{font-size:19px;margin-bottom:8px}
+#pocket{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.pocketlist{font-size:14px}
+.hep{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;display:grid;gap:6px;scroll-margin-top:70px}
+.phg{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.phr{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:13.5px;padding:4px 0;border-top:1px solid var(--line)}
+.phr:first-of-type{border-top:0}
+.phr .copy{flex:none}
+details.oq{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gap);border-radius:8px;padding:8px 12px;margin-bottom:8px}
+details.oq summary{cursor:pointer;font-weight:600}
+details.oq p{margin-top:6px;font-size:14px}
+/* library */
+.libgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.libcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.libcard h3{font-size:17px;margin-bottom:6px}
+.libcard ul{list-style:none;padding:0}
+.libcard li{padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.libcard li:first-child{border-top:0}
+.libcard a{font-weight:600;text-decoration:none}
+.ldesc{display:block;font-size:12.5px;color:var(--ink-2)}
+.slib .rtag{font-size:10px;text-transform:uppercase}
+.slib{--c-cerv:#2f5d9a;--c-cerv-bg:#e3ecf8;--c-thor:#8a5a00;--c-thor-bg:#fdf3dc;--c-lumb:#1f6a4a;--c-lumb-bg:#dcefe4;--c-spine:#6b3fa0;--c-spine-bg:#efe6f8;--c-gen:#555;--c-gen-bg:#ececec}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .slib{--c-cerv:#9cc0f0;--c-cerv-bg:#1b2a3f;--c-thor:#f0c56a;--c-thor-bg:#2d2513;--c-lumb:#7fd0a3;--c-lumb-bg:#1d3427;--c-spine:#cfb1f2;--c-spine-bg:#2c2140;--c-gen:#bbb;--c-gen-bg:#2a2a2a}}
+:root[data-theme="dark"] .slib{--c-cerv:#9cc0f0;--c-cerv-bg:#1b2a3f;--c-thor:#f0c56a;--c-thor-bg:#2d2513;--c-lumb:#7fd0a3;--c-lumb-bg:#1d3427;--c-spine:#cfb1f2;--c-spine-bg:#2c2140;--c-gen:#bbb;--c-gen-bg:#2a2a2a}
+.r-cervical{color:var(--c-cerv);background:var(--c-cerv-bg)}.r-thoracic{color:var(--c-thor);background:var(--c-thor-bg)}.r-lumbar{color:var(--c-lumb);background:var(--c-lumb-bg)}.r-spine{color:var(--c-spine);background:var(--c-spine-bg)}.r-general{color:var(--c-gen);background:var(--c-gen-bg)}
+.rtag.this{background:var(--accent);color:var(--accent-ink)}
+.cur{font-weight:600}
+ol.refs{font-size:13px;padding-left:24px}
+ol.refs li{margin:4px 0}
+.foot{border-top:1px solid var(--line);margin-top:30px;padding-top:12px;font-size:13px;color:var(--ink-2);display:grid;gap:4px}
+/* sheet */
+#sheet{position:fixed;inset:0;z-index:50}
+.sbk{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.spanel{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:640px;max-height:82vh;overflow:auto;background:var(--bg);border-radius:16px 16px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+.shd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.shd button{border:1px solid var(--line-strong);background:var(--surface);border-radius:6px;padding:3px 10px}
+.slab{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--ink-2);margin:10px 0 4px}
+.flash{outline:3px solid var(--accent);outline-offset:3px;transition:outline-color .8s}
+/* search */
+.nomatch{display:none!important}
+@media (max-width:560px){.step,.sec,.txcard,.hep,.qblock,.ppanel{scroll-margin-top:106px}}
+/* print */
+@media print{.ctl,.searchrow,.ftools,#sheet,.rail,.copy,.printhep,#printpocket,.hidedet{display:none!important}body{background:#fff;color:#000}}
+body.pocketprint *{visibility:hidden}body.pocketprint #pocket,body.pocketprint #pocket *{visibility:visible}body.pocketprint #pocket{position:absolute;left:0;top:0;width:100%}
+body.hepprint *{visibility:hidden}body.hepprint .printme,body.hepprint .printme *{visibility:visible}body.hepprint .printme{position:absolute;left:0;top:0;width:100%}
+body[data-path="all"] .pnote[data-p="all"],body[data-path="sprain"] .pnote[data-p="sprain"],body[data-path="heel"] .pnote[data-p="heel"],body[data-path="achilles"] .pnote[data-p="achilles"],body[data-path="posture"] .pnote[data-p="posture"],body[data-path="serious"] .pnote[data-p="serious"]{display:block}body[data-visit="eval"][data-path="sprain"] .focus[data-p="sprain"],body[data-visit="eval"][data-path="heel"] .focus[data-p="heel"],body[data-visit="eval"][data-path="achilles"] .focus[data-p="achilles"],body[data-visit="eval"][data-path="posture"] .focus[data-p="posture"],body[data-visit="eval"][data-path="serious"] .focus[data-p="serious"]{display:block}</style></head><body data-visit="eval" data-path="all" data-view="steps"><div class="wrap">
+<header class="mast"><p class="eyebrow">Orthopaedic physical therapy · Ankle and foot</p><h1>Ankle & Foot Playbook</h1>
+<p class="lede">Eval and follow-up flow for ankle and foot pain: sprains, heel pain, tendinopathy and foot-posture syndromes.</p>
+<p class="byline">Jonathan Vicencio, SPT · Updated Dec 4, 2026</p>
+<div class="sgcard"><span class="eyebrow">For students in class</span><b>Study guide coming</b><span>No matching study guide yet; ask for one to link it here.</span></div>
+<p class="howto">Pick the visit and the presentation, then work down the steps. ☰ Jump to gets you anywhere; the green Full detail bar opens tables and figures.</p></header>
+<div class="ctl" id="ctl"><div class="seg" role="group" aria-label="Visit"><button data-visit="eval" type="button">Initial eval</button><button data-visit="fu" type="button">Follow-up</button></div>
+<div class="prog"><button id="prev" type="button" aria-label="Previous step">←</button><span id="progtxt">Initial eval</span><button id="next" type="button" aria-label="Next step">→</button></div>
+<button id="jumpbtn" type="button">☰ Jump to</button></div>
+<div class="searchrow"><input id="q" type="search" placeholder="Search tests, signs, treatments…" aria-label="Search the playbook"></div>
+<section id="flow" class="sec"><div class="sechead"><h2>Visit flow</h2><p class="fmeta"><span id="fmeta"></span> <span class="lab">general</span></p></div>
+<div class="ftools"><label class="psel"><span>Presentation</span><select id="path"><option value="all">All steps</option><option value="sprain">Acute ankle sprain</option><option value="heel">Plantar heel pain</option><option value="achilles">Posterior heel / Achilles</option><option value="posture">Arch or foot-posture pain</option><option value="serious">Possible fracture, rupture or vascular</option></select></label>
+<div class="seg sm" role="group" aria-label="View"><button data-view="steps" type="button">Steps</button><button data-view="pos" type="button">By position</button></div>
+<button id="expall" type="button" class="obtn">Expand all</button></div>
+<div class="pnotes"><p class="pnote" data-p="all">Every eval step is shown.</p><p class="pnote" data-p="sprain">Rule out fracture (Ottawa) and high ankle sprain, then grade ligament and balance.<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></p><p class="pnote" data-p="heel">Windlass, DF, 1st MTP and tibial nerve; rule out stress fracture and tarsal tunnel.<sup class="cite"><a href="#ref-3">3</a></sup></p><p class="pnote" data-p="achilles">Thompson first, then palpation and heel-rise capacity.<sup class="cite"><a href="#ref-4">4</a></sup></p><p class="pnote" data-p="posture">Pronation vs supination vs insufficient DF: what movement causes pain, and can you change it?<sup class="cite"><a href="#ref-5">5</a>,<a href="#ref-6">6</a></sup></p><p class="pnote" data-p="serious">Ottawa positive, positive Thompson or absent pulses → refer. Screen, document, refer.<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-4">4</a></sup></p></div>
+<div id="posview" hidden><p class="small">Grouped by patient position so you change position as few times as possible. Order is an <span class="lab">example</span>.</p><div class="posgrid"><div class="posgrp"><h4>Seated</h4><ul><li data-step="e1" data-v="eval"><a href="#s-e1">Interview</a> <span class="stag" data-for="e1">Step</span></li><li data-step="e2" data-v="eval"><a href="#s-e2">Semi-WB arch height</a> <span class="stag" data-for="e2">Step</span></li><li data-step="e8" data-v="eval"><a href="#s-e8">Ottawa palpation, Kleiger</a> <span class="stag" data-for="e8">Step</span></li><li data-step="f1" data-v="fu"><a href="#s-f1">Check in</a> <span class="stag" data-for="f1">Step</span></li><li data-step="f2" data-v="fu"><a href="#s-f2">Re-test</a> <span class="stag" data-for="f2">Step</span></li><li data-step="f3" data-v="fu"><a href="#s-f3">Decide</a> <span class="stag" data-for="f3">Step</span></li></ul></div><div class="posgrp"><h4>Standing</h4><ul><li data-step="e2" data-v="eval"><a href="#s-e2">Foot type, rearfoot, too many toes, tibial varum</a> <span class="stag" data-for="e2">Step</span></li><li data-step="e3" data-v="eval"><a href="#s-e3">Lunge test, gait, step-down, squat, hop, Y-balance</a> <span class="stag" data-for="e3">Step</span></li><li data-step="e7" data-v="eval"><a href="#s-e7">Heel-rise test</a> <span class="stag" data-for="e7">Step</span></li><li data-step="e9" data-v="eval"><a href="#s-e9">Windlass, navicular drop</a> <span class="stag" data-for="e9">Step</span></li><li data-step="b1" data-v="both"><a href="#s-b1">Movement retraining, loading</a> <span class="stag" data-for="b1">Step</span></li></ul></div><div class="posgrp"><h4>Supine</h4><ul><li data-step="e4" data-v="eval"><a href="#s-e4">Pulses, sensation, AROM, 1st MTP</a> <span class="stag" data-for="e4">Step</span></li><li data-step="e6" data-v="eval"><a href="#s-e6">Talar glides, 1st MTP</a> <span class="stag" data-for="e6">Step</span></li><li data-step="e8" data-v="eval"><a href="#s-e8">Squeeze, anterior drawer, talar tilt</a> <span class="stag" data-for="e8">Step</span></li><li data-step="e9" data-v="eval"><a href="#s-e9">SLR biases, palpation</a> <span class="stag" data-for="e9">Step</span></li><li data-step="b1" data-v="both"><a href="#s-b1">Joint and soft tissue mobilization</a> <span class="stag" data-for="b1">Step</span></li></ul></div><div class="posgrp"><h4>Prone</h4><ul><li data-step="e5" data-v="eval"><a href="#s-e5">Calf flexibility, STJ ROM, thigh-foot angle</a> <span class="stag" data-for="e5">Step</span></li><li data-step="e7" data-v="eval"><a href="#s-e7">Static tests, Thompson</a> <span class="stag" data-for="e7">Step</span></li></ul></div><div class="posgrp"><h4>Side-lying</h4><ul><li data-step="e6" data-v="eval"><a href="#s-e6">Subtalar medial/lateral glides</a> <span class="stag" data-for="e6">Step</span></li></ul></div><div class="posgrp"><h4>Back to seated</h4><ul><li data-step="b2" data-v="both"><a href="#s-b2">Re-test, education</a> <span class="stag" data-for="b2">Step</span></li><li data-step="b3" data-v="both"><a href="#s-b3">Document</a> <span class="stag" data-for="b3">Step</span></li></ul></div></div></div>
+<div class="sgrid" id="sgrid"><nav class="rail" aria-label="Steps"><ol id="rail"></ol></nav><div class="steps"><article class="step" id="s-e1" data-id="e1" data-v="eval" data-tme="8" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Subjective and outcomes</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Find onset, irritability and demands, and pick an outcome tool.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">8</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="do"><h4>Do</h4><ul><li>Origin, aggravating/easing, irritability<sup class="cite"><a href="#ref-7">7</a>,<a href="#ref-8">8</a></sup></li><li>Foot questions: pinching, tightness, WB demands, shoes, orthotics<sup class="cite"><a href="#ref-8">8</a></sup></li><li>PSFS (0–10 per activity), FFI, VISA-A<sup class="cite"><a href="#ref-7">7</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>PSFS:</b> “Name three activities that are hard; rate each 0 (can't) to 10 (normal).”</p></div>
+<div class="miss"><b>Commonly missed</b> Not asking about shoes and weight-bearing demands.</div>
+<div class="stopbox"><b>Stop and refer</b> Can't bear weight after injury, sudden calf 'kick' with weak push-off, or a cold, pulseless foot → refer.<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-4">4</a></sup> <span class="lab">inference</span> <a href="#stop">All stop-and-refer lines</a></div>
+<div class="decide"><b>Decide</b><ul><li>Acute injury → <a href="#s-e8">Step: Ligament and trauma tests</a></li><li>Heel/arch pain → <a href="#s-e9">Step: Special tests, palpation and nerves</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e2" data-id="e2" data-v="eval" data-tme="5" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Standing posture and foot type</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Classify the foot and the alignment above it.</p>
+<p class="meta2"><span class="pos">Seated → standing</span> · ≈<span class="tm">5</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="do"><h4>Do</h4><ul><li>Arch height sitting vs standing; foot type pronated/supinated/average<sup class="cite"><a href="#ref-7">7</a>,<a href="#ref-9">9</a></sup></li><li>Rearfoot rectus/varus/valgus; resting calcaneal position; too-many-toes<sup class="cite"><a href="#ref-7">7</a></sup></li><li>Pelvis level (levels with feet apart = muscle stiffness); hip rotation; knee varus/valgus<sup class="cite"><a href="#ref-7">7</a></sup></li><li>Tibial varum in STJN (0–4°, 4–7°, &gt;7°); hallux DF closed chain; standing twist<sup class="cite"><a href="#ref-7">7</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Stand:</b> “Stand relaxed with weight even.”</p></div>
+<div class="miss"><b>Commonly missed</b> Classifying the foot from non-weight-bearing alone.</div>
+<div class="decide"><b>Decide</b><ul><li>Pronated, flexible → <a href="#tx-pron">Treatment: Pronation syndrome</a></li><li>High arch, rigid → <a href="#tx-sup">Treatment: Supination syndrome</a></li></ul></div>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">1 note</span><span class="chev">›</span></summary><div class="detin"><div class="callout">Foot Posture Index: supinated −12 to −1 · neutral 0 to +5 · pronated +6 to +12. Tibial varum average 6°, ideal 4°, excessive &gt;7°.<sup class="cite"><a href="#ref-5">5</a></sup></div><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e3" data-id="e3" data-v="eval" data-tme="6" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Functional tasks</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Find the movement that causes pain and test a correction.</p>
+<p class="meta2"><span class="pos">Standing</span> · ≈<span class="tm">6</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="do"><h4>Do</h4><ul><li>Lunge test: knee to wall from 10 cm; else measure; goal ≈40°<sup class="cite"><a href="#ref-7">7</a></sup></li><li>Gait: tibial advancement, MTP extension at preswing, arch drop/raise, calcaneal eversion, pelvis<sup class="cite"><a href="#ref-7">7</a></sup></li><li>Step up/down, double/single-leg squat, single-leg hop<sup class="cite"><a href="#ref-7">7</a></sup></li><li>Y-balance / SEBT<sup class="cite"><a href="#ref-7">7</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Lunge:</b> “Bend your knee toward the wall without lifting your heel.”</p></div>
+<div class="miss"><b>Commonly missed</b> Not trying the correction (arch up, weight lateral, hip ER) during step-down.</div>
+<div class="decide"><b>Decide</b><ul><li>Excess pronation → <a href="#tx-pron">Treatment: Pronation syndrome</a></li><li>Early heel rise / shallow squat → <a href="#tx-df">Treatment: Insufficient dorsiflexion syndrome</a></li><li>Poor balance → <a href="#tx-sprain">Treatment: Lateral ankle sprain (stability / movement coordination)</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e4" data-id="e4" data-v="eval" data-tme="5" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Supine observation and ROM</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Screen circulation and sensation, then measure range.</p>
+<p class="meta2"><span class="pos">Supine</span> · ≈<span class="tm">5</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="focus" data-p="serious"><b>For this presentation</b> Palpate dorsalis pedis and posterior tibial pulses.<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-9">9</a></sup></div>
+<div class="do"><h4>Do</h4><ul><li>Pulses (posterior tibial, dorsalis pedis), sensory screen, HAV/hammer toes, calluses<sup class="cite"><a href="#ref-1">1</a></sup></li><li>AROM: PF 55°, DF 15–20°, inversion 35°, eversion 20°; 1st MTP extension 65–70°<sup class="cite"><a href="#ref-1">1</a></sup></li><li>End-feel and irritability (symptoms before/at/after end-feel)<sup class="cite"><a href="#ref-1">1</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>ROM:</b> “Point your foot down, then pull it up toward you.”</p></div>
+<div class="miss"><b>Commonly missed</b> Skipping pulses.</div>
+<div class="decide"><b>Decide</b><ul><li>Absent pulse → <a href="#stop">Stop and refer</a></li><li>Limited 1st MTP → <a href="#tx-pf">Treatment: Plantar fasciitis (heel pain)</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e5" data-id="e5" data-v="eval" data-tme="5" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Prone ROM and structure</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Separate gastroc from soleus/joint limits and measure structure.</p>
+<p class="meta2"><span class="pos">Prone</span> · ≈<span class="tm">5</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="do"><h4>Do</h4><ul><li>DF in STJN knee extended (gastroc) vs flexed (soleus/capsule)<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-9">9</a></sup></li><li>STJ inversion 25° / eversion 12° from vertical heel<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-9">9</a></sup></li><li>Subtalar neutral NWB alignment; tibial torsion thigh-foot angle 25–30° LR<sup class="cite"><a href="#ref-1">1</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Prone:</b> “Let your foot relax off the table.”</p></div>
+<div class="miss"><b>Commonly missed</b> Not holding subtalar neutral during DF measurement.</div>
+<div class="decide"><b>Decide</b><ul><li>Gastroc tight → <a href="#tx-df">Treatment: Insufficient dorsiflexion syndrome</a></li><li>Soleus/joint → <a href="#s-e6">Step: Joint mobility</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e6" data-id="e6" data-v="eval" data-tme="5" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Joint mobility</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Find hypomobile joints and the glide that treats them.</p>
+<p class="meta2"><span class="pos">Supine / side-lying</span> · ≈<span class="tm">5</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="do"><h4>Do</h4><ul><li>Open pack talocrural ≈10° PF<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Talar posterior glide (↑DF), anterior glide (↑PF)<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Subtalar medial (↑inversion) / lateral (↑eversion) glide; midfoot TN and CC axes<sup class="cite"><a href="#ref-1">1</a></sup></li><li>1st MTP plantar glide with traction (↑extension); Gr I–II high, III–IV moderate/low irritability<sup class="cite"><a href="#ref-1">1</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Glide:</b> “Relax your foot; tell me if this is your pain.”</p></div>
+<div class="miss"><b>Commonly missed</b> Mobilizing DF without checking the talus first.</div>
+<div class="decide"><b>Decide</b><ul><li>Talus hypomobile → <a href="#tx-df">Treatment: Insufficient dorsiflexion syndrome</a></li><li>1st MTP stiff → <a href="#tx-pf">Treatment: Plantar fasciitis (heel pain)</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e7" data-id="e7" data-v="eval" data-tme="6" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Muscle and tendon tests</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Find contractile lesions and rule out rupture.</p>
+<p class="meta2"><span class="pos">Prone / standing</span> · ≈<span class="tm">6</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="focus" data-p="achilles"><b>For this presentation</b> Thompson first; if positive, refer.<sup class="cite"><a href="#ref-4">4</a></sup></div>
+<div class="do"><h4>Do</h4><ul><li>Static tests in ≈10° PF: tib anterior, fibularis longus, tib posterior<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-9">9</a></sup></li><li>MMT at end range: tib posterior<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Heel-rise grading: 25+ = 5<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Thompson (prone, squeeze calf): no PF = rupture<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Glute max/med<sup class="cite"><a href="#ref-1">1</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Heel raise:</b> “Rise up on your toes on this leg as many times as you can.”</p></div>
+<div class="miss"><b>Commonly missed</b> Grading plantarflexors with a manual test instead of heel raises.</div>
+<div class="stopbox"><b>Stop and refer</b> Positive Thompson → refer back to MD.<sup class="cite"><a href="#ref-4">4</a></sup> <a href="#stop">All stop-and-refer lines</a></div>
+<div class="decide"><b>Decide</b><ul><li>Thompson positive → <a href="#stop">Stop and refer</a></li><li>Tib post painful/weak → <a href="#tx-ptt">Treatment: Posterior tibialis tendinopathy</a></li><li>Low heel-rise count → <a href="#tx-ach">Treatment: Achilles tendinopathy</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e8" data-id="e8" data-v="eval" data-tme="5" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Ligament and trauma tests</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Rule out fracture and find which ligament is injured.</p>
+<p class="meta2"><span class="pos">Supine / seated</span> · ≈<span class="tm">5</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="focus" data-p="sprain"><b>For this presentation</b> Ottawa first, then squeeze/Kleiger for high sprain, then anterior drawer and talar tilt.<sup class="cite"><a href="#ref-1">1</a></sup></div>
+<div class="do"><h4>Do</h4><ul><li>Ottawa ankle/foot rules: distal 6 cm tibia/fibula, base of 5th, navicular<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Squeeze test, Kleiger (DF + eversion) for syndesmosis/deltoid<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Anterior drawer (slight PF) for ATFL; medial talar tilt for deltoid; lateral talar tilt<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></li><li>Figure-8 swelling measure<sup class="cite"><a href="#ref-2">2</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Drawer:</b> “Relax your foot; I'll draw the heel forward.”</p></div>
+<div class="miss"><b>Commonly missed</b> Missing a high ankle sprain, which takes longer.</div>
+<div class="stopbox"><b>Stop and refer</b> Ottawa positive → X-ray.<sup class="cite"><a href="#ref-1">1</a></sup> <a href="#stop">All stop-and-refer lines</a></div>
+<div class="decide"><b>Decide</b><ul><li>Ottawa positive → <a href="#stop">Stop and refer</a></li><li>ATFL laxity → <a href="#tx-sprain">Treatment: Lateral ankle sprain (stability / movement coordination)</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-e9" data-id="e9" data-v="eval" data-tme="5" data-tmf="" data-s>
+<header class="sh"><span class="num">00</span><h3>Special tests, palpation and nerves</h3><span class="vtag">INITIAL EVAL</span></header>
+<p class="why">Confirm heel, forefoot and neural sources.</p>
+<p class="meta2"><span class="pos">Supine / standing</span> · ≈<span class="tm">5</span> min <span class="lab">general</span></p>
+<div class="dimnote">Not core for this presentation <button class="showany" type="button">Show anyway</button></div>
+<div class="focus" data-p="heel"><b>For this presentation</b> Windlass and palpation of the plantar medial calcaneus; Tinel at the tarsal tunnel.<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-3">3</a></sup></div>
+<div class="do"><h4>Do</h4><ul><li>Windlass (flex big toe: pain, arch rise)<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Morton's squeeze; tarsal tunnel DF/eversion + Tinel<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Palpate plantar fascia, tib post/ant, tarsal tunnel, sinus tarsi, MTPs, Achilles<sup class="cite"><a href="#ref-1">1</a></sup></li><li>SLR biases: sural DF+inv, tibial DF+ev, fibular PF+inv<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Navicular drop / FPI<sup class="cite"><a href="#ref-5">5</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Windlass:</b> “I'll bend your big toe up; tell me if your heel hurts.”</p></div>
+<div class="miss"><b>Commonly missed</b> Not testing the tibial nerve in heel pain.</div>
+<div class="decide"><b>Decide</b><ul><li>Windlass + heel tenderness → <a href="#tx-pf">Treatment: Plantar fasciitis (heel pain)</a></li><li>Neural → <a href="#tx-pf">Treatment: Plantar fasciitis (heel pain)</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-f1" data-id="f1" data-v="fu" data-tme="" data-tmf="5" data-s>
+<header class="sh"><span class="num">00</span><h3>Check in</h3><span class="vtag">FOLLOW-UP</span></header>
+<p class="why">Find what changed and whether the plan still fits.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">5</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>Symptoms and function vs last visit<sup class="cite"><a href="#ref-8">8</a></sup></li><li>HEP done? Soreness rules respected? <span class="lab">general</span></li><li>New red flags or referral signs <span class="lab">general</span></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Change:</b> “What's different since last time, and how did you feel the day after?”</p></div>
+<div class="decide stages"><b>By visit <span class="lab">general</span></b><ul><li><b>Visits 2–3:</b> Re-test the key sign; confirm the HEP and load changes are happening.</li><li><b>Visits 4–6:</b> Progress one phase/rung when pain and swelling allow; sprains follow the phase timelines.</li><li><b>Re-eval point:</b> Re-measure everything from the eval.</li><li><b>Not improving:</b> Re-screen red flags and referral sources, re-classify, consider referral.</li></ul></div>
+<div class="miss"><b>Commonly missed</b> Progressing when soreness lasted into the next day.</div>
+<div class="decide"><b>Decide</b><ul><li>New red flags → <a href="#stop">Stop and refer</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-f2" data-id="f2" data-v="fu" data-tme="" data-tmf="6" data-s>
+<header class="sh"><span class="num">00</span><h3>Re-test key signs</h3><span class="vtag">FOLLOW-UP</span></header>
+<p class="why">Re-measure the sign that defined the pattern.</p>
+<p class="meta2"><span class="pos">Varies</span> · ≈<span class="tm">6</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>Lunge test / DF ROM<sup class="cite"><a href="#ref-7">7</a></sup></li><li>Heel-rise count<sup class="cite"><a href="#ref-1">1</a></sup></li><li>SLS / Y-balance<sup class="cite"><a href="#ref-2">2</a></sup></li></ul></div>
+<div class="miss"><b>Commonly missed</b> Re-testing in a different position than the eval.</div>
+<div class="decide"><b>Decide</b><ul><li>Better → <a href="#s-f3">Step: Decide</a></li><li>Worse → <a href="#stop">Stop and refer</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-f3" data-id="f3" data-v="fu" data-tme="" data-tmf="2" data-s>
+<header class="sh"><span class="num">00</span><h3>Decide</h3><span class="vtag">FOLLOW-UP</span></header>
+<p class="why">Progress, hold, change or refer.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">2</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>Better → one ladder rung <span class="lab">inference</span></li><li>Same → check dose and technique <span class="lab">general</span></li><li>Worse → re-screen, refer <span class="lab">general</span></li></ul></div>
+<div class="miss"><b>Commonly missed</b> Changing several variables at once.</div>
+<div class="decide"><b>Decide</b><ul><li>Progress → <a href="#ladders">Progression ladders</a></li><li>Re-classify → <a href="#classify">Classify and treat</a></li><li>Refer → <a href="#stop">Stop and refer</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-b1" data-id="b1" data-v="both" data-tme="8" data-tmf="25" data-s>
+<header class="sh"><span class="num">00</span><h3>Classify and treat</h3><span class="vtag">BOTH VISITS</span></header>
+<p class="why">Match findings to a pattern and give its treatment.</p>
+<p class="meta2"><span class="pos">Varies</span> · ≈<span class="tm">8</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>What movement causes the pain, and can you change it?<sup class="cite"><a href="#ref-6">6</a></sup></li><li>EdUReP for tendons<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Shoes and orthotics to match foot type<sup class="cite"><a href="#ref-10">10</a></sup></li></ul></div>
+<div class="miss"><b>Commonly missed</b> Treating the painful tissue without changing the movement or load that irritates it.</div>
+<div class="decide"><b>Decide</b><ul><li>Not sure which fits → <a href="#classify">Classify and treat</a></li><li>Handout → <a href="#hep">Home program handouts</a></li></ul></div>
+<div class="pick"><h4>Pick the pattern</h4><div class="chips"><button class="pchip" data-pat="sprain" aria-pressed="false">Lateral ankle sprain (stability / movement coordination)</button><button class="pchip" data-pat="pf" aria-pressed="false">Plantar fasciitis (heel pain)</button><button class="pchip" data-pat="ach" aria-pressed="false">Achilles tendinopathy</button><button class="pchip" data-pat="ptt" aria-pressed="false">Posterior tibialis tendinopathy</button><button class="pchip" data-pat="pron" aria-pressed="false">Pronation syndrome</button><button class="pchip" data-pat="sup" aria-pressed="false">Supination syndrome</button><button class="pchip" data-pat="df" aria-pressed="false">Insufficient dorsiflexion syndrome</button></div><p class="likelynote">Outlined = likely for this presentation <span class="lab">inference</span></p><div class="ppanel" id="pp-sprain" hidden><h5>Lateral ankle sprain (stability / movement coordination)</h5><ul><li>Phase 1 (days 1–10): ankle alphabet/AROM, band isometrics → isotonics, WBAT in semirigid/lace-up brace<sup class="cite"><a href="#ref-11">11</a></sup></li><li>Phase 2 (wk 2–6): SLS eyes open → closed → foam, single-leg heel and toe raises, wobble board, hip strength<sup class="cite"><a href="#ref-11">11</a></sup></li><li>Phase 3 (wk 6–12+): SEBT/Y-balance drills, figure-8 running, hops, agility<sup class="cite"><a href="#ref-11">11</a></sup></li><li>DF: talar posterior glide, DF MWM; inversion MWM; edema management; fig-8 taping<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Brace 4–6 wk and for sport up to 12 months; avoid rigid immobilization &gt;10 days<sup class="cite"><a href="#ref-11">11</a>,<a href="#ref-12">12</a></sup></li></ul>
+<p><b>Tell them:</b> Balance training cuts the chance of re-spraining; wear the brace for sport for up to a year.<sup class="cite"><a href="#ref-11">11</a></sup></p><p class="lad"><b>Ladder:</b> AROM + isometrics in brace → <b>SLS, heel raises, wobble board</b> → Y-balance, hops, agility <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-sprain">Full card</a> · <a href="#hep-sprain">Patient handout</a></p></div><div class="ppanel" id="pp-pf" hidden><h5>Plantar fasciitis (heel pain)</h5><ul><li>1st MTP mobilization + home self-mob<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Improve ankle DF: talar posterior glide, DF MWM supine/standing on step/½ kneeling<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Gastroc/soleus stretching and STM<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Tibial nerve gliders (SLR with tibial bias)<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Arch or low-Dye taping; intrinsic activation (toe yoga); shoe/orthotic check<sup class="cite"><a href="#ref-3">3</a></sup></li></ul>
+<p><b>Tell them:</b> Stretch the calf, support the arch, and wear supportive shoes; first-step pain usually eases as this works.<sup class="cite"><a href="#ref-3">3</a></sup> <span class="lab">inference</span></p><p class="lad"><b>Ladder:</b> Taping + calf/DF mobility → <b>Intrinsic strengthening (toe yoga)</b> → Full WB activity in good shoes <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-pf">Full card</a> · <a href="#hep-pf">Patient handout</a></p></div><div class="ppanel" id="pp-ach" hidden><h5>Achilles tendinopathy</h5><ul><li>Heavy-load slow-speed strengthening (standing and seated with weights)<sup class="cite"><a href="#ref-4">4</a></sup></li><li>Education: avoid sustained plantarflexion sitting and sleeping<sup class="cite"><a href="#ref-4">4</a></sup></li><li>Unload with tape and ½-inch heel lift<sup class="cite"><a href="#ref-4">4</a>,<a href="#ref-10">10</a></sup></li><li>Gastroc STM/stretching; talocrural dorsal glide; DF MWM<sup class="cite"><a href="#ref-4">4</a></sup></li></ul>
+<p><b>Tell them:</b> Tendons get stronger with slow heavy loading; a heel lift takes some strain off early.<sup class="cite"><a href="#ref-4">4</a>,<a href="#ref-10">10</a></sup></p><p class="lad"><b>Ladder:</b> Heel lift + isometrics <span class="lab">inference</span> → <b>Heavy slow resistance seated/standing</b> → Plyometric return <span class="lab">inference</span> <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-ach">Full card</a> · <a href="#hep-ach">Patient handout</a></p></div><div class="ppanel" id="pp-ptt" hidden><h5>Posterior tibialis tendinopathy</h5><ul><li>Foot doming, toe yoga, windshield wipers, heel raises<sup class="cite"><a href="#ref-4">4</a></sup></li><li>Caution with stretching tib post<sup class="cite"><a href="#ref-4">4</a></sup></li><li>STM; standing DF MWM; tibial nerve gliders<sup class="cite"><a href="#ref-4">4</a></sup></li><li>Low-Dye tape or orthotics; retrain pronation; glute activation<sup class="cite"><a href="#ref-4">4</a></sup></li></ul>
+<p><b>Tell them:</b> Strengthen the arch muscles and support the arch while it heals.<sup class="cite"><a href="#ref-4">4</a></sup></p><p class="lad"><b>Ladder:</b> Doming, toe yoga → <b>Windshield wipers, heel raises</b> → Single-leg heel raises, function <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-ptt">Full card</a> · <a href="#hep-ptt">Patient handout</a></p></div><div class="ppanel" id="pp-pron" hidden><h5>Pronation syndrome</h5><ul><li>Cue: raise the arch, shift weight slightly lateral, contract hip lateral rotators<sup class="cite"><a href="#ref-5">5</a></sup></li><li>Intrinsic foot strengthening<sup class="cite"><a href="#ref-5">5</a></sup></li><li>Arch tape; orthoses; shoes with firm heel counter, straight last, bending only at MT heads<sup class="cite"><a href="#ref-5">5</a>,<a href="#ref-10">10</a></sup></li></ul>
+<p><b>Tell them:</b> Small changes in how you stand and step can take the strain off.<sup class="cite"><a href="#ref-5">5</a></sup></p><p class="lad"><b>Ladder:</b> Short foot, cued stance → <b>Cued step-down/knee bend</b> → Gait and sport with corrections <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-pron">Full card</a> · <a href="#hep-pron">Patient handout</a></p></div><div class="ppanel" id="pp-sup" hidden><h5>Supination syndrome</h5><ul><li>Cushioned full-contact orthotics<sup class="cite"><a href="#ref-6">6</a></sup></li><li>Shoes: curved/semi-curved last, cushioning, arch support with soft material<sup class="cite"><a href="#ref-10">10</a></sup></li><li>Gait retraining to allow early pronation <span class="lab">inference</span></li></ul>
+<p><b>Tell them:</b> Your foot needs cushioning and full contact to absorb shock.<sup class="cite"><a href="#ref-6">6</a></sup></p><p class="lad"><b>Ladder:</b> Cushioned orthotic/shoe → <b>Gait cues</b> → Running/sport tolerance <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-sup">Full card</a> · <a href="#hep-sup">Patient handout</a></p></div><div class="ppanel" id="pp-df" hidden><h5>Insufficient dorsiflexion syndrome</h5><ul><li>Talar posterior glide; DF MWM<sup class="cite"><a href="#ref-3">3</a>,<a href="#ref-6">6</a></sup></li><li>Calf stretching (foot straight, arch supported)<sup class="cite"><a href="#ref-9">9</a></sup></li><li>Heel lift or higher-drop shoe to accommodate<sup class="cite"><a href="#ref-6">6</a>,<a href="#ref-10">10</a></sup></li></ul>
+<p><b>Tell them:</b> Walking needs about 10° of ankle bend, stairs 30° and squats 35–40°.<sup class="cite"><a href="#ref-6">6</a></sup></p><p class="lad"><b>Ladder:</b> Accommodate (heel lift) → <b>Mobilization + stretching</b> → Squat, stairs, running <span class="lab">inference</span></p>
+<p class="plinks"><a href="#classify">Findings that fit</a> · <a href="#tx-df">Full card</a> · <a href="#hep-df">Patient handout</a></p></div></div>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">7 treatment cards</span><span class="chev">›</span></summary><div class="detin"><div class="txgrid"><div class="txcard" id="tx-sprain" data-s><h5>Lateral ankle sprain (stability / movement coordination)</h5><p class="small"><b>Fits:</b> Inversion injury; lateral swelling, ATFL tenderness; later DF loss and poor balance<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></p><ul><li>Phase 1 (days 1–10): ankle alphabet/AROM, band isometrics → isotonics, WBAT in semirigid/lace-up brace<sup class="cite"><a href="#ref-11">11</a></sup></li><li>Phase 2 (wk 2–6): SLS eyes open → closed → foam, single-leg heel and toe raises, wobble board, hip strength<sup class="cite"><a href="#ref-11">11</a></sup></li><li>Phase 3 (wk 6–12+): SEBT/Y-balance drills, figure-8 running, hops, agility<sup class="cite"><a href="#ref-11">11</a></sup></li><li>DF: talar posterior glide, DF MWM; inversion MWM; edema management; fig-8 taping<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Brace 4–6 wk and for sport up to 12 months; avoid rigid immobilization &gt;10 days<sup class="cite"><a href="#ref-11">11</a>,<a href="#ref-12">12</a></sup></li></ul><p class="small"><b>Tell them:</b> Balance training cuts the chance of re-spraining; wear the brace for sport for up to a year.<sup class="cite"><a href="#ref-11">11</a></sup></p><p class="small"><a href="#hep-sprain">Patient handout</a></p></div><div class="txcard" id="tx-pf" data-s><h5>Plantar fasciitis (heel pain)</h5><p class="small"><b>Fits:</b> Plantar medial heel pain; tender at plantar medial calcaneus<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-3">3</a></sup></p><ul><li>1st MTP mobilization + home self-mob<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Improve ankle DF: talar posterior glide, DF MWM supine/standing on step/½ kneeling<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Gastroc/soleus stretching and STM<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Tibial nerve gliders (SLR with tibial bias)<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Arch or low-Dye taping; intrinsic activation (toe yoga); shoe/orthotic check<sup class="cite"><a href="#ref-3">3</a></sup></li></ul><p class="small"><b>Tell them:</b> Stretch the calf, support the arch, and wear supportive shoes; first-step pain usually eases as this works.<sup class="cite"><a href="#ref-3">3</a></sup> <span class="lab">inference</span></p><p class="small"><a href="#hep-pf">Patient handout</a></p></div><div class="txcard" id="tx-ach" data-s><h5>Achilles tendinopathy</h5><p class="small"><b>Fits:</b> Achilles pain; midportion vs insertional vs proximal calf<sup class="cite"><a href="#ref-4">4</a></sup></p><ul><li>Heavy-load slow-speed strengthening (standing and seated with weights)<sup class="cite"><a href="#ref-4">4</a></sup></li><li>Education: avoid sustained plantarflexion sitting and sleeping<sup class="cite"><a href="#ref-4">4</a></sup></li><li>Unload with tape and ½-inch heel lift<sup class="cite"><a href="#ref-4">4</a>,<a href="#ref-10">10</a></sup></li><li>Gastroc STM/stretching; talocrural dorsal glide; DF MWM<sup class="cite"><a href="#ref-4">4</a></sup></li></ul><p class="small"><b>Tell them:</b> Tendons get stronger with slow heavy loading; a heel lift takes some strain off early.<sup class="cite"><a href="#ref-4">4</a>,<a href="#ref-10">10</a></sup></p><p class="small"><a href="#hep-ach">Patient handout</a></p></div><div class="txcard" id="tx-ptt" data-s><h5>Posterior tibialis tendinopathy</h5><p class="small"><b>Fits:</b> Medial ankle/arch pain; often excessive pronation<sup class="cite"><a href="#ref-4">4</a></sup></p><ul><li>Foot doming, toe yoga, windshield wipers, heel raises<sup class="cite"><a href="#ref-4">4</a></sup></li><li>Caution with stretching tib post<sup class="cite"><a href="#ref-4">4</a></sup></li><li>STM; standing DF MWM; tibial nerve gliders<sup class="cite"><a href="#ref-4">4</a></sup></li><li>Low-Dye tape or orthotics; retrain pronation; glute activation<sup class="cite"><a href="#ref-4">4</a></sup></li></ul><p class="small"><b>Tell them:</b> Strengthen the arch muscles and support the arch while it heals.<sup class="cite"><a href="#ref-4">4</a></sup></p><p class="small"><a href="#hep-ptt">Patient handout</a></p></div><div class="txcard" id="tx-pron" data-s><h5>Pronation syndrome</h5><p class="small"><b>Fits:</b> Excessive calcaneal eversion, arch flattening, medial weight transfer, knee/hip MR; flexible foot<sup class="cite"><a href="#ref-5">5</a>,<a href="#ref-7">7</a></sup></p><ul><li>Cue: raise the arch, shift weight slightly lateral, contract hip lateral rotators<sup class="cite"><a href="#ref-5">5</a></sup></li><li>Intrinsic foot strengthening<sup class="cite"><a href="#ref-5">5</a></sup></li><li>Arch tape; orthoses; shoes with firm heel counter, straight last, bending only at MT heads<sup class="cite"><a href="#ref-5">5</a>,<a href="#ref-10">10</a></sup></li></ul><p class="small"><b>Tell them:</b> Small changes in how you stand and step can take the strain off.<sup class="cite"><a href="#ref-5">5</a></sup></p><p class="small"><a href="#hep-pron">Patient handout</a></p></div><div class="txcard" id="tx-sup" data-s><h5>Supination syndrome</h5><p class="small"><b>Fits:</b> Calcaneal inversion IC→MS, absent early pronation, lateral weight, rigid foot, poor shock absorption; may cause knee varus<sup class="cite"><a href="#ref-6">6</a></sup></p><ul><li>Cushioned full-contact orthotics<sup class="cite"><a href="#ref-6">6</a></sup></li><li>Shoes: curved/semi-curved last, cushioning, arch support with soft material<sup class="cite"><a href="#ref-10">10</a></sup></li><li>Gait retraining to allow early pronation <span class="lab">inference</span></li></ul><p class="small"><b>Tell them:</b> Your foot needs cushioning and full contact to absorb shock.<sup class="cite"><a href="#ref-6">6</a></sup></p><p class="small"><a href="#hep-sup">Patient handout</a></p></div><div class="txcard" id="tx-df" data-s><h5>Insufficient dorsiflexion syndrome</h5><p class="small"><b>Fits:</b> Limited DF; early heel rise, shallow squat; plantar fascia, Achilles, MT head or tib anterior pain<sup class="cite"><a href="#ref-6">6</a></sup></p><ul><li>Talar posterior glide; DF MWM<sup class="cite"><a href="#ref-3">3</a>,<a href="#ref-6">6</a></sup></li><li>Calf stretching (foot straight, arch supported)<sup class="cite"><a href="#ref-9">9</a></sup></li><li>Heel lift or higher-drop shoe to accommodate<sup class="cite"><a href="#ref-6">6</a>,<a href="#ref-10">10</a></sup></li></ul><p class="small"><b>Tell them:</b> Walking needs about 10° of ankle bend, stairs 30° and squats 35–40°.<sup class="cite"><a href="#ref-6">6</a></sup></p><p class="small"><a href="#hep-df">Patient handout</a></p></div></div><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article>
+<article class="step" id="s-b2" data-id="b2" data-v="both" data-tme="4" data-tmf="5" data-s>
+<header class="sh"><span class="num">00</span><h3>Re-test and educate</h3><span class="vtag">BOTH VISITS</span></header>
+<p class="why">Show change in-session and set expectations.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">4</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>Re-test the lunge or painful task<sup class="cite"><a href="#ref-7">7</a></sup></li><li>Shoe wear assessment<sup class="cite"><a href="#ref-5">5</a></sup></li><li>Sprain: balance training lowers reinjury<sup class="cite"><a href="#ref-11">11</a></sup></li></ul></div>
+<div class="say"><h4>Say <span class="lab">example</span></h4><p><b>Soreness:</b> “Some soreness is OK if it's gone by the next day.” <span class="lab">example</span></p></div>
+<div class="miss"><b>Commonly missed</b> Sending them home without the change to their aggravating task.</div>
+<div class="decide"><b>Decide</b><ul><li>Handout → <a href="#hep">Home program handouts</a></li></ul></div>
+<nav class="pn"></nav></article>
+<article class="step" id="s-b3" data-id="b3" data-v="both" data-tme="3" data-tmf="3" data-s>
+<header class="sh"><span class="num">00</span><h3>Document</h3><span class="vtag">BOTH VISITS</span></header>
+<p class="why">Record findings and goals in measurable terms.</p>
+<p class="meta2"><span class="pos">Seated</span> · ≈<span class="tm">3</span> min <span class="lab">general</span></p>
+<div class="do"><h4>Do</h4><ul><li>ROM in STJN, knee extended vs flexed<sup class="cite"><a href="#ref-9">9</a></sup></li><li>Ligament tests with side and laxity<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Pattern, plan, goals <span class="lab">general</span></li></ul></div>
+<div class="miss"><b>Commonly missed</b> Writing a test as “+” without side, position or what it reproduced.</div>
+<div class="decide"><b>Decide</b><ul><li>Note skeleton → <a href="#note">Note skeleton</a></li><li>Phrase bank → <a href="#phrases">Note phrase bank</a></li></ul></div>
+<details class="det"><summary><span class="dl">Full detail</span><span class="dc">1 table</span><span class="chev">›</span></summary><div class="detin"><div class="tbl-wrap"><table><thead><tr><th>Goal</th><th>Template</th><th>Example</th></tr></thead><tbody><tr><td>DF</td><td data-label="Template">Lunge ___ cm / ___°</td><td data-label="Example">Knee to wall from 10 cm <span class="lab">example</span></td></tr><tr><td>Strength</td><td data-label="Template">Single-leg heel raises ___</td><td data-label="Example">25 reps <span class="lab">example</span></td></tr><tr><td>Balance</td><td data-label="Template">SLS eyes closed ___ s</td><td data-label="Example">30 s on foam <span class="lab">example</span></td></tr></tbody></table></div><p class="cap">Goal templates. <span class="lab">general</span></p><p class="hdwrap"><button class="hidedet" type="button">Hide detail ↑</button></p></div></details>
+<nav class="pn"></nav></article></div></div></section>
+<section id="classify" class="sec"><h2>Classify and treat</h2><p class="lede2">Ask what movement causes the pain and whether you can change it; then match the tissue.<sup class="cite"><a href="#ref-5">5</a>,<a href="#ref-6">6</a></sup></p>
+<div class="tbl-wrap"><table><thead><tr><th>Pattern</th><th>Key findings</th><th>Matched treatment</th></tr></thead><tbody><tr data-s><td><a href="#tx-sprain">Lateral ankle sprain (stability / movement coordination)</a></td><td data-label="Key findings">Inversion injury; lateral swelling, ATFL tenderness; later DF loss and poor balance<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup><br><b>Confirm:</b> Ottawa negative; anterior drawer (ATFL), talar tilt; figure-8 swelling; SLS and Y-balance deficits<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></td><td data-label="Matched treatment"><ul><li>Phase 1 (days 1–10): ankle alphabet/AROM, band isometrics → isotonics, WBAT in semirigid/lace-up brace<sup class="cite"><a href="#ref-11">11</a></sup></li><li>Phase 2 (wk 2–6): SLS eyes open → closed → foam, single-leg heel and toe raises, wobble board, hip strength<sup class="cite"><a href="#ref-11">11</a></sup></li><li>Phase 3 (wk 6–12+): SEBT/Y-balance drills, figure-8 running, hops, agility<sup class="cite"><a href="#ref-11">11</a></sup></li><li>DF: talar posterior glide, DF MWM; inversion MWM; edema management; fig-8 taping<sup class="cite"><a href="#ref-2">2</a></sup></li><li>Brace 4–6 wk and for sport up to 12 months; avoid rigid immobilization &gt;10 days<sup class="cite"><a href="#ref-11">11</a>,<a href="#ref-12">12</a></sup></li></ul><a href="#tx-sprain">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-pf">Plantar fasciitis (heel pain)</a></td><td data-label="Key findings">Plantar medial heel pain; tender at plantar medial calcaneus<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-3">3</a></sup><br><b>Confirm:</b> Windlass test; check DF, 1st MTP extension, tibial nerve SLR; rule out calcaneal stress fracture and tarsal tunnel (Tinel)<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-3">3</a></sup></td><td data-label="Matched treatment"><ul><li>1st MTP mobilization + home self-mob<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Improve ankle DF: talar posterior glide, DF MWM supine/standing on step/½ kneeling<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Gastroc/soleus stretching and STM<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Tibial nerve gliders (SLR with tibial bias)<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Arch or low-Dye taping; intrinsic activation (toe yoga); shoe/orthotic check<sup class="cite"><a href="#ref-3">3</a></sup></li></ul><a href="#tx-pf">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-ach">Achilles tendinopathy</a></td><td data-label="Key findings">Achilles pain; midportion vs insertional vs proximal calf<sup class="cite"><a href="#ref-4">4</a></sup><br><b>Confirm:</b> Tender on palpation; reduced heel-rise capacity; Thompson negative<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-4">4</a></sup></td><td data-label="Matched treatment"><ul><li>Heavy-load slow-speed strengthening (standing and seated with weights)<sup class="cite"><a href="#ref-4">4</a></sup></li><li>Education: avoid sustained plantarflexion sitting and sleeping<sup class="cite"><a href="#ref-4">4</a></sup></li><li>Unload with tape and ½-inch heel lift<sup class="cite"><a href="#ref-4">4</a>,<a href="#ref-10">10</a></sup></li><li>Gastroc STM/stretching; talocrural dorsal glide; DF MWM<sup class="cite"><a href="#ref-4">4</a></sup></li></ul><a href="#tx-ach">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-ptt">Posterior tibialis tendinopathy</a></td><td data-label="Key findings">Medial ankle/arch pain; often excessive pronation<sup class="cite"><a href="#ref-4">4</a></sup><br><b>Confirm:</b> Painful/weak tib post static test or MMT; heel-rise grading; palpation<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-4">4</a></sup></td><td data-label="Matched treatment"><ul><li>Foot doming, toe yoga, windshield wipers, heel raises<sup class="cite"><a href="#ref-4">4</a></sup></li><li>Caution with stretching tib post<sup class="cite"><a href="#ref-4">4</a></sup></li><li>STM; standing DF MWM; tibial nerve gliders<sup class="cite"><a href="#ref-4">4</a></sup></li><li>Low-Dye tape or orthotics; retrain pronation; glute activation<sup class="cite"><a href="#ref-4">4</a></sup></li></ul><a href="#tx-ptt">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-pron">Pronation syndrome</a></td><td data-label="Key findings">Excessive calcaneal eversion, arch flattening, medial weight transfer, knee/hip MR; flexible foot<sup class="cite"><a href="#ref-5">5</a>,<a href="#ref-7">7</a></sup><br><b>Confirm:</b> Navicular drop, Foot Posture Index (+6 to +12 pronated); step-down/knee bend reproduces pain and correction reduces it<sup class="cite"><a href="#ref-5">5</a></sup></td><td data-label="Matched treatment"><ul><li>Cue: raise the arch, shift weight slightly lateral, contract hip lateral rotators<sup class="cite"><a href="#ref-5">5</a></sup></li><li>Intrinsic foot strengthening<sup class="cite"><a href="#ref-5">5</a></sup></li><li>Arch tape; orthoses; shoes with firm heel counter, straight last, bending only at MT heads<sup class="cite"><a href="#ref-5">5</a>,<a href="#ref-10">10</a></sup></li></ul><a href="#tx-pron">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-sup">Supination syndrome</a></td><td data-label="Key findings">Calcaneal inversion IC→MS, absent early pronation, lateral weight, rigid foot, poor shock absorption; may cause knee varus<sup class="cite"><a href="#ref-6">6</a></sup><br><b>Confirm:</b> Structural: calcaneal varus, forefoot valgus, plantarflexed 1st ray, femoral retroversion, lateral tibial torsion; screen CMT<sup class="cite"><a href="#ref-6">6</a></sup></td><td data-label="Matched treatment"><ul><li>Cushioned full-contact orthotics<sup class="cite"><a href="#ref-6">6</a></sup></li><li>Shoes: curved/semi-curved last, cushioning, arch support with soft material<sup class="cite"><a href="#ref-10">10</a></sup></li><li>Gait retraining to allow early pronation <span class="lab">inference</span></li></ul><a href="#tx-sup">Full treatment card</a></td></tr><tr data-s><td><a href="#tx-df">Insufficient dorsiflexion syndrome</a></td><td data-label="Key findings">Limited DF; early heel rise, shallow squat; plantar fascia, Achilles, MT head or tib anterior pain<sup class="cite"><a href="#ref-6">6</a></sup><br><b>Confirm:</b> Lunge test (knee to wall from 10 cm, goal ≈40°); prone DF knee straight vs bent<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-7">7</a></sup></td><td data-label="Matched treatment"><ul><li>Talar posterior glide; DF MWM<sup class="cite"><a href="#ref-3">3</a>,<a href="#ref-6">6</a></sup></li><li>Calf stretching (foot straight, arch supported)<sup class="cite"><a href="#ref-9">9</a></sup></li><li>Heel lift or higher-drop shoe to accommodate<sup class="cite"><a href="#ref-6">6</a>,<a href="#ref-10">10</a></sup></li></ul><a href="#tx-df">Full treatment card</a></td></tr></tbody></table></div></section><section id="stop" class="sec"><h2>Stop and refer</h2><div class="stopgrid"><div class="stopcard bad" data-s><h4>Refer now</h4><ul><li>Ottawa ankle/foot rules positive → X-ray<sup class="cite"><a href="#ref-1">1</a></sup></li><li>Positive Thompson (Achilles rupture) → back to MD<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-4">4</a></sup></li><li>Absent pulses <span class="lab">inference</span><sup class="cite"><a href="#ref-1">1</a></sup></li></ul></div><div class="stopcard bad" data-s><h4>Differentials</h4><ul><li>Calcaneal stress fracture (heel); tarsal tunnel (Tinel)<sup class="cite"><a href="#ref-3">3</a></sup></li><li>Charcot-Marie-Tooth: progressive cavovarus, distal weakness<sup class="cite"><a href="#ref-6">6</a></sup></li></ul></div><div class="stopcard gap" data-s><h4>Precautions</h4><ul><li>Avoid rigid immobilization &gt;10 days after sprain<sup class="cite"><a href="#ref-11">11</a></sup></li><li>Caution stretching tib post<sup class="cite"><a href="#ref-4">4</a></sup></li><li>Modalities (laser, e-stim, ultrasound) not supported for acute sprain<sup class="cite"><a href="#ref-11">11</a></sup></li></ul></div></div></section><section id="reeval" class="sec"><h2>Re-eval & discharge</h2><p class="lede2">When to re-measure and how to close the episode. <span class="lab">general</span></p><div class="mini"><article class="mstep" data-s><header><span class="num">R1</span><h4>When to re-evaluate</h4></header><ul><li>At the clinic/payer interval, or with a plateau, flare or new symptoms <span class='lab'>general</span></li></ul></article><article class="mstep" data-s><header><span class="num">R2</span><h4>Re-measure everything from the eval</h4></header><ul><li>Lunge, ROM, heel raises, ligament tests, SLS/Y-balance, PSFS/FFI/VISA-A <span class='lab'>general</span></li></ul></article><article class="mstep" data-s><header><span class="num">R3</span><h4>Decide</h4></header><ul><li>Continue · change · refer · discharge <span class='lab'>general</span></li></ul></article><article class="mstep" data-s><header><span class="num">R4</span><h4>Discharge</h4></header><ul><li>Goals met, independent HEP, flare plan <span class='lab'>general</span></li></ul><p class='ex'>“Lunge symmetric, 25 heel raises, Y-balance within 4 cm; RTS per PAASS. D/C.” <span class='lab'>example</span></p></article></div></section><section id="work" class="sec"><h2>Work injury</h2><p class="lede2">For occupational and workers' comp visits. Follow clinic and state rules. <span class="lab">general</span></p><div class="mini"><article class="mstep" data-s><header><span class="num">W1</span><h4>Job intake</h4></header><ul><li>Standing/walking time, uneven ground, ladders, footwear required <span class='lab'>general</span></li></ul></article><article class="mstep" data-s><header><span class="num">W2</span><h4>Test the job as tasks</h4></header><ul><li>Timed standing, walking distance, stairs, uneven surfaces <span class='lab'>general</span></li></ul></article><article class="mstep" data-s><header><span class="num">W3</span><h4>Restrictions</h4></header><ul><li>e.g., seated work 50%, supportive footwear <span class='lab'>example</span></li></ul></article><article class="mstep" data-s><header><span class="num">W4</span><h4>Return-to-work stages</h4></header><ul><li>Modified duty → graded hours/tasks → full duty, tied to re-tests <span class='lab'>general</span></li></ul></article><article class="mstep" data-s><header><span class="num">W5</span><h4>Documentation</h4></header><ul><li>Objective task changes, status, restrictions, next re-check <span class='lab'>general</span></li></ul></article></div></section><section id="note" class="sec"><h2>Note skeleton <span class="lab">general</span></h2>
+<div class="notebox" data-v="eval"><pre id="note-eval">S: ___ y/o reports ___ (location) x ___. MOI ___. Irritability ___. PSFS/FFI/VISA-A ___. Shoes ___. Goal ___.
+O: Posture: arch ___, rearfoot ___, too many toes ___, tibial varum ___. Lunge ___. Gait ___. Pulses ___. ROM: DF ___ PF ___ inv ___ ev ___ 1st MTP ___; DF knee ext/flex ___/___. Joint mobility ___. Static ___. Heel raises ___. Thompson ___. Ottawa ___. Ligament ___. Windlass ___. Palpation ___. Neural ___.
+A: Findings consistent with ___.
+P: ___. HEP ___. Goals ___.</pre><button class="copy" data-copy="#note-eval" type="button">Copy</button></div>
+<div class="notebox" data-v="fu"><pre id="note-fu">S: Pt reports ___ since last visit. HEP ___. Soreness after last visit: ___.
+O: Re-test: lunge ___, heel raises ___ (was ___). Tx: ___. Post-tx: ___.
+A: ___ toward goals.
+P: Progress ___; HEP: ___.</pre><button class="copy" data-copy="#note-fu" type="button">Copy</button></div></section><section id="qr" class="sec"><h2>Quick reference</h2>
+<nav class="qjump"><ol class="rl"><li><a href="#pocket">Pocket sheet</a></li><li><a href="#tests">Tests at a glance</a></li><li><a href="#norms">Landmarks and norms</a></li><li><a href="#ladders">Progression ladders</a></li><li><a href="#hep">Home program handouts</a></li><li><a href="#phrases">Note phrase bank</a></li><li><a href="#menu">Exercise menu</a></li></ol></nav>
+<div class="qblock" id="pocket"><h3>Pocket sheet</h3><ul class="pocketlist"><li><b>Ottawa:</b> distal 6 cm tibia/fibula, base of 5th, navicular, WB<sup class="cite"><a href="#ref-1">1</a></sup></li><li><b>Thompson</b> before tendon loading<sup class="cite"><a href="#ref-4">4</a></sup></li>
+<li><b>Lunge:</b> 10 cm, goal ≈40°<sup class="cite"><a href="#ref-7">7</a></sup></li><li><b>FPI:</b> +6 to +12 pronated<sup class="cite"><a href="#ref-5">5</a></sup></li><li><b>Sprain phases:</b> d1–10, wk 2–6, wk 6–12+<sup class="cite"><a href="#ref-11">11</a></sup></li><li><b>RTS:</b> PAASS (pain, ankle impairments, perception, sensorimotor, sport)<sup class="cite"><a href="#ref-11">11</a>,<a href="#ref-13">13</a></sup></li></ul><button id="printpocket" type="button">Print pocket sheet</button></div>
+<div class="qblock" id="tests"><h3>Tests at a glance</h3><div class="tbl-wrap"><table><thead><tr><th>Test</th><th>Position</th><th>Positive</th></tr></thead><tbody><tr data-s><td><a href="#s-e3">Lunge test</a></td><td data-label="Position">Standing</td><td data-label="Positive">Knee can't reach wall from 10 cm<sup class="cite"><a href="#ref-7">7</a></sup></td></tr><tr data-s><td><a href="#s-e7">Thompson</a></td><td data-label="Position">Prone, foot off table</td><td data-label="Positive">No PF = rupture<sup class="cite"><a href="#ref-1">1</a></sup></td></tr><tr data-s><td><a href="#s-e8">Ottawa ankle/foot</a></td><td data-label="Position">Seated/standing</td><td data-label="Positive">Bony tenderness or can't WB → X-ray<sup class="cite"><a href="#ref-1">1</a></sup></td></tr><tr data-s><td><a href="#s-e8">Squeeze</a></td><td data-label="Position">Supine/side-lying</td><td data-label="Positive">Ankle pain = syndesmosis<sup class="cite"><a href="#ref-1">1</a></sup></td></tr><tr data-s><td><a href="#s-e8">Kleiger</a></td><td data-label="Position">Seated, knee 90°</td><td data-label="Positive">Medial (deltoid) or up-tibia pain<sup class="cite"><a href="#ref-1">1</a></sup></td></tr><tr data-s><td><a href="#s-e8">Anterior drawer</a></td><td data-label="Position">Supine, slight PF</td><td data-label="Positive">Excess translation (ATFL)<sup class="cite"><a href="#ref-1">1</a></sup></td></tr><tr data-s><td><a href="#s-e8">Talar tilt medial</a></td><td data-label="Position">Supine</td><td data-label="Positive">Laxity/pain (deltoid)<sup class="cite"><a href="#ref-1">1</a></sup></td></tr><tr data-s><td><a href="#s-e9">Windlass</a></td><td data-label="Position">Supine/standing</td><td data-label="Positive">Heel pain, arch rise<sup class="cite"><a href="#ref-1">1</a></sup></td></tr><tr data-s><td><a href="#s-e9">Tarsal tunnel</a></td><td data-label="Position">Supine</td><td data-label="Positive">DF/ev + Tinel reproduce<sup class="cite"><a href="#ref-1">1</a></sup></td></tr></tbody></table></div></div>
+<div class="qblock" id="norms"><h3>Landmarks and norms</h3><div class="tbl-wrap"><table class="t2"><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr data-s><td>Ankle ROM</td><td>PF 55°, DF 15–20°, inv 35°, ev 20°<sup class="cite"><a href="#ref-1">1</a></sup></td></tr><tr data-s><td>1st MTP ext</td><td>65–70° PROM; ≈42° used in gait<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-6">6</a></sup></td></tr><tr data-s><td>STJ</td><td>Inversion 25°, eversion 12°<sup class="cite"><a href="#ref-1">1</a></sup></td></tr><tr data-s><td>Tibial torsion</td><td>Thigh-foot angle 25–30° LR<sup class="cite"><a href="#ref-1">1</a></sup></td></tr><tr data-s><td>DF needed</td><td>Walk 10°, run 20–25°, stairs 30°, squat 35–40°<sup class="cite"><a href="#ref-6">6</a></sup></td></tr><tr data-s><td>Heel raises</td><td>25+ = grade 5<sup class="cite"><a href="#ref-1">1</a></sup></td></tr><tr data-s><td>Lunge goal</td><td>≈40°<sup class="cite"><a href="#ref-7">7</a></sup></td></tr><tr data-s><td>Talocrural open pack</td><td>≈10° PF<sup class="cite"><a href="#ref-1">1</a></sup></td></tr></tbody></table></div></div>
+<div class="qblock" id="ladders"><h3>Exercise progression ladders</h3><p class="small">Order: <span class="lab">inference</span>; exercises from the treatment cards.</p><div class="tbl-wrap"><table><thead><tr><th>Goal</th><th>Regress</th><th>Start</th><th>Progress</th></tr></thead><tbody><tr data-s><td><a href="#tx-sprain">Ankle stability</a></td><td data-label="Regress">AROM + isometrics in brace</td><td data-label="Start">SLS, heel raises, wobble board</td><td data-label="Progress">Y-balance, hops, agility</td></tr><tr data-s><td><a href="#tx-pf">Fascia load tolerance</a></td><td data-label="Regress">Taping + calf/DF mobility</td><td data-label="Start">Intrinsic strengthening (toe yoga)</td><td data-label="Progress">Full WB activity in good shoes</td></tr><tr data-s><td><a href="#tx-ach">Tendon capacity</a></td><td data-label="Regress">Heel lift + isometrics <span class="lab">inference</span></td><td data-label="Start">Heavy slow resistance seated/standing</td><td data-label="Progress">Plyometric return <span class="lab">inference</span></td></tr><tr data-s><td><a href="#tx-ptt">Arch control</a></td><td data-label="Regress">Doming, toe yoga</td><td data-label="Start">Windshield wipers, heel raises</td><td data-label="Progress">Single-leg heel raises, function</td></tr><tr data-s><td><a href="#tx-pron">Foot and hip control</a></td><td data-label="Regress">Short foot, cued stance</td><td data-label="Start">Cued step-down/knee bend</td><td data-label="Progress">Gait and sport with corrections</td></tr><tr data-s><td><a href="#tx-sup">Shock absorption</a></td><td data-label="Regress">Cushioned orthotic/shoe</td><td data-label="Start">Gait cues</td><td data-label="Progress">Running/sport tolerance</td></tr><tr data-s><td><a href="#tx-df">DF range</a></td><td data-label="Regress">Accommodate (heel lift)</td><td data-label="Start">Mobilization + stretching</td><td data-label="Progress">Squat, stairs, running</td></tr></tbody></table></div></div>
+<div class="qblock" id="hep"><h3>Home program handouts</h3><div class="hepgrid"><div class="hep" id="hep-sprain" data-s><h4>Lateral ankle sprain (stability / movement coordination): home program</h4><ol><li>Ankle alphabet</li><li>Band exercises in all directions</li><li>Single-leg balance: eyes open, then closed, then on a pillow</li><li>Heel and toe raises on one leg</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Wear the brace for sport.</p>
+<p><b>Stop and call us if:</b> you can't put weight on the foot, a sudden pop at the back of the heel, or a cold, pale or numb foot. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-11">11</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-pf" data-s><h4>Plantar fasciitis (heel pain): home program</h4><ol><li>Calf stretch with foot straight and arch supported</li><li>Big-toe self-mobilization</li><li>Nerve glide your therapist showed you</li><li>Toe yoga</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Supportive shoes, no barefoot on hard floors <span class="lab">inference</span>.</p>
+<p><b>Stop and call us if:</b> you can't put weight on the foot, a sudden pop at the back of the heel, or a cold, pale or numb foot. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-3">3</a>,<a href="#ref-9">9</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-ach" data-s><h4>Achilles tendinopathy: home program</h4><ol><li>Slow heavy heel raises standing and seated</li><li>Avoid sitting or sleeping with the foot pointed</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Use the heel lift early.</p>
+<p><b>Stop and call us if:</b> you can't put weight on the foot, a sudden pop at the back of the heel, or a cold, pale or numb foot. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-4">4</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-ptt" data-s><h4>Posterior tibialis tendinopathy: home program</h4><ol><li>Foot doming (short foot)</li><li>Toe yoga</li><li>Windshield wipers with the foot on the ground</li><li>Heel raises</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Support the arch.</p>
+<p><b>Stop and call us if:</b> you can't put weight on the foot, a sudden pop at the back of the heel, or a cold, pale or numb foot. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-4">4</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-pron" data-s><h4>Pronation syndrome: home program</h4><ol><li>Short-foot exercise</li><li>Practice stepping with arch up and weight slightly outward</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Arch up, weight out.</p>
+<p><b>Stop and call us if:</b> you can't put weight on the foot, a sudden pop at the back of the heel, or a cold, pale or numb foot. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-5">5</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-sup" data-s><h4>Supination syndrome: home program</h4><ol><li>Wear cushioned, full-contact shoes or inserts</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Cushion.</p>
+<p><b>Stop and call us if:</b> you can't put weight on the foot, a sudden pop at the back of the heel, or a cold, pale or numb foot. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-6">6</a></sup></p><button class="printhep" type="button">Print</button></div><div class="hep" id="hep-df" data-s><h4>Insufficient dorsiflexion syndrome: home program</h4><ol><li>Knee-to-wall stretch</li><li>Calf stretches</li><li>Self-mobilization on a step</li></ol>
+<p><b>How much:</b> ____ times, ____ per day (your therapist fills this in)</p><p><b>In your day:</b> Heel lift if needed.</p>
+<p><b>Stop and call us if:</b> you can't put weight on the foot, a sudden pop at the back of the heel, or a cold, pale or numb foot. <span class="lab">inference</span></p>
+<p class="small">Exercises from<sup class="cite"><a href="#ref-7">7</a>,<a href="#ref-9">9</a></sup></p><button class="printhep" type="button">Print</button></div></div></div>
+<div class="qblock" id="phrases"><h3>Note phrase bank <span class="lab">example</span></h3><div class="phgrid"><div class="phg" data-s><h4>S</h4><p class="phr"><span>Pt reports inversion injury 3 days ago with lateral swelling.</span> <button class="copy" type="button">Copy</button></p><p class="phr"><span>Pt reports first-step plantar heel pain in the morning.</span> <button class="copy" type="button">Copy</button></p></div><div class="phg" data-s><h4>O</h4><p class="phr"><span>Ottawa negative. Anterior drawer (+) L with increased translation.</span> <button class="copy" type="button">Copy</button></p><p class="phr"><span>Lunge: L 5 cm from wall vs R touches at 10 cm.</span> <button class="copy" type="button">Copy</button></p><p class="phr"><span>Windlass (+) R reproducing medial heel pain.</span> <button class="copy" type="button">Copy</button></p><p class="phr"><span>Heel raises: 12 R vs 25 L.</span> <button class="copy" type="button">Copy</button></p></div><div class="phg" data-s><h4>A</h4><p class="phr"><span>Findings consistent with lateral ankle sprain, grade II.</span> <button class="copy" type="button">Copy</button></p><p class="phr"><span>Findings consistent with plantar fasciitis with insufficient DF.</span> <button class="copy" type="button">Copy</button></p></div><div class="phg" data-s><h4>P</h4><p class="phr"><span>Phase 1 sprain program; brace; fig-8 tape.</span> <button class="copy" type="button">Copy</button></p><p class="phr"><span>Talar posterior glide Gr III, calf stretch, low-Dye tape.</span> <button class="copy" type="button">Copy</button></p></div><div class="phg" data-s><h4>Work</h4><p class="phr"><span>Seated duty 50% for 2 wk.</span> <button class="copy" type="button">Copy</button></p></div><div class="phg" data-s><h4>Re-eval</h4><p class="phr"><span>Y-balance anterior reach improved to within 4 cm.</span> <button class="copy" type="button">Copy</button></p></div></div></div>
+<div class="qblock" id="menu"><h3>Exercise menu</h3><div class="tbl-wrap"><table class="t2"><thead><tr><th>Goal</th><th>Options</th></tr></thead><tbody><tr data-s><td>Mobility</td><td>Talar glides, subtalar glides, 1st MTP, DF/inversion MWM<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup></td></tr><tr data-s><td>Strength</td><td>Band, heel/toe raises, HSR, tib post, intrinsics<sup class="cite"><a href="#ref-4">4</a>,<a href="#ref-11">11</a></sup></td></tr><tr data-s><td>Balance</td><td>SLS progressions, wobble board, Y-balance<sup class="cite"><a href="#ref-11">11</a></sup></td></tr><tr data-s><td>Support</td><td>Taping, bracing, orthoses, shoes<sup class="cite"><a href="#ref-2">2</a>,<a href="#ref-10">10</a></sup></td></tr><tr data-s><td>Neural</td><td>Tibial/sural/fibular gliders<sup class="cite"><a href="#ref-2">2</a></sup></td></tr></tbody></table></div></div></section><section id="open" class="sec"><h2>Open questions</h2><details class="oq" data-s><summary>Plantar fasciitis guideline</summary><p>The heel pain material is built on the 2023 guideline; this page uses only the treatments in the assessment-and-treatment table.<sup class="cite"><a href="#ref-14">14</a></sup></p></details><details class="oq" data-s><summary>Achilles loading protocol</summary><p>The irritability-based Achilles progression handout is image-only and couldn't be read.</p></details><details class="oq" data-s><summary>Visit times, goals, work-injury steps</summary><p>Beyond the sources and labeled <span class='lab'>general</span>.</p></details><details class="oq" data-s><summary>Practice cases</summary><p>Live in the study guide, not here.</p></details></section><section id="library" class="sec slib"><h2>Study library</h2><div class="libgrid"><div class="libcard"><h3>Study guides</h3><ul><li><a href="https://claude.ai/artifact/LRVHtKbkadeevn4mBDR8Xz" target="_blank" rel="noopener">Lumbar Spine · Study Guide</a> <span class="rtag r-lumbar">Lumbar</span><span class="ldesc">Red flags, CPR, PIT, neuro screen and MDT.</span></li><li><a href="https://claude.ai/artifact/5oCTNhQDJusWLF2vuGQbZw" target="_blank" rel="noopener">Cervical Spine · Study Guide</a> <span class="rtag r-cervical">Cervical</span><span class="ldesc">Screening, classification, headaches, glides.</span></li><li><a href="https://claude.ai/artifact/98J1wCfdocF1C6rmLWg58A" target="_blank" rel="noopener">Thoracic Spine · Study Guide</a> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Visceral screen, breathing, TOS, MSI.</span></li><li><a href="https://claude.ai/artifact/JaN4wreYDkgVEaPquG5DqZ" target="_blank" rel="noopener">Shoulder &amp; TMJ · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Exam, special tests and cases.</span></li><li><a href="https://claude.ai/artifact/QJ96AoSpxe1zdgYS2tj4uL" target="_blank" rel="noopener">Elbow, Wrist &amp; Hand · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Elbow, wrist and hand exam and treatment.</span></li><li><a href="https://claude.ai/artifact/Ga6Dn78sWy6ged3ZPPHiGX" target="_blank" rel="noopener">Balance &amp; Gait · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Postural control, assessment, treatment.</span></li><li><a href="https://claude.ai/artifact/8YVyT294RTbPSYtUmmuW9E" target="_blank" rel="noopener">Neurologic PT · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Neuro exam, tone, functional training.</span></li><li><a href="https://claude.ai/artifact/KpjUNuD8fH8ynRx7anTM3B" target="_blank" rel="noopener">Neurologic Practice Management · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Neurologic practice management.</span></li><li><a href="https://claude.ai/artifact/4h5FmF8mQDo3iCjKmXnqGu" target="_blank" rel="noopener">Motor Control &amp; Learning · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Theories, skill acquisition, mobility.</span></li><li><a href="https://claude.ai/artifact/NioVviMTEbqc7MHNgwMxZL" target="_blank" rel="noopener">Patient Education &amp; Supervision · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Teaching, health literacy, supervision rules.</span></li><li><a href="https://claude.ai/artifact/382VM1dof44DwZMcz6rjqY" target="_blank" rel="noopener">Biostatistics · Study Guide</a> <span class="rtag r-general">General</span><span class="ldesc">Describing data and testing differences.</span></li></ul></div><div class="libcard"><h3>Playbooks</h3><ul><li><a href="https://claude.ai/artifact/3upK8wyK5ix2X6awWWmJiL" target="_blank" rel="noopener">Low Back · Playbook</a> <span class="rtag r-lumbar">Lumbar</span><span class="ldesc">Eval and follow-up flow for low back patients.</span></li><li><a href="https://claude.ai/artifact/QevcvEHgHJYgHXCQYYsS7Q" target="_blank" rel="noopener">Thoracic Spine · Playbook</a> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Eval and follow-up flow for thoracic patients.</span></li><li><a href="https://claude.ai/artifact/KHrNcU9qm9uKZ3MnZNzfGG" target="_blank" rel="noopener">Elbow · Playbook</a> <span class="rtag r-general">General</span><span class="ldesc">Eval and follow-up flow for elbow patients.</span></li><li><a href="https://claude.ai/artifact/SDPLXvdYNa3FtEAvPuYYMD" target="_blank" rel="noopener">Wrist &amp; Hand · Playbook</a> <span class="rtag r-general">General</span><span class="ldesc">Eval and follow-up flow for wrist and hand patients.</span></li><li><a href="https://claude.ai/artifact/7DEo6u5Rmg8ja6N9osg88m" target="_blank" rel="noopener">Shoulder · Playbook</a> <span class="rtag r-general">General</span><span class="ldesc">Eval and follow-up flow for shoulder patients.</span></li><li><a href="https://claude.ai/artifact/Ls5kDzbKVEmZCd8aGnrjhw" target="_blank" rel="noopener">Hip · Playbook</a> <span class="rtag r-general">General</span><span class="ldesc">Eval and follow-up flow for hip patients.</span></li><li><a href="https://claude.ai/artifact/NMHuBVsBW5DdXpwFkUZ9wj" target="_blank" rel="noopener">Knee · Playbook</a> <span class="rtag r-general">General</span><span class="ldesc">Eval and follow-up flow for knee patients.</span></li><li><span class="cur">Ankle &amp; Foot · Playbook</span> <span class="rtag this">THIS PAGE</span> <span class="rtag r-general">General</span><span class="ldesc">Eval and follow-up flow for ankle and foot patients.</span></li><li><a href="https://claude.ai/artifact/K2ZNSgrrKVkZfQWv5joaw2" target="_blank" rel="noopener">Balance &amp; Gait · Playbook</a> <span class="rtag r-general">General</span><span class="ldesc">Measures, diagnosis and treatment flow.</span></li><li><a href="https://claude.ai/artifact/EujDfTWtheC8hazcmGyAJc" target="_blank" rel="noopener">Neurologic PT · Playbook</a> <span class="rtag r-general">General</span><span class="ldesc">Choosing and running neuro exam techniques.</span></li></ul></div><div class="libcard"><h3>Practical reviews</h3><ul><li><a href="https://claude.ai/artifact/LAYe8UkdndRZtxqneXTaKj" target="_blank" rel="noopener">Special Tests — Photo Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Special tests with photos.</span></li><li><a href="https://claude.ai/artifact/XKibVe6K89Tjpjmc5E2Xyh" target="_blank" rel="noopener">Joint Mobilizations — Photo Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Mobilization techniques with photos.</span></li><li><a href="https://claude.ai/artifact/5UYQ55oWRyQoJLkhjydZxw" target="_blank" rel="noopener">Sample Cases — Thoracic, Elbow, Wrist &amp; Hand</a> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Practice cases.</span></li><li><a href="https://claude.ai/artifact/BosP2dS77goCoQ6zgpenj9" target="_blank" rel="noopener">Vestibular Skills Check: Tests &amp; Treatments</a> <span class="rtag r-general">General</span><span class="ldesc">Vestibular tests and treatments.</span></li></ul></div><div class="libcard"><h3>References and tools</h3><ul><li><a href="https://claude.ai/artifact/2F3xx3sbernfyTGL8S3h7A" target="_blank" rel="noopener">Special Tests &amp; ROM · Reference</a> <span class="rtag r-spine">Spine</span><span class="ldesc">Shoulder, cervical and TMJ tests and ROM norms.</span></li><li><a href="https://claude.ai/artifact/TxSZpN1hUmPDzTHS73J9Cq" target="_blank" rel="noopener">Differential Dx — Thoracic, Elbow, Wrist &amp; Hand</a> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Differential diagnosis reference.</span></li><li><a href="https://claude.ai/artifact/GRXB53QA2S3YdtkgXqQUKW" target="_blank" rel="noopener">Differentials Chart · Thoracic, Elbow, Wrist &amp; Hand</a> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Differentials chart.</span></li><li><a href="https://claude.ai/artifact/UAfTS1w2KcPEr3aeJT71p4" target="_blank" rel="noopener">Treatment by Dx — Thoracic, Elbow, Wrist &amp; Hand</a> <span class="rtag r-thoracic">Thoracic</span><span class="ldesc">Treatment by diagnosis.</span></li><li><a href="https://claude.ai/artifact/EwX2xVgiRXr6n8okU95rhG" target="_blank" rel="noopener">Balance &amp; Gait · Test Manual</a> <span class="rtag r-general">General</span><span class="ldesc">Setup, scoring, norms and cutoffs.</span></li><li><a href="https://claude.ai/artifact/AhXaQ2jocmhMamjtCAhBp4" target="_blank" rel="noopener">Outcome Bench</a> <span class="rtag r-general">General</span><span class="ldesc">Score outcome measures with cutoffs.</span></li><li><a href="https://claude.ai/artifact/9NRHZYXSDA3Tjhhadf5ohv" target="_blank" rel="noopener">Cervical Spine · Review Radio</a> <span class="rtag r-cervical">Cervical</span><span class="ldesc">Audio review with quiz breaks.</span></li><li><a href="https://claude.ai/artifact/JRVCceughnoNSz8SyJqSei" target="_blank" rel="noopener">Motor Control &amp; Learning · Review Radio</a> <span class="rtag r-general">General</span><span class="ldesc">Audio review with quiz breaks.</span></li></ul></div><div class="libcard"><h3>Cheat sheets</h3><ul><li><a href="https://claude.ai/artifact/DJQVerzxqGmoFPSRwCQhD5" target="_blank" rel="noopener">Cervical Spine · Cheat Sheet</a> <span class="rtag r-cervical">Cervical</span><span class="ldesc">Front-and-back hand-copy summary.</span></li><li><a href="https://claude.ai/artifact/4hdEwBZKsPfiF5FETPcL7o" target="_blank" rel="noopener">Special Tests · Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Special tests summary.</span></li><li><a href="https://claude.ai/artifact/C5yZncaeVCuj3juKDwJ3JC" target="_blank" rel="noopener">Neurologic PT · Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Neuro PT summary.</span></li><li><a href="https://claude.ai/artifact/VwzNbNjzCBkLpCxGvUFhmW" target="_blank" rel="noopener">Motor Control &amp; Learning · Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Theories, plasticity, postural control.</span></li><li><a href="https://claude.ai/artifact/FMftHqDmE6d7Qn5SyMTyxV" target="_blank" rel="noopener">UE Motor Control Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Upper-extremity motor control.</span></li><li><a href="https://claude.ai/artifact/B5rNcUuyMMaA64tW2YEcZ7" target="_blank" rel="noopener">Patient Education &amp; Supervision · Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Education, adherence, supervision.</span></li><li><a href="https://claude.ai/artifact/Y2EGPX18EJBqG5SSNL6zH2" target="_blank" rel="noopener">Biostatistics · Cheat Sheet</a> <span class="rtag r-general">General</span><span class="ldesc">Biostatistics summary.</span></li></ul></div></div></section>
+<section id="refs" class="sec"><h2>References</h2><ol class="refs" id="reflist"><li id="ref-1">Foot and ankle evaluation part 2: ROM, joint mobility, muscle, ligament and special tests. Unpublished clinical reference; 2026.</li><li id="ref-2">Ankle sprain assessment and treatment. Unpublished clinical reference; 2026.</li><li id="ref-3">Plantar fasciitis assessment and treatment. Unpublished clinical reference; 2026.</li><li id="ref-4">Achilles and posterior tibialis tendon dysfunction: assessment and treatment. Unpublished clinical reference; 2026.</li><li id="ref-5">Movement system syndromes: pronation syndrome. Unpublished clinical reference; 2026.</li><li id="ref-6">Supination and insufficient dorsiflexion syndromes. Unpublished clinical reference; 2026.</li><li id="ref-7">Foot and ankle evaluation part 1: subjective, posture and functional tasks. Unpublished clinical reference; 2026.</li><li id="ref-8">The examination process: intake, irritability, red flags and test order. Unpublished clinical reference; 2026.</li><li id="ref-9">Foot and ankle skills checklist. Unpublished clinical reference; 2026.</li><li id="ref-10">Shoe wear by foot type and pathology. Unpublished clinical reference; 2026.</li><li id="ref-11">Ankle sprain exercise and return-to-sport guidelines. Unpublished clinical reference; 2026.</li><li id="ref-12">Martin RL, Davenport TE, Fraser JJ, et al. Ankle stability and movement coordination impairments: lateral ankle ligament sprains revision 2021. <i>J Orthop Sports Phys Ther</i>. 2021;51(4):CPG1-CPG80. <a href="https://doi.org/10.2519/jospt.2021.0302" target="_blank" rel="noopener">doi:10.2519/jospt.2021.0302</a></li><li id="ref-13">Smith MD, Vicenzino B, Bahr R, et al. Return to sport decisions after an acute lateral ankle sprain injury: introducing the PAASS framework—an international multidisciplinary consensus. <i>Br J Sports Med</i>. 2021;55(22):1270-1276. <a href="https://doi.org/10.1136/bjsports-2021-104087" target="_blank" rel="noopener">doi:10.1136/bjsports-2021-104087</a></li><li id="ref-14">Koc TA Jr, Bise CG, Neville C, et al. Heel pain—plantar fasciitis: revision 2023. <i>J Orthop Sports Phys Ther</i>. 2023;53(12):CPG1-CPG39. <a href="https://doi.org/10.2519/jospt.2023.0303" target="_blank" rel="noopener">doi:10.2519/jospt.2023.0303</a></li></ol></section>
+<footer class="foot"><p><span class="lab">example</span> illustrative wording · <span class="lab">inference</span> reasoned from the sources, not stated · <span class="lab">general</span> common clinical practice beyond the sources. Numbers are references.</p><p>Not a substitute for clinical judgment.</p></footer>
+</div>
+<div id="sheet" hidden><div class="sbk" data-close></div><div class="spanel" role="dialog" aria-modal="true" aria-label="Jump to"><div class="shd"><b>Jump to</b><button data-close type="button">Close</button></div>
+<p class="slab" id="sheetlab">STEPS · INITIAL EVAL</p><ol class="rl" id="sheetsteps"></ol><p class="slab">SECTIONS</p><ol class="rl sec-ol">
+<li><a href="#flow">Visit flow</a></li><li><a href="#classify">Classify and treat</a></li><li><a href="#stop">Stop and refer</a></li><li><a href="#reeval">Re-eval &amp; discharge</a></li><li><a href="#work">Work injury</a></li><li><a href="#note">Note skeleton</a></li><li><a href="#qr">Quick reference</a></li><li><a href="#open">Open questions</a></li><li><a href="#library">Library</a></li><li><a href="#refs">References</a></li></ol></div></div><script>(function(){
+var P="afpb:";
+function get(k,d){try{var v=localStorage.getItem(P+k);return v===null?d:v}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(P+k,v)}catch(e){}}
+var CORE={"sprain": ["e1", "e3", "e6", "e8"], "heel": ["e1", "e2", "e3", "e4", "e5", "e9"], "achilles": ["e1", "e3", "e5", "e7", "e9"], "posture": ["e1", "e2", "e3", "e5"], "serious": ["e1", "e4", "e7", "e8"]}, LIKELY={"sprain": ["sprain"], "heel": ["pf", "df"], "achilles": ["ach", "df"], "posture": ["pron", "sup", "ptt"], "serious": []};
+var B=document.body, $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var steps=$$('.step'), ctl=$('#ctl'), q=$('#q');
+var st={visit:get('visit','eval'),path:get('path','all'),view:get('view','steps'),search:''};
+if(!/^(eval|fu)$/.test(st.visit))st.visit='eval';
+if(!(st.path in CORE)&&st.path!=='all')st.path='all';
+if(!/^(steps|pos)$/.test(st.view))st.view='steps';
+
+function inVisit(s){var v=s.dataset.v;return v==='both'||v===st.visit}
+function isDim(s){return s.classList.contains('dimmed')&&!s.classList.contains('forced')}
+function visSteps(){return steps.filter(inVisit)}
+function liveSteps(){return visSteps().filter(function(s){return !isDim(s)&&!s.classList.contains('nomatch')})}
+
+function applyDim(){
+  steps.forEach(function(s){
+    var dim=false;
+    if(st.visit==='eval'&&st.path!=='all'&&!st.search&&s.dataset.v==='eval'){dim=CORE[st.path].indexOf(s.dataset.id)<0}
+    s.classList.toggle('dimmed',dim);
+  });
+}
+function renumber(){
+  var vs=visSteps(),n=0,map={};
+  vs.forEach(function(s){n++;var t=(n<10?'0':'')+n;$('.num',s).textContent=t;map[s.dataset.id]=t;s.dataset.n=t});
+  vs.forEach(function(s,i){
+    var pn=$('.pn',s);if(!pn)return;var a=vs[i-1],b=vs[i+1];
+    pn.innerHTML=(a?'<a href="#'+a.id+'">← '+a.dataset.n+' '+$('h3',a).textContent+'</a>':'<span></span>')+(b?'<a href="#'+b.id+'">'+b.dataset.n+' '+$('h3',b).textContent+' →</a>':'');
+    var tm=$('.tm',s);if(tm){var t=st.visit==='fu'?s.dataset.tmf:s.dataset.tme;if(t)tm.textContent=t}
+  });
+  $$('.stag').forEach(function(t){var id=t.dataset.for;t.textContent=map[id]?'Step '+map[id]:'Other visit'});
+  $$('#posview li').forEach(function(li){var s=document.getElementById('s-'+li.dataset.step);li.classList.toggle('dim',!!(s&&s.classList.contains('dimmed')&&!s.classList.contains('forced')))});
+  // meta
+  var live=vs.filter(function(s){return !isDim(s)}),tot=0;
+  live.forEach(function(s){tot+=parseInt(st.visit==='fu'?s.dataset.tmf:s.dataset.tme)||0});
+  var fm=$('#fmeta');if(fm)fm.textContent=live.length+' of '+vs.length+' steps · ≈'+tot+' min · '+(st.visit==='fu'?'follow-up':'initial evaluation');
+  // rail + sheet
+  var html='';vs.forEach(function(s){html+='<li'+(isDim(s)?' class="dim"':'')+'><a href="#'+s.id+'" data-step="'+s.id+'"><span class="n">'+s.dataset.n+'</span><span>'+$('h3',s).textContent+'</span></a></li>'});
+  var r=$('#rail');if(r)r.innerHTML=html;var sh=$('#sheetsteps');if(sh)sh.innerHTML=html;
+  var sl=$('#sheetlab');if(sl)sl.textContent='STEPS · '+(st.visit==='fu'?'FOLLOW-UP':'INITIAL EVAL');
+  // likely chips
+  var lk=(st.visit==='eval'&&LIKELY[st.path])||[];
+  $$('.pchip').forEach(function(c){c.classList.toggle('likely',lk.indexOf(c.dataset.pat)>=0)});
+  var ln=$('.likelynote');if(ln)ln.hidden=!lk.length;
+}
+function apply(){
+  B.dataset.visit=st.visit;B.dataset.path=st.path;B.dataset.view=st.search?'steps':st.view;
+  $$('.seg [data-visit]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.visit===st.visit)});
+  $$('.seg [data-view]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.view===st.view)});
+  var sel=$('#path');if(sel)sel.value=st.path;
+  var pos=st.view==='pos'&&!st.search&&st.visit==='eval';
+  $('#posview').hidden=!pos;$('#sgrid').hidden=pos;
+  applyDim();renumber();onScroll();
+}
+// controls
+$$('.seg [data-visit]').forEach(function(b){b.addEventListener('click',function(){st.visit=b.dataset.visit;set('visit',st.visit);apply()})});
+$$('.seg [data-view]').forEach(function(b){b.addEventListener('click',function(){st.view=b.dataset.view;set('view',st.view);apply()})});
+$('#path').addEventListener('change',function(){st.path=this.value;set('path',st.path);steps.forEach(function(s){s.classList.remove('forced')});apply()});
+$$('.showany').forEach(function(b){b.addEventListener('click',function(){b.closest('.step').classList.add('forced');renumber()})});
+$('#expall').addEventListener('click',function(){
+  var open=this.textContent==='Expand all';
+  $$('#flow details').forEach(function(d){d.open=open});this.textContent=open?'Collapse all':'Expand all';
+});
+$$('.hidedet').forEach(function(b){b.addEventListener('click',function(){var d=b.closest('details');d.open=false;var s=b.closest('.step');if(s)s.scrollIntoView({block:'start'})})});
+// pattern chips
+$$('.pchip').forEach(function(c){c.addEventListener('click',function(){
+  var p=$('#pp-'+c.dataset.pat),on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);p.hidden=!on;
+})});
+// search
+var items=$$('[data-s]');
+q.addEventListener('input',function(){
+  var v=q.value.trim().toLowerCase();st.search=v;
+  items.forEach(function(it){var hit=!v||it.textContent.toLowerCase().indexOf(v)>=0;it.classList.toggle('nomatch',!hit);if(v&&hit)$$('details',it).forEach(function(d){d.open=true})});
+  $$('.sec').forEach(function(sec){if(sec.id==='refs'||sec.id==='library')return;var its=$$('[data-s]',sec);if(!its.length)return;var any=its.some(function(i){return !i.classList.contains('nomatch')&&getComputedStyle(i).display!=='none'});sec.classList.toggle('nomatch',!!v&&!any)});
+  apply();
+});
+// navigation
+function ensureVisible(el){
+  var s=el.closest('.step');
+  if(s){var v=s.dataset.v;if(v!=='both'&&v!==st.visit){st.visit=v;set('visit',v)}s.classList.add('forced')}
+  var pv=el.closest('#posview');
+  if(el.closest('#sgrid')&&st.view==='pos'){st.view='steps';set('view','steps')}
+  var dv=el.closest('[data-v]');if(dv&&!s){var v2=dv.dataset.v;if(v2!=='both'&&v2!==st.visit){st.visit=v2;set('visit',v2)}}
+  if(el.closest('.nomatch')||el.classList.contains('nomatch')){q.value='';q.dispatchEvent(new Event('input'))}
+  apply();
+  var p=el.parentElement;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement}
+  if(el.classList.contains('ppanel')){el.hidden=false;var c=$('.pchip[data-pat="'+el.id.slice(3)+'"]');if(c)c.setAttribute('aria-pressed','true')}
+}
+function go(h){
+  var el=document.getElementById(h.slice(1));if(!el)return;
+  ensureVisible(el);
+  requestAnimationFrame(function(){el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(function(){el.classList.remove('flash')},900)});
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href');if(h.length<2)return;
+  if(a.closest('#posview')){st.view='steps';set('view','steps')}
+  e.preventDefault();var inSheet=a.closest('#sheet');if(inSheet)closeSheet(true);go(h);
+});
+// sheet
+var sheet=$('#sheet'),lastFocus=null;
+function openSheet(){lastFocus=document.activeElement;sheet.hidden=false;B.classList.add('sheet-open');var c=$('#sheetsteps a.cur')||$('#sheetsteps a');if(c)c.focus()}
+function closeSheet(nofocus){sheet.hidden=true;B.classList.remove('sheet-open');if(!nofocus&&lastFocus)lastFocus.focus()}
+$('#jumpbtn').addEventListener('click',openSheet);
+$$('[data-close]',sheet).forEach(function(b){b.addEventListener('click',function(){closeSheet()})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)closeSheet()});
+// progress
+var cur=null,ticking=false;
+function onScroll(){
+  var off=ctl.getBoundingClientRect().height+24,lv=liveSteps(),c=null;
+  var posOn=!$('#posview').hidden;
+  if(!posOn)lv.forEach(function(s){if(s.getBoundingClientRect().top<=off)c=s});
+  var flow=$('#flow'),fb=flow.getBoundingClientRect().bottom,txt;
+  var vlab=st.visit==='fu'?'Follow-up':'Initial eval';
+  if(st.search){txt=items.filter(function(i){return !i.classList.contains('nomatch')&&i.offsetParent!==null}).length+' matches'}
+  else if(posOn&&fb>off){txt=vlab+' · By position'}
+  else if(fb<=off){var secs=$$('.sec').filter(function(s){return s.id!=='flow'}),cs=null;secs.forEach(function(s){if(s.getBoundingClientRect().top<=off)cs=s});txt=cs?$('h2',cs).textContent:vlab;c=null}
+  else if(c){txt=vlab+' · '+c.dataset.n+' of '+visSteps().length+' · '+$('h3',c).textContent}
+  else txt=vlab;
+  $('#progtxt').textContent=txt;cur=c;
+  $$('.rail a,#sheetsteps a').forEach(function(a){a.classList.toggle('cur',!!c&&a.dataset.step===c.id)});
+  var i=c?lv.indexOf(c):-1;
+  $('#prev').disabled=posOn||i<=0;$('#next').disabled=posOn||i>=lv.length-1;
+}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;onScroll()})}},{passive:true});
+function step(d){var lv=liveSteps(),i=cur?lv.indexOf(cur):-1,n=lv[Math.max(0,Math.min(lv.length-1,i+d))];if(n)go('#'+n.id)}
+$('#prev').addEventListener('click',function(){step(-1)});$('#next').addEventListener('click',function(){step(1)});
+// copy
+function clean(el){var c=el.cloneNode(true);$$('sup.cite,.lab,button',c).forEach(function(x){x.remove()});c.innerHTML=c.innerHTML.replace(/<br\s*\/?>/g,'\n');return c.textContent.trim()}
+function copy(t,btn){
+  function ok(){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o},1200)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb();
+  function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}ta.remove()}
+}
+$$('.copy').forEach(function(b){b.addEventListener('click',function(){var tg=b.dataset.copy?$(b.dataset.copy):b.closest('.phr').querySelector('span');copy(clean(tg),b)})});
+// print
+var opened=[];
+window.addEventListener('beforeprint',function(){opened=$$('details:not([open])');opened.forEach(function(d){d.open=true})});
+window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false});B.classList.remove('pocketprint','hepprint');$$('.printme').forEach(function(x){x.classList.remove('printme')})});
+$('#printpocket').addEventListener('click',function(){B.classList.add('pocketprint');window.print()});
+$$('.printhep').forEach(function(b){b.addEventListener('click',function(){b.closest('.hep').classList.add('printme');B.classList.add('hepprint');window.print()})});
+apply();
+})();
+</script></body></html>
