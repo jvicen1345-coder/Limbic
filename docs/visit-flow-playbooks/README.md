@@ -39,6 +39,9 @@ What the script changes, and nothing else:
   surround them, so the link hides itself when framed.
 - **Hooks for the guide checks.** The sections sit inside `<main>`, and a small script sets
   `window.playbookCites` (linked / unlinked `#ref-` citations) like every other guide.
+- **No study-guide links.** The study-guide card under the masthead (or its "Study guide
+  coming" placeholder), the "STUDY GUIDE ·" chips on each step and the "Study guides" list in
+  the Library section are removed: they pointed at the author's claude.ai artifacts.
 - `noindex` on the page.
 - **Markup repair only where needed.** The Thoracic Spine and Shoulder artifacts were saved
   wrapped in a second, empty document; the script keeps the inner page.
@@ -51,5 +54,5 @@ update the counts on its entry in `src/lib/guides.ts` if sections, steps (`artic
 references changed. To add one, do the same with a new slug and a new `GUIDES` entry, and add a
 passage floor for it in `src/lib/library-passages.test.ts`.
 
-The artifacts link out to the author's other claude.ai artifacts (each region's study guide and
-the Library section). Those links are kept as authored.
+The Library section's other lists (playbooks, practical reviews, references and tools, cheat
+sheets) still link to the author's claude.ai artifacts, as authored.
