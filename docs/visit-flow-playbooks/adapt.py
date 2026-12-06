@@ -81,6 +81,19 @@ s = s.replace("the green Full detail bar", "the blue Full detail bar")
 sub1('</style></head>', '.in-limbic .limbic-back{display:none}\n</style></head>')
 sub1('</head>', '<script>if (window.top !== window.self) document.documentElement.classList.add("in-limbic");</script>\n</head>')
 
+# No links out to the author's claude.ai study guides: the study-guide card under the
+# masthead (or its "Study guide coming" placeholder), the "STUDY GUIDE ·" chips on each step,
+# and the "Study guides" list in the Library section.
+n = len(re.findall(r'<(?:a|div) class="sgcard"', s))
+assert n == 1, ("sgcard", n)
+s = re.sub(r'<a class="sgcard"[^>]*>.*?</a>\n?', "", s, flags=re.S)
+s = re.sub(r'<div class="sgcard">.*?</div>\n?', "", s, flags=re.S)
+s = re.sub(r'<p class="golinks">.*?</p>\n?', "", s, flags=re.S)
+lib = r'<div class="libcard"><h3>Study guides</h3><ul>.*?</ul></div>'
+assert len(re.findall(lib, s, flags=re.S)) == 1, "library study-guide list"
+s = re.sub(lib, "", s, flags=re.S)
+assert "sgcard\"" not in s and "golinks\"" not in s and "STUDY GUIDE" not in s and "Study Guide</a>" not in s
+
 # 4. The sections live in <main>, which is what the guide checks count.
 sub1('<section id="flow" class="sec">', '<main id="main">\n<section id="flow" class="sec">')
 sub1('<footer class="foot">', '</main>\n<footer class="foot">')
