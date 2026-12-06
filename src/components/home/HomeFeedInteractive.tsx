@@ -5,9 +5,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { SearchIcon, XIcon, DownloadIcon, RefreshIcon } from "@/components/icons";
 import { useStandaloneDisplay } from "@/lib/use-standalone-display";
-import { SlidingTabs } from "@/components/SlidingTabs";
 import { HeroFeed } from "@/components/HeroFeed";
-import { ArticleCard } from "@/components/ArticleCard";
+import { HomeArticleCard } from "./HomeArticleCard";
 import { RefreshHomeFeedButton } from "@/components/RefreshHomeFeedButton";
 import { PullToRefresh } from "@/components/PullToRefresh";
 import { refreshHomeFeedAction } from "@/app/actions/home";
@@ -23,9 +22,12 @@ export type HomeFeedPanel = {
   emptyMessage: string | null;
 };
 
+/** "Guideline: Low back pain 2021" under a grid card — see HomeFeed's guidelineChipFor. */
+export type HomeGuidelineChip = { label: string; href: string };
+
 /**
- * Home's interactive chrome — tabs, topic pill, pull-to-refresh, and Refresh — around
- * server-rendered greeting / dashboard / aside. Default tab content is already in the HTML;
+ * Home's interactive chrome — tabs, topic pill, pull-to-refresh, and Refresh — around the
+ * server-rendered greeting and Limbic Agent / Question of the Day row. Default tab content is already in the HTML;
  * switching tabs only toggles which prebuilt panel is visible (same pattern as
  * WellnessOverviewTabs). Hero pools stay as data so Refresh can rotate the grid without
  * replacing the pinned hero. Grid cards are rendered here (not server-built ReactNode) so
@@ -37,25 +39,23 @@ export function HomeFeedInteractive({
   topicParam,
   topicDisplayLabel,
   panels,
+  guidelineChips,
   getTheAppDismissed,
   header,
   banners,
-  calendar,
-  dashboard,
   agent,
-  aside,
+  question,
 }: {
   topicParam: string | null;
   topicDisplayLabel: string | null;
   panels: Record<HomeFeedFilter, HomeFeedPanel>;
+  guidelineChips: Record<string, HomeGuidelineChip>;
   getTheAppDismissed: boolean;
   header: ReactNode;
   banners: ReactNode;
-  /** null when the reader has hidden the calendar widget — see lib/home-widgets.ts. */
-  calendar: ReactNode;
-  dashboard: ReactNode;
   agent: ReactNode;
-  aside: ReactNode;
+  /** null when the reader has hidden Question of the Day — see lib/home-widgets.ts. */
+  question: ReactNode;
 }) {
   const [filter, setFilter] = useState<HomeFeedFilter>("all");
   const router = useRouter();
@@ -91,98 +91,101 @@ export function HomeFeedInteractive({
   return (
     <PullToRefresh refreshing={pending} onRefresh={handlePullRefresh}>
       <div className="home-pad page-enter">
-        <div className="home-row">
-          <div className="home-main-col">
-            <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, marginBottom: 18 }}>
-              <div>{header}</div>
-              <div style={{ display: "flex", gap: 8, flexShrink: 0 }}>
-                <RefreshHomeFeedButton gridArticleFingerprints={panel.gridFingerprints} />
-                {!getTheAppDismissed && <GetTheAppHomeShortcut />}
-                <Link href="/search" className="btn btn-secondary btn-icon" aria-label="Search">
-                  <SearchIcon size={17} />
-                </Link>
-              </div>
-            </div>
-
-            {banners}
-
-            <div style={{ marginBottom: 20 }} data-tour="daily-dashboard">
-              {dashboard}
-            </div>
-
-            <div className="home-calendar-agent-slot">
-              <div className="home-calendar-agent-row">
-                {calendar && <div className="home-calendar-top-wrap">{calendar}</div>}
-                <div className="home-agent-card-wrap" data-tour="limbic-agent">
-                  {agent}
-                </div>
-              </div>
-            </div>
-
-            <div ref={feedSectionRef} style={{ marginBottom: 20, scrollMarginTop: 90 }}>
-              {topicParam && topicDisplayLabel && (
-                <div className="topic-filter-pill">
-                  <span>
-                    Showing results for: <strong>{topicDisplayLabel}</strong>
-                  </span>
-                  <button type="button" aria-label="Clear topic filter" onClick={clearTopicFilter}>
-                    <XIcon size={10} />
-                  </button>
-                </div>
-              )}
-              <SlidingTabs tabs={TYPE_TABS} active={filter} onChange={setFilter} />
-            </div>
-
-            <div data-tour="home-feed">
-              {heroPool.length > 0 && (
-                <div style={{ marginBottom: 16 }}>
-                  <HeroFeed articles={heroPool} />
-                </div>
-              )}
-
-              {TYPE_TABS.map((tab) => {
-                const isActive = tab.id === filter;
-                const tabPanel = panels[tab.id];
-                // Only the active tab can be showing a hero pinned from a previous Refresh
-                // (switching tabs resets the pin to that tab's own fresh selection — see
-                // heroPinKey above), so only its grid needs rechecking against what's
-                // actually on screen as hero right now. selectHomeFeed already dedupes a
-                // tab's own fresh hero+grid pair against each other server-side; this catches
-                // the case that pairing can't see — a grid rotated by Refresh landing on the
-                // same image as the hero that Refresh deliberately left in place.
-                const effectiveHeroPool = isActive ? heroPool : tabPanel.heroPool;
-                const heroImages = new Set(
-                  effectiveHeroPool.map((a) => a.image).filter((img): img is string => !!img)
-                );
-                const gridArticles = isActive
-                  ? resolveGridArticles(tabPanel.gridArticles, tabPanel.gridBackfill, heroImages)
-                  : tabPanel.gridArticles;
-                const showEmptyMessage =
-                  tabPanel.emptyMessage && effectiveHeroPool.length === 0 && gridArticles.length === 0;
-                return (
-                  <div key={tab.id} hidden={!isActive}>
-                    {showEmptyMessage && (
-                      <p style={{ fontSize: 14, color: "var(--color-neutral-700)" }}>{tabPanel.emptyMessage}</p>
-                    )}
-                    <div className="cards-grid home-cards-grid">
-                      {gridArticles.map((a) => (
-                        <ArticleCard key={a.id} article={a} />
-                      ))}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="home-refresh-pill-wrap">
-              <button type="button" className="home-refresh-pill" disabled={pending} onClick={handlePullRefresh}>
-                <RefreshIcon size={13} style={pending ? { animation: "spin 0.8s linear infinite" } : undefined} />
-                {pending ? "Refreshing…" : "Refresh for more"}
-              </button>
+        <div className="home-layout">
+          <div className="home-header">
+            <div>{header}</div>
+            <div className="home-header-actions">
+              <RefreshHomeFeedButton gridArticleFingerprints={panel.gridFingerprints} />
+              {!getTheAppDismissed && <GetTheAppHomeShortcut />}
+              <Link href="/search" className="btn btn-secondary btn-icon" aria-label="Search">
+                <SearchIcon size={17} />
+              </Link>
             </div>
           </div>
 
-          {aside}
+          {banners}
+
+          <div className={question ? "home-top-row" : "home-top-row home-top-row--single"}>
+            <div className="home-top-agent" data-tour="limbic-agent">
+              {agent}
+            </div>
+            {question}
+          </div>
+
+          <div ref={feedSectionRef} className="home-feed-head">
+            <h2 className="home-feed-title">Latest research</h2>
+            <div className="home-feed-tabs" role="group" aria-label="Filter by type">
+              {TYPE_TABS.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  aria-pressed={tab.id === filter}
+                  className={tab.id === filter ? "home-feed-tab is-active" : "home-feed-tab"}
+                  onClick={() => setFilter(tab.id)}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          {topicParam && topicDisplayLabel && (
+            <div className="topic-filter-pill">
+              <span>
+                Showing results for: <strong>{topicDisplayLabel}</strong>
+              </span>
+              <button type="button" aria-label="Clear topic filter" onClick={clearTopicFilter}>
+                <XIcon size={10} />
+              </button>
+            </div>
+          )}
+
+          <div data-tour="home-feed">
+            {heroPool.length > 0 && (
+              <div className="home-hero-wrap">
+                <HeroFeed articles={heroPool} />
+              </div>
+            )}
+
+            {TYPE_TABS.map((tab) => {
+              const isActive = tab.id === filter;
+              const tabPanel = panels[tab.id];
+              // Only the active tab can be showing a hero pinned from a previous Refresh
+              // (switching tabs resets the pin to that tab's own fresh selection — see
+              // heroPinKey above), so only its grid needs rechecking against what's
+              // actually on screen as hero right now. selectHomeFeed already dedupes a
+              // tab's own fresh hero+grid pair against each other server-side; this catches
+              // the case that pairing can't see — a grid rotated by Refresh landing on the
+              // same image as the hero that Refresh deliberately left in place.
+              const effectiveHeroPool = isActive ? heroPool : tabPanel.heroPool;
+              const heroImages = new Set(
+                effectiveHeroPool.map((a) => a.image).filter((img): img is string => !!img)
+              );
+              const gridArticles = isActive
+                ? resolveGridArticles(tabPanel.gridArticles, tabPanel.gridBackfill, heroImages)
+                : tabPanel.gridArticles;
+              const showEmptyMessage =
+                tabPanel.emptyMessage && effectiveHeroPool.length === 0 && gridArticles.length === 0;
+              return (
+                <div key={tab.id} hidden={!isActive}>
+                  {showEmptyMessage && (
+                    <p style={{ fontSize: 14, color: "var(--color-neutral-700)" }}>{tabPanel.emptyMessage}</p>
+                  )}
+                  <div className="cards-grid home-cards-grid">
+                    {gridArticles.map((a) => (
+                      <HomeArticleCard key={a.id} article={a} guideline={guidelineChips[a.id] ?? null} />
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="home-refresh-pill-wrap">
+            <button type="button" className="home-refresh-pill" disabled={pending} onClick={handlePullRefresh}>
+              {pending && <RefreshIcon size={13} style={{ animation: "spin 0.8s linear infinite" }} />}
+              {pending ? "Loading…" : "Load more research"}
+            </button>
+          </div>
         </div>
       </div>
     </PullToRefresh>

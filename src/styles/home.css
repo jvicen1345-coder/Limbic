@@ -1,95 +1,5 @@
-/* — Home hero card's photo-led layout (see components/ArticleCard.tsx HeroArticleCard) —
-   evidence/read-time/date/save sit directly on the image; title/source sit in normal flow
-   right below it (not overlaid — see .hero-card-title below for why), then the summary. */
-.hero-card-media {
-  position: relative;
-  width: 100%;
-  min-height: 320px;
-  height: 320px;
-  overflow: hidden;
-  background: var(--color-neutral-200);
-}
-.hero-card-topleft, .hero-card-topright {
-  position: absolute;
-  top: 14px;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.hero-card-topleft { left: 14px; }
-.hero-card-topright { right: 14px; }
-.hero-card-meta-pill {
-  font-size: var(--fs-11-5);
-  color: #fff;
-  background: rgba(0, 0, 0, 0.4);
-  padding: 4px 10px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-/* SaveButton's own hit target is already a circle (see .btn-icon) — this just gives it a
-   scrim to sit on so it stays legible over any photo, light or dark. */
-.hero-card-save-wrap {
-  display: flex;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.4);
-}
-.hero-card-save-wrap .btn-ghost { color: #fff; }
-.hero-card-save-wrap .btn-ghost:hover { background: rgba(255, 255, 255, 0.18); }
-.hero-card-title {
-  font-family: var(--font-heading);
-  /* var(--font-heading-weight), not a hardcoded 800 — see the h1-h6 rule near the top of
-     this file for why heading weight always goes through the token. */
-  font-weight: var(--font-heading-weight);
-  font-size: 22px;
-  line-height: 1.25;
-  color: var(--color-text);
-  /* Used to sit bottom-anchored on top of the fixed-height photo above, which meant a long
-     title just grew upward past the photo's top edge and got hard-clipped mid-letter by
-     its overflow: hidden — clamped to 3 lines with an ellipsis to avoid that. Now in normal
-     document flow below the photo instead, so it can wrap to however many lines it actually
-     needs — no more clamp, no more cut-off titles, at the cost of a slightly taller card for
-     a long one. */
-}
-.hero-card-source {
-  margin-top: 6px;
-  font-size: 12.5px;
-  color: var(--color-neutral-700);
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-.hero-card-source-sep { opacity: 0.6; }
-@media (max-width: 799px) {
-  .hero-card-media { min-height: 240px; height: 240px; }
-  .hero-card-title { font-size: 19px; }
-}
-/* The zero-count state for Studies/Guidelines (see DailyDashboard.tsx's
-   upToDateWhenZero) — deliberately smaller and lighter than .dashboard-metric-tile's
-   own .card-kicker label above it, so it reads as a quiet aside rather than competing
-   with the label or the bold counts on neighboring tiles. */
-.dashboard-metric-uptodate {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  color: var(--color-neutral-500);
-}
-.dashboard-metric-uptodate span { color: #1f9d5e; }
-/* Day streak/Unfinished's own zero-state (see DailyDashboard.tsx's zeroMessage/zeroIcon) —
-   same quiet, muted treatment as .dashboard-metric-uptodate above, just without that one's
-   hardcoded green (a checkmark reading "up to date" earns green; "start your streak
-   today" isn't a status to celebrate the same way, just a nudge). */
-.dashboard-metric-zero {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  color: var(--color-neutral-500);
-}
-
-/* Home's own "Question of the Day" aside card (see components/HomeQuestionCard.tsx) —
-   select-then-reveal flow with its own option states below. */
+/* Home's own "Question of the Day" card (see components/HomeQuestionCard.tsx) —
+   select-then-reveal flow with its own option states below; choices sit in a 2×2 grid. */
 .home-question-header {
   display: flex;
   align-items: center;
@@ -112,8 +22,8 @@
   color: var(--color-text);
 }
 .home-question-options {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin-bottom: 12px;
 }
@@ -148,12 +58,6 @@
 
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-/* Continue Reading's progress bar (see components/ContinueReadingCard.tsx). */
-.progress-bar-fade-in { animation: fade-in 0.5s ease; }
-
-@media (min-width: 1024px) {
-  .cards-grid.home-cards-grid { gap: 24px; }
-}
 
 /* Home used to pull article.css for this grid and nexus.css for the avatar /
    topic-filter pill (#465). Copies so Home can drop those sheets; article.css
@@ -233,113 +137,6 @@
 .home-refresh-pill:hover { background: var(--color-neutral-100); }
 .home-refresh-pill:disabled { cursor: default; opacity: 0.7; }
 
-/* Calendar widget (see components/LimbicCalendarWidget.tsx) sits beside the Limbic Agent
-   card (see components/LimbicAgentCard.tsx), relocated from the aside — this row replaces
-   what used to be the agent card's own standalone block. Calendar keeps a fixed 340px
-   (#531): the month grid is repeat(7, 1fr) with square day cells, so a wider calendar
-   grows taller in proportion and, because the agent card stretches to match, pushes the
-   feed down. The agent wrap is the fluid half (flex: 1, no max-width) and takes every
-   pixel the calendar doesn't, so the row fills the main column out to the existing
-   1400px page cap instead of stopping at 700px. Side-by-side only when the slot is at
-   least 700px (the 699px container query). Below that (sidebar + aside leave main-col
-   ~212px at an 800px window and ~436px at 1024px) both go full width of the column —
-   that mid-width stack stays full-bleed of the column (#542). The 799px rule still
-   stacks to match .home-row in screens.css, including a wide phone where the slot itself
-   could fit two cards, but the calendar wrap stays at 340px there (#531) so square day
-   cells keep the desktop widget's density instead of growing with the column. The agent
-   card still spans the phone column. With the calendar hidden, the agent wrap is the
-   only child and fills the row on its own. */
-.home-calendar-agent-slot {
-  container-type: inline-size;
-  container-name: home-cal-agent;
-  margin-bottom: 20px;
-}
-/* Side by side, the calendar stays 340px and the agent card takes the rest. Both
-   stretch to the taller one's height, with each card's footer (calendar link / Ask
-   button) pinned to the bottom via margin-top: auto. */
-.home-calendar-agent-row { display: flex; align-items: stretch; gap: 20px; }
-.home-calendar-top-wrap { flex: 0 1 340px; max-width: 340px; min-width: 0; }
-.home-agent-card-wrap { flex: 1; min-width: 0; }
-.home-calendar-top-wrap > .card,
-.home-agent-card-wrap > .card { height: 100%; }
-@container home-cal-agent (max-width: 699px) {
-  .home-calendar-agent-row { flex-direction: column; }
-  .home-calendar-top-wrap,
-  .home-agent-card-wrap {
-    flex: 0 1 auto;
-    width: 100%;
-    max-width: 100%;
-  }
-}
-@media (max-width: 799px) {
-  .home-calendar-agent-row { flex-direction: column; }
-  .home-agent-card-wrap {
-    flex: 0 1 auto;
-    width: 100%;
-    max-width: 100%;
-  }
-  /* Column flex: flex-basis is height, so the 340px cap is max-width, not flex-basis.
-     width:100% still fills a column narrower than 340px. */
-  .home-calendar-top-wrap {
-    flex: 0 1 auto;
-    width: 100%;
-    max-width: 340px;
-  }
-}
-
-/* Agent card body (components/LimbicAgentCard.tsx). .card-body is flex:1 globally, which
-   stretched both the week intro and the empty line to share the height the calendar
-   forces on this card, so "No articles read in the past 7 days." floated between two
-   voids. Those lines stay in their own section; the slack stays between that section
-   and the pinned Ask footer. Topic rows span the fluid card rather than the old 340px
-   measure. */
-.home-agent-card-wrap .card-body { flex: 0 1 auto; }
-.home-agent-week {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.home-agent-tags { display: flex; gap: 6px; flex-wrap: wrap; }
-.home-agent-week-empty {
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.45;
-  opacity: 0.7;
-}
-.home-agent-gaps {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: 6px;
-  width: 100%;
-}
-.home-agent-gaps-label {
-  font-size: var(--fs-10);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-accent-700);
-}
-.home-agent-topic {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 6px 0;
-  text-decoration: none;
-  color: inherit;
-  font-size: 13px;
-}
-.home-agent-topic-label {
-  flex: 1 1 auto;
-  min-width: 0;
-  line-height: 1.35;
-}
-.home-agent-topic-meta { color: var(--color-neutral-700); }
-.home-agent-topic-chevron { color: var(--color-accent-700); flex-shrink: 0; }
-.home-agent-footer { margin-top: auto; padding-top: 4px; }
-
 /* Moved from agent.css — threads teaser card — Home and Search */
 /* — Feed-card Threads teaser (see components/ArticleCard.tsx) — a direct, always-visible
    link into the article's real Threads web, not a hover-revealed preview. */
@@ -356,76 +153,6 @@
   font-family: inherit;
   cursor: pointer;
 }
-/* ---------- Home sidebar: daily insight (components/DailyInsightCard.tsx) ----------
-   One thing worth knowing today, picked from what the reader actually reads and pitched at
-   whether they are a clinician, a student, or reading as a member of the public. The source
-   link is the point of the card rather than a footnote, so it is given its own tappable
-   block at the foot rather than an inline anchor in the prose. */
-.daily-insight-topic {
-  font-family: var(--font-head, inherit);
-  font-size: 15px;
-  font-weight: 650;
-  margin-top: 8px;
-  line-height: 1.25;
-  color: var(--color-text);
-}
-.daily-insight-level {
-  font-size: var(--fs-11);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-neutral-700);
-  margin-top: 2px;
-}
-.daily-insight-body {
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: var(--color-text);
-  margin: 6px 0 0;
-}
-.daily-insight-sowhat {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--color-neutral-700);
-  margin: 8px 0 0;
-}
-.daily-insight-source {
-  display: block;
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid var(--color-border);
-  text-decoration: none;
-  color: inherit;
-}
-.daily-insight-source:hover .daily-insight-source-title,
-.daily-insight-source:focus-visible .daily-insight-source-title {
-  text-decoration: underline;
-}
-.daily-insight-source-label {
-  display: block;
-  font-size: var(--fs-11);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-neutral-700);
-}
-.daily-insight-source-title {
-  display: block;
-  margin-top: 3px;
-  font-size: 12.5px;
-  line-height: 1.4;
-  color: var(--color-accent-700);
-}
-.daily-insight-source-publisher {
-  display: block;
-  margin-top: 2px;
-  font-size: var(--fs-11);
-  color: var(--color-neutral-700);
-}
-/* Long titles in a narrow sidebar: break rather than push the card wider. */
-.daily-insight-source-title,
-.daily-insight-topic {
-  overflow-wrap: anywhere;
-}
-
 /* Get the App Home shortcut — hidden in installed-app display mode to match Profile's
    GetTheAppCard. Two-class hide so this beats `.btn { display: inline-flex }` regardless
    of sheet load order. Presentation-only; iOS navigator.standalone still needs the JS class. */
@@ -433,3 +160,315 @@
 @media (display-mode: standalone) {
   .btn.get-the-app-home-shortcut { display: none; }
 }
+
+/* ---------- Home layout (components/home/HomeFeed.tsx, HomeFeedInteractive.tsx) ----------
+   One full-width column: greeting + header actions, the Limbic Agent / Question of the Day
+   row, then "Latest research" (pill filters on the right), a two-column hero and a
+   three-column grid. Widths come from the column itself (container queries), so the
+   breakpoints hold whether the app sidebar is open or not. */
+.home-layout {
+  container-type: inline-size;
+  container-name: home;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.home-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.home-header-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.home-greeting-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.home-greeting { font-size: 26px; margin: 0; }
+.home-date { font-size: 13px; color: var(--color-neutral-700); margin-top: 2px; }
+
+/* Agent card takes the wider share; Question of the Day sits on the right. */
+.home-top-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 28px;
+}
+.home-top-row--single { grid-template-columns: minmax(0, 1fr); }
+.home-top-row > * { min-width: 0; }
+.home-top-agent > .card { height: 100%; }
+@container home (max-width: 759px) {
+  .home-top-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Limbic Agent card (components/LimbicAgentCard.tsx) — same surface as every other card;
+   the footer stays pinned to the bottom when the question card beside it is taller. */
+.home-agent-card { border: 1px solid var(--color-divider); }
+.home-agent-head { display: flex; align-items: center; gap: 8px; }
+.home-agent-text { margin: 0; font-size: 13px; line-height: 1.5; color: var(--color-neutral-700); }
+.home-agent-week { display: flex; flex-direction: column; gap: 6px; }
+.home-agent-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.home-agent-week-empty { margin: 0; font-size: 12.5px; line-height: 1.45; opacity: 0.7; }
+.home-agent-gaps { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.home-agent-gaps-label {
+  font-size: var(--fs-10);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent-700);
+}
+.home-agent-topics { display: flex; flex-wrap: wrap; gap: 8px; }
+.home-agent-topic {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-neutral-100);
+  color: var(--color-text);
+  font-size: 12.5px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+a.home-agent-topic:hover { background: var(--color-accent-100); }
+.home-agent-topic-meta { color: var(--color-neutral-700); white-space: pre; }
+.home-agent-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+.home-agent-ask { font-size: 12.5px; border-radius: 999px; }
+.home-agent-continue {
+  font-size: 12.5px;
+  border-radius: 999px;
+  min-width: 0;
+  max-width: 100%;
+}
+.home-agent-continue-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.home-agent-continue-progress {
+  flex-shrink: 0;
+  font-size: var(--fs-11);
+  color: var(--color-neutral-700);
+}
+
+/* "Latest research" heading with the type filters as pills on the right. */
+.home-feed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  scroll-margin-top: 90px;
+}
+.home-feed-title { margin: 0; font-size: 20px; }
+.home-feed-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+.home-feed-tabs::-webkit-scrollbar { display: none; }
+.home-feed-tab {
+  flex: none;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--color-divider);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.home-feed-tab:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
+.home-feed-tab.is-active {
+  background: var(--color-accent-100);
+  border-color: var(--color-accent);
+  color: var(--color-accent-800);
+  font-weight: 600;
+}
+.home-feed-tab:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+@media (pointer: coarse) {
+  .home-feed-tab { min-height: 36px; }
+}
+
+/* Hero (components/ArticleCard.tsx HeroArticleCard): photo left, text right. */
+.home-hero-wrap { margin-bottom: 16px; }
+.card.hero-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-divider);
+}
+.hero-card-media {
+  position: relative;
+  min-height: 300px;
+  overflow: hidden;
+  background: var(--color-neutral-200);
+}
+.hero-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 24px;
+  min-width: 0;
+}
+.hero-card-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  font-size: var(--fs-11-5);
+  color: var(--color-neutral-700);
+}
+.hero-card-meta > .tag { flex: none; overflow-wrap: normal; }
+.hero-card-save { margin-left: auto; }
+.hero-card-title {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--color-text);
+}
+.hero-card-source { font-size: 12.5px; color: var(--color-neutral-700); }
+.hero-card-summary {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text);
+  opacity: 0.85;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.hero-card-cta {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-accent-700);
+}
+@container home (max-width: 699px) {
+  .card.hero-card { grid-template-columns: minmax(0, 1fr); }
+  .hero-card-media { min-height: 220px; }
+  .hero-card-body { padding: 16px 18px 18px; }
+  .hero-card-title { font-size: 19px; }
+}
+
+/* Grid: three columns on a wide column, two in the middle, one on a phone. */
+.cards-grid.home-cards-grid { gap: 16px; }
+@container home (min-width: 900px) {
+  .cards-grid.home-cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container home (min-width: 560px) and (max-width: 899px) {
+  .cards-grid.home-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container home (max-width: 559px) {
+  .cards-grid.home-cards-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Grid card (components/home/HomeArticleCard.tsx). ArticleImage sets its own rounded
+   corners inline; the photo here bleeds to the card's edges instead. */
+.card.home-grid-card {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-divider);
+}
+.home-grid-card-media {
+  position: relative;
+  min-height: 150px;
+  background: var(--color-neutral-200);
+}
+.home-grid-card-media > div,
+.home-grid-card-media > img { border-radius: 0 !important; }
+.home-grid-card-save {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.4);
+}
+.home-grid-card-save .btn-ghost { color: #fff; }
+.home-grid-card-save .btn-ghost:hover { background: rgba(255, 255, 255, 0.18); }
+.home-grid-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px 14px;
+  flex: 1;
+  min-width: 0;
+}
+.home-grid-card-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--fs-11);
+}
+.home-grid-card-kicker {
+  font-weight: 700;
+  color: var(--color-accent-700);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.home-grid-card-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  color: var(--color-neutral-700);
+}
+.home-grid-card-new { font-weight: 700; color: var(--color-accent-700); }
+.home-grid-card-read { display: inline-flex; align-items: center; gap: 3px; }
+.home-grid-card-title {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--color-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.home-grid-card-source {
+  font-size: var(--fs-11-5);
+  color: var(--color-neutral-700);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.home-guideline-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  max-width: 100%;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, #d9a400 45%, transparent);
+  background: color-mix(in srgb, #d9a400 12%, transparent);
+  color: color-mix(in srgb, #d9a400 75%, var(--color-text));
+  font-size: var(--fs-10-5);
+  text-decoration: none;
+}
+.home-guideline-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home-guideline-chip svg { flex-shrink: 0; }
+.home-guideline-chip:hover { border-color: #d9a400; }

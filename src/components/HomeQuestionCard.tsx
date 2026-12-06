@@ -15,8 +15,8 @@ export interface HomeQuestionData {
   initialSelectedIndex: number | null;
 }
 
-/** Home's own general-audience "Question of the Day" — sits second in the right sidebar,
- *  right below Continue Reading (see components/HomeFeed.tsx). Distinct from Limbic
+/** Home's own general-audience "Question of the Day" — sits beside the Limbic Agent card
+ *  at the top of Home (see components/home/HomeFeed.tsx), choices in a 2×2 grid. Distinct from Limbic
  *  Boards' student-facing daily question (see BoardQuestionCard.tsx): general-public
  *  content, no domain label, and a two-step select-then-reveal flow instead of revealing
  *  the instant a choice is picked — a reader can change their mind before committing. */

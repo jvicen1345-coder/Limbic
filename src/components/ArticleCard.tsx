@@ -118,8 +118,9 @@ export function ArticleCard({ article }: { article: ArticleCardModel }) {
 }
 
 /** The Home hero: HeroFeed only ever hands this an image-having article (see
- *  HomeFeed's heroPool). When there's an image, title/source/evidence sit on the photo
- *  itself; the space below stays to the summary. */
+ *  HomeFeed's heroPool). With an image it is a two-column card — the photo on the left,
+ *  tags/date/save, title, source, summary and a "Read the breakdown" cue on the right
+ *  (stacked on phones). The whole card is the title link's stretched hit area. */
 export function HeroArticleCard({ article }: { article: ArticleCardModel }) {
   const href = `/article/${article.id}`;
   if (!article.image) {
@@ -152,45 +153,39 @@ export function HeroArticleCard({ article }: { article: ArticleCardModel }) {
   }
 
   return (
-    <div className="card elev-md card-hoverable article-card" style={{ padding: 0, overflow: "hidden" }}>
+    <div className="card elev-md card-hoverable article-card hero-card">
       <div className="hero-card-media">
         <ArticleImage
           key={article.id}
           src={article.image}
           fill
           priority
-          sizes="(max-width: 799px) 100vw, 900px"
+          sizes="(max-width: 799px) 100vw, 640px"
         />
-        <div className="hero-card-topleft">
+      </div>
+      <div className="hero-card-body">
+        <div className="hero-card-meta">
           <span className={article.typeTagClass}>{article.specialtyLabel}</span>
           {article.evidenceLevel && <EvidenceBadge level={article.evidenceLevel} size="sm" />}
           <span className="article-card__interactive">
             <OpenAccessPill doi={article.doi} />
           </span>
-        </div>
-        <div className="hero-card-topright">
-          <span className="hero-card-meta-pill">{article.dateLabel}</span>
-          <span className="hero-card-save-wrap article-card__interactive">
+          <span className="hero-card-date">{article.dateLabel}</span>
+          {article.isNew && <NewBadge />}
+          {article.isRead && <ReadBadge />}
+          <span className="hero-card-save article-card__interactive">
             <SaveButton articleId={article.id} saved={article.saved} size="md" article={article} />
           </span>
         </div>
-      </div>
-      <div style={{ padding: "16px 20px 0", textAlign: "center" }}>
         <Link href={href} className="hero-card-title article-card__title">
           {article.title}
         </Link>
-        <div className="hero-card-source" style={{ justifyContent: "center" }}>
-          {article.source}
-          {(article.isNew || article.isRead) && <span className="hero-card-source-sep">·</span>}
-          {article.isNew && <NewBadge />}
-          {article.isRead && <ReadBadge />}
-        </div>
+        <div className="hero-card-source">{article.source}</div>
         <TrustLine trust={article.trust} />
-      </div>
-      <div style={{ padding: "10px 20px 18px", textAlign: "center" }}>
-        <p className="card-body" style={{ fontSize: 15, margin: "0 auto" }}>
-          {article.summary}
-        </p>
+        <p className="hero-card-summary">{article.summary}</p>
+        <span className="hero-card-cta" aria-hidden="true">
+          Read the breakdown →
+        </span>
       </div>
     </div>
   );

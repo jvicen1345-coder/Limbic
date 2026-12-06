@@ -85,16 +85,9 @@ const WELCOME_TOUR: Tour = {
       position: "right",
     },
     {
-      id: "daily-dashboard",
-      title: "Your Daily Dashboard",
-      description: "New studies and guidelines today, your reading streak, CE hours, and what's still unread — at a glance.",
-      target: '[data-tour="daily-dashboard"]',
-      position: "bottom",
-    },
-    {
       id: "limbic-agent",
       title: "Limbic Agent",
-      description: "A personalized read on your week — what you've covered and the topics you haven't touched yet.",
+      description: "A personalized read on your week — what you've covered, the topics you haven't touched yet, and where to pick up reading.",
       target: '[data-tour="limbic-agent"]',
       position: "bottom",
     },

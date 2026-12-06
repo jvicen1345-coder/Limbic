@@ -1,5 +1,4 @@
 import { test, expect } from "@playwright/test";
-import { freshEmail, signUpAndEnterApp } from "./helpers";
 import { candidateArticles, fallbackInsight, readerLevelOf } from "@/lib/daily-insight";
 import type { Article } from "@/lib/types";
 
@@ -65,24 +64,4 @@ test.describe("daily insight selection", () => {
     expect(readerLevelOf({ ...base, school: "Some DPT Program" })).toBe("student");
     expect(readerLevelOf(base)).toBe("general");
   });
-});
-
-test("Home shows the insight, and its source link is a real absolute URL", async ({ page }) => {
-  const email = freshEmail("insight");
-  await signUpAndEnterApp(page, email);
-  await page.goto("/home");
-
-  const card = page.locator(".daily-insight-card");
-  await expect(card).toHaveCount(1);
-
-  const link = card.locator("a.daily-insight-source");
-  await expect(link).toHaveCount(1);
-  const href = await link.getAttribute("href");
-  expect(href, "the source link has no href").toBeTruthy();
-  // Absolute and openable — the whole point of the card.
-  expect(() => new URL(href!)).not.toThrow();
-  expect(new URL(href!).protocol, `source link is not http(s): ${href}`).toMatch(/^https?:$/);
-  // Opens off-site safely.
-  await expect(link).toHaveAttribute("target", "_blank");
-  await expect(link).toHaveAttribute("rel", /noopener/);
 });
