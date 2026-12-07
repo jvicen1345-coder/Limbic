@@ -108,7 +108,7 @@ export function LandingPage() {
       </nav>
 
       <section className="landing-hero">
-        <h1 className="landing-hero-headline">Physical therapy research, for the people who practice it and the people it helps.</h1>
+        <h1 className="landing-hero-headline">The research, the profession, and the public. Finally in one place.</h1>
         <p className="landing-hero-subheadline">
           Limbic keeps PTs and students current, and explains the same studies to patients in plain language.
         </p>
