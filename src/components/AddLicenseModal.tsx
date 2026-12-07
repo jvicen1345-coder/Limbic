@@ -147,7 +147,7 @@ export function AddLicenseModal({
             <p className="license-modal-helper">Your Limbic account name: {accountName}</p>
             {nameMismatch && (
               <p className="license-modal-warning">
-                This name does not match your Limbic account name. Please ensure the name you enter matches your license exactly.
+                This doesn&rsquo;t match your Limbic account name. Enter it exactly as it appears on your license.
               </p>
             )}
           </div>

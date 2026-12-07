@@ -118,8 +118,8 @@ export default async function HepPage({
             actually locking a licensed-but-not-Pro clinician out of building programs. */}
         {!user.isPro && (
           <div className="free-tool-banner" style={{ marginBottom: 22 }}>
-            Build and assign home exercise programs to your patients. Exercise images and videos are available with
-            LimbicPRO — <a href="/profile/membership">$10/month</a>.
+            Build home exercise programs and assign them to patients. Exercise images and videos come with LimbicPRO,{" "}
+            <a href="/profile/membership">$10/month</a>.
           </div>
         )}
 

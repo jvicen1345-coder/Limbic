@@ -26,8 +26,7 @@ export default async function ClinicSetupPage() {
           <LockIcon size={22} style={{ color: "var(--color-migration-gold)" }} />
           <div style={{ fontFamily: "var(--font-heading)", fontSize: 18, marginTop: 10 }}>Clinic PRO Required</div>
           <p style={{ fontSize: 13, color: "var(--color-neutral-700)", margin: "8px 0 4px", maxWidth: 380 }}>
-            Setting up a clinic team is available to Clinic PRO members — invite clinicians, share reporting, and
-            manage seats from one team dashboard.
+            Clinic PRO lets you invite clinicians, share reporting and manage seats from one team dashboard.
           </p>
           <Link href="/profile/membership" className="btn btn-primary">
             Upgrade to Clinic PRO

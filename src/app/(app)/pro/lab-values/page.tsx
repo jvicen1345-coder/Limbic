@@ -19,8 +19,8 @@ export default async function ProClinicalReferencePage() {
       <FreeToolBanner isPro={user.isPro} />
       <h1 style={{ fontSize: 24, margin: "0 0 4px" }}>Clinical Reference</h1>
       <p style={{ fontSize: 13, color: "var(--color-neutral-700)", margin: "0 0 16px" }}>
-        Outcome measures, decision rules, red flag screening, special tests, lab values, medications, and
-        terminology — every free clinical-reference tool in one place.
+        Every free reference tool: outcome measures, decision rules, red flags, special tests, lab values,
+        medications and terminology.
       </p>
 
       <ClinicalReferenceTabs initialProfiles={profiles} />

@@ -67,9 +67,8 @@ export function ArticleHistogramExplorer({ studyInput, submitRef }: { studyInput
     <div className="card elev-sm">
       <div className="card-kicker">Article Histogram Explorer</div>
       <p className="card-body" style={{ marginTop: 2 }}>
-        Reads the study pasted into the Study field above and picks out its reported variables — pick one to see an
-        approximate distribution, reconstructed from the article&rsquo;s own summary statistics, the same shape-first
-        habit the guide below teaches.
+        Pick a variable from the study above to see its approximate distribution, rebuilt from the paper&rsquo;s own
+        summary statistics.
       </p>
 
       <button type="button" className="btn btn-primary" disabled={!canFind} onClick={handleFind} style={{ marginTop: 12 }}>

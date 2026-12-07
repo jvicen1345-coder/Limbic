@@ -588,7 +588,7 @@ export default async function StudentAtriumPage() {
               <Link href="/student/wellness" className="atrium-resource-card">
                 <span className="atrium-resource-icon"><HeartIcon size={18} /></span>
                 <p className="atrium-resource-title">Mental Wellness</p>
-                <p className="atrium-resource-desc">Resources and support for the mental demands of the DPT journey.</p>
+                <p className="atrium-resource-desc">Support for the stress of DPT school.</p>
               </Link>
             </div>
           ) : (

@@ -50,7 +50,7 @@ export function LimbicAgentCard({
       </div>
 
       {!hasHistory ? (
-        <p className="home-agent-text">Start reading to unlock your personalized insights.</p>
+        <p className="home-agent-text">Read a few articles and this card will start tracking what you cover.</p>
       ) : (
         <>
           <div className="home-agent-week">

@@ -75,7 +75,7 @@ export default async function SignInPage({
           margin: "-8px 0 4px",
         }}
       >
-        Empowering clinicians with personalized knowledge to advance healthcare.
+        Physical therapy research, kept current.
       </p>
       {errorMessage && (
         <p

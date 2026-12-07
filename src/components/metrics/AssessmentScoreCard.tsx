@@ -39,8 +39,8 @@ export function AssessmentScoreCard({ profile }: { profile: WellnessProfile }) {
     <div className="wellness-calc-card" style={{ marginBottom: 24 }}>
       <div className="wellness-calc-title">Your Functional Fitness Score</div>
       <p className="wellness-calc-desc">
-        Enter your results from the Single Leg Stance, Sit and Rise, and Wall Sit tests below to see a combined score, rated on the same
-        Poor / Fair / Good / Excellent scale used throughout this page&rsquo;s norms tables.
+        Enter your Single Leg Stance, Sit and Rise, and Wall Sit results for a combined score, rated Poor to Excellent like the
+        tables below.
       </p>
 
       {!hasProfile ? (

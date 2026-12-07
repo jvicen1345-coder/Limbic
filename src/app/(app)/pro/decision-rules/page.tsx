@@ -16,8 +16,7 @@ export default async function ProScreeningDecisionPage() {
       <FreeToolBanner isPro={user.isPro} />
       <h1 style={{ fontSize: 24, margin: "0 0 4px" }}>Screening & Decision Support</h1>
       <p style={{ fontSize: 13, color: "var(--color-neutral-700)", margin: "0 0 16px" }}>
-        Evidence-based decision rules and red flag screening to guide clinical reasoning, imaging decisions, and
-        referral criteria.
+        Decision rules and red flag screens for imaging and referral calls.
       </p>
 
       <ScreeningDecisionTabs />

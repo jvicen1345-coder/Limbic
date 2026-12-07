@@ -19,9 +19,9 @@ export default function EvidenceHubPage() {
         <p className="evidence-kicker">Free · No account needed</p>
         <h1>Physical therapy research, made readable</h1>
         <p className="evidence-hero-lede">
-          Every study here is broken down into what the researchers asked, who they studied, what they found, and what it
-          means — with a version for clinicians, for students, and for patients. Tap any underlined term for a
-          plain-language explanation.
+          Each study is broken down into what the researchers asked, who they studied, what they found and what it
+          means, written separately for clinicians, students and patients. Tap an underlined term for a plain
+          explanation.
         </p>
       </section>
 
@@ -70,8 +70,8 @@ export default function EvidenceHubPage() {
       <section className="evidence-cta card">
         <h2>For clinicians and students</h2>
         <p>
-          Sign in for a personalized research feed with a breakdown of every study you open, outcome-measure calculators,
-          special tests, a home exercise program builder, and board-style practice questions linked from each study.
+          Sign in for a research feed matched to your interests, plus outcome-measure calculators, special tests, a
+          home exercise program builder and board-style questions linked from each study.
         </p>
         <Link href="/sign-in" className="btn btn-primary">
           Sign in or create a free account

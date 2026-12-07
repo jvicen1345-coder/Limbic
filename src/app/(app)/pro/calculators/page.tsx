@@ -50,7 +50,7 @@ export default async function ProCalculatorsPage() {
           exactly what the step is about. */}
       <h1 data-tour="pro-calculators" style={{ fontSize: 24, margin: "0 0 4px" }}>Outcome Measures</h1>
       <p style={{ fontSize: 13, color: "var(--color-neutral-700)", margin: "0 0 20px" }}>
-        Validated outcome measures and functional assessments, scored and interpreted in real time.
+        Validated outcome measures, scored and interpreted as you enter them.
       </p>
 
       <CalculatorWorkspace initialProfiles={profiles}>

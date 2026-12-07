@@ -20,7 +20,7 @@ export default async function ExerciseLibraryPage() {
     <div className="screen-pad" style={{ maxWidth: 1040, margin: "0 auto" }}>
       <h1 style={{ fontSize: 24, margin: "0 0 4px" }}>Exercise Library</h1>
       <p style={{ fontSize: 13, color: "var(--color-neutral-700)", margin: "0 0 14px" }}>
-        Impactful, functional exercises for general health, and how reps and load relate to your training goal.
+        Everyday exercises for general health, and how many reps and how much weight suit your goal.
       </p>
 
       <ExerciseLibraryTabs goal={goal} />

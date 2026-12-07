@@ -21,8 +21,8 @@ export default async function WellnessAgentPage() {
           <LockIcon size={22} style={{ color: "var(--color-migration-gold)" }} />
           <div style={{ fontFamily: "var(--font-heading)", fontSize: 18, marginTop: 10 }}>Available with Limbic Wellness+</div>
           <p style={{ fontSize: 13, color: "var(--color-neutral-700)", margin: "8px 0 18px", maxWidth: 380 }}>
-            Chat with Limbic Agent Wellness for personalized exercise and nutrition guidance, grounded in current PT research, included
-            with LimbicWellness+ or LimbicPRO.
+            Ask about exercise and nutrition and get answers based on current PT research. Included with
+            LimbicWellness+ or LimbicPRO.
           </p>
           <Link href="/wellness/membership" className="btn btn-primary">
             Upgrade to Wellness+

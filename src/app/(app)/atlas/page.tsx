@@ -23,8 +23,7 @@ export default async function AtlasPage() {
     <div className="atlas-page">
       <h1 className="atlas-page-title">Limbic Atlas</h1>
       <p className="atlas-page-subtitle">
-        Interactive clinical anatomy — click any region to explore muscles, conditions, special tests, and board
-        pearls.
+        Click a region to see its muscles, conditions, special tests and board pearls.
       </p>
       <p className="atlas-page-note">Free users see preview content. Full access with Limbic Student or LimbicPRO.</p>
 

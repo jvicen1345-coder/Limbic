@@ -131,7 +131,7 @@ export default async function BoardsHubPage() {
     return (
       <BoardsFrame title="Question of the Day">
         <p style={{ fontSize: 13, color: "var(--color-neutral-700)", margin: "24px 0 16px" }}>
-          A board-style question for clinicians to keep sharp on, the rest of Limbic Boards is a student product.
+          A daily board-style question to stay sharp. The rest of Limbic Boards is for students.
         </p>
         <BoardQuestionCard
           dateKey={dateKey}
@@ -148,7 +148,7 @@ export default async function BoardsHubPage() {
     return (
       <BoardsFrame title="Limbic Boards">
         <p style={{ fontSize: 13, color: "var(--color-neutral-700)", margin: "24px 0 16px" }}>
-          Your NPTE prep hub, a board-style question and a term to lock in every day, building toward exam day.
+          NPTE prep: a board-style question and a new term every day until exam day.
         </p>
         <LimbicStudentGate toolName="Limbic Boards" />
       </BoardsFrame>

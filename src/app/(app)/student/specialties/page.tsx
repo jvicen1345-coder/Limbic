@@ -17,8 +17,7 @@ export default async function SpecialtyTracksHubPage() {
     <div className="screen-pad atrium-page" style={{ maxWidth: 960 }}>
       <h1 style={{ fontSize: 26, margin: "0 0 6px" }}>Specialty Tracks</h1>
       <p style={{ fontSize: 14, color: "var(--color-neutral-700)", maxWidth: 640, lineHeight: 1.5, margin: 0 }}>
-        Six major areas of physical therapy practice, built for DPT students preparing for rotations, boards, and career
-        focus.
+        The six main areas of PT practice, for rotations, boards and choosing a direction.
       </p>
 
       {!hasStudentAccess(user) ? (

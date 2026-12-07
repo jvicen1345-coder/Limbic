@@ -51,8 +51,7 @@ export default async function OnboardingNamePage({
         <div className="card-kicker">Welcome to Limbic</div>
         <div className="card-title">What&rsquo;s your name?</div>
         <p className="card-body" style={{ marginTop: 2 }}>
-          Let us know who you are before you get started — you can change this anytime from
-          Profile.
+          You can change it later in Profile.
         </p>
 
         {errorMessage && (

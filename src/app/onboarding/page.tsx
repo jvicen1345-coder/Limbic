@@ -37,8 +37,7 @@ export default async function OnboardingPage() {
         <div className="card-kicker">Welcome to Limbic</div>
         <div className="card-title">What are you interested in?</div>
         <p className="card-body" style={{ marginTop: 2 }}>
-          Pick a few topics to curate your home feed; you can change these anytime from
-          Profile.
+          Pick a few topics for your home feed. You can change them later in Profile.
         </p>
 
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 16 }}>

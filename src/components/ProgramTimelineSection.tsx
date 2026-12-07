@@ -167,7 +167,7 @@ export function ProgramTimelineSection({
     <div className="card elev-sm" style={{ marginBottom: 18 }}>
       <div className="card-kicker">Program Timeline</div>
       <p className="card-body" style={{ marginTop: 2 }}>
-        Your DPT journey — used to personalize your Atrium experience
+        Your program dates, used to fill in the Atrium.
       </p>
 
       <div className="card-kicker" style={{ marginTop: 14 }}>

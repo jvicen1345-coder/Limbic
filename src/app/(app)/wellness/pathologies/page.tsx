@@ -12,7 +12,7 @@ export default async function CommonPathologiesPage() {
     <div className="screen-pad" style={{ maxWidth: 900, margin: "0 auto" }}>
       <h1 style={{ fontSize: 24, margin: "0 0 4px" }}>Common Pathologies</h1>
       <p style={{ fontSize: 13, color: "var(--color-neutral-700)", margin: "0 0 14px" }}>
-        Plain-language explanations of conditions people commonly ask about, each with a video to help it click.
+        Common conditions explained in plain language, each with a short video.
       </p>
       <div className="vitals-disclaimer">
         This is general education, not a diagnosis. Talk to a physician or a licensed physical therapist about symptoms you&rsquo;re

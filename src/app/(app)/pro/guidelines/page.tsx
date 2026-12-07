@@ -16,7 +16,7 @@ export default async function ProGuidelinesPage() {
       <FreeToolBanner isPro={user.isPro} />
       <h1 style={{ fontSize: 24, margin: "0 0 4px" }}>Clinical Practice Guidelines</h1>
       <p style={{ fontSize: 13, color: "var(--color-neutral-700)", margin: "0 0 16px" }}>
-        APTA, AAOS, NICE, and other evidence-based clinical practice guidelines, key recommendations at a glance.
+        Key recommendations from APTA, AAOS, NICE and other clinical practice guidelines.
       </p>
 
       <GuidelinesLibrary />

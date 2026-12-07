@@ -18,8 +18,7 @@ export function RpeScaleCard() {
     <div className="wellness-calc-card">
       <div className="wellness-calc-title">RPE Scale, Rate of Perceived Exertion</div>
       <p className="wellness-calc-desc">
-        Not a calculator, an interactive reference. The Borg RPE scale runs from 6 (no exertion) to 20 (maximal effort). Tap a number
-        below to see what it means.
+        The Borg RPE scale runs from 6 (no exertion) to 20 (maximal effort). Tap a number to see what it means.
       </p>
 
       <div className="wellness-rpe-scale">

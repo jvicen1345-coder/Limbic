@@ -255,9 +255,8 @@ export default async function WellnessOverviewPage() {
             </Link>
           </div>
           <p className="wellness-profile-setup-copy">
-            Your age, height, weight, and biological sex are what the BMI, heart-rate, VO2 Max, and macro calculators
-            compute from, and what Assess Yourself scores against. Add them once here and every one of them starts
-            working &mdash; all optional, all private to you.
+            The BMI, heart-rate, VO2 Max and macro calculators, and Assess Yourself, all need your age, height, weight
+            and biological sex. Add them once here. Everything is optional and only you can see it.
           </p>
           <BodyMetricsCard initial={profile} compact />
         </div>

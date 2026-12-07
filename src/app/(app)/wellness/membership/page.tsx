@@ -33,7 +33,7 @@ export default async function WellnessMembershipPage({
       <p style={{ fontSize: 13, color: "var(--color-neutral-700)", margin: "0 0 16px" }}>
         {user.isWellnessPlus
           ? "You're a LimbicWellness+ member, thanks for supporting Limbic."
-          : "Unlock Limbic Agent Wellness and support Limbic's Health & Wellness content."}
+          : "Get Limbic Agent Wellness and help fund the Health & Wellness section."}
       </p>
 
       {checkout === "success" && (
@@ -108,9 +108,9 @@ export default async function WellnessMembershipPage({
           <>
             <div className="card-kicker">What you get</div>
             <p className="card-body" style={{ marginTop: 6 }}>
-              LimbicWellness+ unlocks Limbic Agent Wellness, evidence based exercise and nutrition guidance in a warm,
-              conversational chat. It&rsquo;s also a way to support Limbic&rsquo;s Health &amp; Wellness content, with early
-              access to whatever we build here next. Cancel any time.
+              LimbicWellness+ gets you Limbic Agent Wellness, a chat for exercise and nutrition questions answered from
+              the research. It also supports the Health &amp; Wellness section, and you get early access to what we
+              build next. Cancel any time.
             </p>
             {/* Each plan carries its own renewal terms rather than one shared line: the
                 monthly and yearly options renew on different cadences, and the disclosure

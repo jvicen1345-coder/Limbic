@@ -214,9 +214,9 @@ export function AgentClient({ initialQuestion }: { initialQuestion?: string } = 
         <span>
           <strong>Clinical decision support, not diagnosis.</strong>{" "}
           {AGENT_DEMO_MODE
-            ? "Sample reasoning web, full AI-generated answers for your own questions are coming soon. "
+            ? "This is a sample. Answers to your own questions are coming soon. "
             : ""}
-          Never diagnoses, never recommends medication, always defer to your own direct patient assessment.
+          It won&rsquo;t diagnose or recommend medication. Your own assessment of the patient comes first.
         </span>
       </div>
 

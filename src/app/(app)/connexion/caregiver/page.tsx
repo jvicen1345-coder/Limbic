@@ -29,8 +29,8 @@ const CAREGIVER_MODULES = [
   },
   {
     title: "Home Safety Checklist",
-    oneLiner: "A comprehensive room-by-room checklist covering the whole home.",
-    body: "A comprehensive room-by-room checklist covering entryways, bathrooms, bedrooms, kitchen, stairs, lighting, and mobility pathways.",
+    oneLiner: "A room-by-room checklist for the whole home.",
+    body: "A room-by-room checklist: entryways, bathrooms, bedrooms, kitchen, stairs, lighting and walkways.",
     hasDownload: true,
   },
   {
@@ -120,9 +120,8 @@ export default async function ConnexionCaregiverPage() {
       <div className="connexion-assessment-card">
         <div className="connexion-assessment-title">Need a Professional Assessment?</div>
         <p className="connexion-assessment-body">
-          The Connexion Method offers comprehensive in-home safety assessments in Orange County, California. A
-          licensed PT evaluates your home environment and provides a written report with prioritized
-          recommendations.
+          The Connexion Method offers in-home safety assessments in Orange County, California. A licensed PT
+          looks over your home and gives you a written report, most important fixes first.
         </p>
         <Link href="/connexion" className="btn btn-primary" style={{ alignSelf: "flex-start" }}>
           Learn More

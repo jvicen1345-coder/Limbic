@@ -34,9 +34,8 @@ export function ArticleToolsPanel() {
       <div className="card elev-sm">
         <div className="card-kicker">Study</div>
         <p className="card-body" style={{ marginTop: 2 }}>
-          Paste a PubMed link, PMID, DOI, or citation once — both tools below read from it. The Generalizability
-          Checker also accepts a plain description of the study&rsquo;s population here instead, if you&rsquo;d
-          rather not look one up.
+          Paste a PubMed link, PMID, DOI or citation once and both tools below use it. The Generalizability Checker
+          also takes a plain description of the study population.
         </p>
         <div className="field" style={{ marginTop: 12 }}>
           <label htmlFor="shared-study-input">Study — link, PMID, DOI, citation, or a description of its population</label>

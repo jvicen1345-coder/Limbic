@@ -3,18 +3,18 @@ import { LogoIcon } from "@/components/icons";
 
 const AUDIENCE_CARDS = [
   {
-    title: "Built for the DPT journey",
-    body: "From orientation to boards prep to your first clinical rotation, Limbic keeps you sharp every step of the way.",
+    title: "For DPT students",
+    body: "From orientation through boards prep and your first rotation.",
     label: "Limbic Student",
   },
   {
     title: "LimbicPRO",
-    body: "Free clinical reference for every PT — calculators, decision rules, special tests, and guidelines. Upgrade for AI decision support, Force Lab, and your patient dashboard.",
+    body: "Free calculators, decision rules, special tests and guidelines for every PT. Upgrade for AI decision support, Force Lab and a patient dashboard.",
     label: "LimbicPRO",
   },
   {
-    title: "Health guidance that actually makes sense",
-    body: "Evidence-based tools and education backed by the same research your physical therapist uses.",
+    title: "Health guidance in plain English",
+    body: "Built on the same research your physical therapist reads.",
     label: "Limbic Wellness+",
   },
 ];
@@ -22,19 +22,19 @@ const AUDIENCE_CARDS = [
 const FEATURES = [
   {
     name: "Limbic Agent",
-    body: "Clinical decision support grounded in current evidence. Never a diagnosis. Always a starting point.",
+    body: "Clinical decision support based on current evidence. A starting point, not a diagnosis.",
   },
   {
     name: "Limbic Boards",
-    body: "Daily NPTE sharpening. Term of the day. Board question. Case of the day.",
+    body: "A board question, a term and a case every day for NPTE prep.",
   },
   {
     name: "Limbic Threads",
-    body: "Every article connected to the research it came from. Follow the evidence anywhere.",
+    body: "Every article linked to the studies behind it.",
   },
   {
     name: "Limbic Games",
-    body: "Daily habit-building games that make staying current feel less like studying.",
+    body: "Short daily games, so keeping up feels less like studying.",
   },
 ];
 
@@ -108,10 +108,9 @@ export function LandingPage() {
       </nav>
 
       <section className="landing-hero">
-        <h1 className="landing-hero-headline">The research, the profession, and the public. Finally in one place.</h1>
+        <h1 className="landing-hero-headline">Physical therapy research, for the people who practice it and the people it helps.</h1>
         <p className="landing-hero-subheadline">
-          The only platform that keeps physical therapy professionals current and connected, while making that
-          same knowledge accessible to the patients and public they serve.
+          Limbic keeps PTs and students current, and explains the same studies to patients in plain language.
         </p>
         <div className="landing-hero-ctas">
           <Link href="/sign-in" className="landing-btn landing-btn-primary landing-btn-lg">
@@ -141,7 +140,7 @@ export function LandingPage() {
       </section>
 
       <section className="landing-features">
-        <h2 className="landing-section-heading">Everything in one place</h2>
+        <h2 className="landing-section-heading">What&rsquo;s inside</h2>
         <div className="landing-features-grid">
           {FEATURES.map((f) => (
             <div className="landing-feature-card" key={f.name}>
@@ -153,11 +152,8 @@ export function LandingPage() {
       </section>
 
       <section className="landing-demo">
-        <p className="landing-demo-eyebrow">See It In Action</p>
+        <p className="landing-demo-eyebrow">Tour</p>
         <h2 className="landing-section-heading">Watch the 55-second tour</h2>
-        <p className="landing-demo-body">
-          See how Limbic works for students, clinicians, and the public — all in one platform.
-        </p>
         {/* Two native <video> elements, swapped with CSS (not <source media>, which browsers
             dropped for video). Desktop keeps the 16:9 two-up cut filling the section; below
             640px the page serves the existing 9:16 stacked cut in a phone-width frame so the
@@ -180,16 +176,14 @@ export function LandingPage() {
           webm="/limbic-tour-9x16.webm"
           mp4="/limbic-tour-9x16.mp4"
         />
-        <p className="landing-demo-note">
-          No sound needed. Everything is on screen.
-        </p>
+        <p className="landing-demo-note">No sound needed.</p>
       </section>
 
       <section className="landing-founding">
         <h2 className="landing-founding-heading">The people who believed first</h2>
         <p className="landing-founding-body">
-          Limbic is launching August 17th, 2026. Twenty-five founding spots are available, lifetime access for the
-          people who back Limbic from day one. This is not equity. This is recognition.
+          Twenty-five founding spots, each with lifetime access, for the people who back Limbic early. It&rsquo;s
+          recognition, not equity.
         </p>
         <Link href="/founding-funders" className="landing-btn landing-btn-gold landing-btn-lg">
           See Founding Funders

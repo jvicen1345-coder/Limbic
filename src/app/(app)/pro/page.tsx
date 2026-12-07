@@ -27,32 +27,32 @@ import { AutoRenewalTerms } from "@/components/AutoRenewalTerms";
 const PRO_FEATURES: { name: string; description: string; href: string }[] = [
   {
     name: "Limbic Agent",
-    description: "Clinical decision support powered by AI. Evidence-based answers at the point of care — not a replacement for your judgment, a support for it.",
+    description: "Ask a clinical question and get an evidence-based answer during the visit. It backs up your judgment; it doesn't replace it.",
     href: "/agent",
   },
   {
     name: "Force Lab",
-    description: "Import handheld dynamometer data directly from ActiveForce. Track LSI, compare to normative values, and generate patient-friendly strength reports.",
+    description: "Import dynamometer readings from ActiveForce, track LSI against norms, and print a strength report patients can follow.",
     href: "/pro/force-lab",
   },
   {
     name: "Clinician Dashboard",
-    description: "Your complete patient caseload in one place. Condition tracking, outcome measures, HEP assignments, pre-visit briefs, and clinical notes.",
+    description: "Your caseload: conditions, outcome measures, HEPs, pre-visit briefs and notes for each patient.",
     href: "/pro/dashboard",
   },
   {
     name: "HEP Builder",
-    description: "Build and assign home exercise programs, drawing on the Limbic Movement Lab's exercise bank and phased protocols. Connect programs to patient records and include them in downloadable patient briefs.",
+    description: "Build home exercise programs from the Movement Lab exercises and protocols, attach them to a patient, and include them in their brief.",
     href: "/hep",
   },
   {
     name: "CE Tracker",
-    description: "Track continuing education hours toward your license renewal. Log courses, upload certificates, and monitor your progress.",
+    description: "Log courses and certificates and see how many CE hours you still need for renewal.",
     href: "/pro/ce-tracker",
   },
   {
     name: "Patient Brief",
-    description: "Generate professional patient-friendly documents combining their progress summary, strength data, and home exercise program — ready to download and send.",
+    description: "A printable handout for the patient with their progress, strength results and home exercises.",
     href: "/pro/dashboard",
   },
 ];
@@ -96,8 +96,7 @@ export default async function ProOverviewPage() {
         <h1 style={{ fontSize: 24, margin: 0 }}>The clinical tools that make you a better PT</h1>
       </div>
       <p style={{ fontSize: 13, color: "var(--color-neutral-700)", margin: "0 0 16px", maxWidth: 640 }}>
-        Free clinical reference for every PT. LimbicPRO adds the tools that save you time, track your patients, and
-        support your clinical decisions.
+        The reference tools are free for every PT. LimbicPRO adds patient tracking and decision support.
       </p>
       <SubTabs tabs={PRO_TABS} />
 

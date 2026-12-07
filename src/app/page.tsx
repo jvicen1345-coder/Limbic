@@ -9,7 +9,7 @@ import { LandingPage } from "@/components/LandingPage";
 // title/site-name chip once re-crawled, which is the whole point: a plain "Limbic" search
 // result was indistinguishable from any other product/company using that name.
 const DESCRIPTION =
-  "The research, the profession, and the public. Finally in one place. Limbic Center is built for PT students, clinicians, and the people they serve.";
+  "Physical therapy research for PT students, clinicians and their patients, with plain-language study summaries.";
 
 export const metadata: Metadata = {
   // No `title` of its own — falls back to the root layout's `title.default` ("Limbic

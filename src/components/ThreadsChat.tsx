@@ -109,7 +109,7 @@ export function ThreadsChat({
               {turn.status === "gated" && (
                 <>
                   <p style={{ margin: "0 0 10px" }}>
-                    Unlock deeper, AI-generated clinical reasoning for this article with LimbicPro.
+                    LimbicPRO adds a deeper clinical reasoning breakdown for this article.
                   </p>
                   <Link href="/pro" className="btn btn-primary threads-detail-cta">
                     <LockIcon size={12} />

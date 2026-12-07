@@ -91,7 +91,7 @@ export default async function NutritionPage() {
             ) : (
               <>
                 <p className="card-body" style={{ margin: "0 0 14px" }}>
-                  Set up your health profile to unlock personalized guidance.
+                  Set a wellness goal to see tips for it.
                 </p>
                 <Link href="/wellness/activity" className="btn btn-secondary">
                   → Go to Activity Log
@@ -114,8 +114,8 @@ export default async function NutritionPage() {
             <div className="nutrition-paywall-overlay">
               <div className="nutrition-paywall-card">
                 <LockIcon size={20} />
-                <div style={{ fontFamily: "var(--font-heading)", fontSize: 16, marginTop: 6 }}>Unlock personalized nutrition guidance</div>
-                <p>Based on your wellness goal, available with Wellness+</p>
+                <div style={{ fontFamily: "var(--font-heading)", fontSize: 16, marginTop: 6 }}>Nutrition tips for your goal</div>
+                <p>Included with Wellness+</p>
                 <Link href="/pro" className="btn btn-primary">
                   Upgrade to Wellness+
                 </Link>

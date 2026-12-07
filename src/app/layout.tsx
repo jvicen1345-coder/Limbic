@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     template: "%s | Limbic Center",
   },
   description:
-    "The research, the profession, and the public. Finally in one place. Limbic Center is built for PT students, clinicians, and the people they serve.",
+    "Physical therapy research for PT students, clinicians and their patients, with plain-language study summaries.",
   // Google Search Console's HTML-tag ownership verification — additional to the domain's
   // existing DNS-based verification, not a replacement for it. Search Console's own
   // instructions warn not to remove this once added, even after verification succeeds.

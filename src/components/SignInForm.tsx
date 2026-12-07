@@ -56,8 +56,8 @@ function EmailForm({
     >
       <p style={{ fontSize: 13, color: "var(--color-neutral-700)", margin: 0 }}>
         {authMode === "signup"
-          ? "Create an account with your email to read, search, and save articles, personalize your profile, and verify your PT license anytime from Profile to unlock clinician features."
-          : "Sign in with your email to read, search, and save articles, personalize your profile, and access clinician features if you've verified your PT license."}
+          ? "Create an account to read and save articles. PTs can add a license later from Profile to get the clinician tools."
+          : "Welcome back."}
       </p>
 
       <div className="field">

@@ -45,7 +45,7 @@ export default async function ProfileCredentialsPage() {
     <div className="screen-pad page-enter">
       <h1 style={{ fontSize: 24, margin: "0 0 4px" }}>Profile</h1>
       <p style={{ fontSize: 13, color: "var(--color-neutral-700)", margin: "0 0 16px" }}>
-        Your license, continuing education, and the dates that power your Limbic Calendar and renewal reminders.
+        Your license, CE, and the dates used for your calendar and renewal reminders.
       </p>
       <SubTabs tabs={PROFILE_TABS} />
 
@@ -131,8 +131,7 @@ export default async function ProfileCredentialsPage() {
             </>
           ) : (
             <p className="card-body">
-              Once your license is verified under Professional Credentials above, renewal dates and CE requirements will show up
-              here.
+              Renewal dates and CE requirements show up here once your license is verified above.
             </p>
           )}
         </div>

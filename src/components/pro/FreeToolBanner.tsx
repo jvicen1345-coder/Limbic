@@ -10,9 +10,8 @@ export function FreeToolBanner({ isPro }: { isPro: boolean }) {
 
   return (
     <div className="free-tool-banner">
-      Free clinical reference — no subscription required.{" "}
-      <Link href="/profile/membership">Upgrade to LimbicPRO</Link> to unlock HEP Builder, Force Lab, Limbic
-      Agent, and your clinical dashboard.
+      Free, no subscription needed. <Link href="/profile/membership">LimbicPRO</Link> adds the HEP Builder, Force
+      Lab, Limbic Agent and the clinician dashboard.
     </div>
   );
 }

@@ -454,9 +454,7 @@ export function BoardsTabs({
               every question as if it counts.
             </p>
             <p style={{ fontSize: 13, color: "var(--color-neutral-700)", lineHeight: 1.6, margin: "10px 0 0" }}>
-              The exam is designed around 5 content systems that reflect the full scope of physical therapy practice.
-              Each system tests your ability to apply clinical reasoning, not just recall facts. Questions are
-              scenario-based, presenting patient cases where you must choose the best course of action.
+              Questions are spread across the 5 systems below.
             </p>
           </div>
 
@@ -515,8 +513,8 @@ export function BoardsTabs({
             <div>
               <div className="npte-warning-card-title">What NOT to Study</div>
               <p>
-                The NPTE does not test billing codes, specific insurance protocols, or state-specific practice acts.
-                Focus exclusively on the FSBPT content outline to avoid wasted study hours on low-yield material.
+                Billing codes, insurance rules and state practice acts aren&rsquo;t on the exam. Stick to the FSBPT
+                content outline.
               </p>
             </div>
           </div>
@@ -524,9 +522,8 @@ export function BoardsTabs({
           <div className="card elev-sm" style={{ marginBottom: 14 }}>
             <div className="card-title">All Questions Are Scenario-Based</div>
             <p style={{ fontSize: 13, color: "var(--color-neutral-700)", lineHeight: 1.6, margin: "8px 0 0" }}>
-              There are no definition questions on the NPTE. Every question presents a patient case and requires you
-              to select the best intervention, diagnosis, or outcome measure. You must think like a clinician, not
-              recall like a student.
+              There are no definition questions. Each one gives you a patient case and asks for the best intervention,
+              diagnosis or outcome measure.
             </p>
             <ul className="npte-bullet-list">
               <li>Evaluation and re-evaluation across all 5 systems</li>

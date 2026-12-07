@@ -90,7 +90,7 @@ export function FunctionalGoalsBank() {
         <div>
           <div>Functional Goals Bank</div>
           <div className="pro-accordion-summary-sub">
-            Searchable reference bank of pre-written goal examples, organized by body region and function.
+            Example goals to search, sorted by body region and function.
           </div>
         </div>
         <ChevronRightIcon size={16} className="pro-accordion-chevron" />

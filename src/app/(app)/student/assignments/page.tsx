@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Assignments",
 };
 
-const SUBTITLE = "Upload or paste your syllabi, and Limbic AI tracks every assignment in one place.";
+const SUBTITLE = "Upload or paste your syllabi and Limbic pulls out every assignment and due date.";
 
 /** Limbic Student's assignment tracker — the destination the Atrium's This Week card and
  *  monthly calendar both deep-link to (see components/AtriumThisWeekCard.tsx,
