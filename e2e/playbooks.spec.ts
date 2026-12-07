@@ -564,12 +564,16 @@ test.describe("In-shell guides", () => {
     for (const guide of inShell) {
       expect(guideHref(guide)).toBe(`/student/playbooks/${guide.slug}`);
       await page.goto("/student/playbooks");
+      // Every other page keeps it.
+      await expect(page.locator(".app-sidebar")).toBeVisible();
       const card = page.locator(".playbook-hub-card", { hasText: guide.name });
       await expect(card.getByRole("link", { name: "Open" })).toHaveAttribute("href", guideHref(guide));
 
       await page.goto(guideHref(guide));
-      // The shell is still there around it, with the way back.
+      // The shell is still there around it, with the way back — but the left navigation
+      // panel steps aside so the playbook gets the full width.
       await expect(page.locator(".guide-frame-bar").getByRole("link", { name: "Playbooks" })).toBeVisible();
+      await expect(page.locator(".app-sidebar")).toBeHidden();
       const frame = page.frameLocator("iframe.guide-frame-doc");
       await expect(frame.locator("main section[id]")).toHaveCount(guide.sections);
       await expect(frame.locator(itemSelector(guide))).toHaveCount(guide.items);
