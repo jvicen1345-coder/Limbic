@@ -528,6 +528,7 @@ model User {
   transfersTo         PatientTransfer[]     @relation("TransferTo")
   clinicReports       ClinicOutcomeReport[]
   forceLabSessions    ForceLabSession[]
+  movementSessions    MovementSession[]
   forceLabAssessments ForceLabAssessment[]
   forceLabComparisons ForceLabComparison[]
   connexionSafetyAssessments ConnexionSafetyAssessment[]
@@ -1398,6 +1399,7 @@ model ClinicalPatient {
   dischargeSummary    DischargeSummary[]
   transfers           PatientTransfer[]
   forceLabSessions    ForceLabSession[]
+  movementSessions    MovementSession[]
   forceLabAssessments ForceLabAssessment[]
   threeRepMaxTests    ThreeRepMaxTest[]
   sessionExerciseLogs SessionExerciseLog[]
@@ -2595,4 +2597,49 @@ model RecallEntry {
 
   @@index([userId, nextReviewAt])
   @@index([userId, createdAt])
+}
+
+// Movement Analysis (/pro/movement-analysis): one saved analysis of a golf swing, squat or
+// single-leg squat — possibly several clips' worth, summarized. Video and photos are never
+// stored: the clips are analyzed in the clinician's browser and only numbers and pose
+// landmarks come back, so a saved session can be redrawn as a stick figure but can't show
+// anyone's face. Same no-PHI convention as the Clinician Dashboard models: a patient is
+// referenced by their clinician-assigned code, and `label` is free text the clinician is
+// told to keep to a code.
+model MovementSession {
+  id           String   @id @default(cuid())
+  userId       String
+  patientId    String?
+  patientCode  String?
+  label        String?
+  // "golf" | "squat" | "single-leg-squat" — see MOVEMENTS in lib/movement-report.ts.
+  movement     String
+  // "down-the-line" | "face-on" for golf; "side" | "front" for squats.
+  view         String
+  // Golf: handedness ("right" | "left"). Single-leg squat: stance leg. Null for a squat.
+  side         String?
+  heightInches Int
+  clipCount    Int      @default(1)
+  headline     String
+  fixTitle     String
+  // JSON shapes are defined and validated in lib/movement-session.ts: summary metrics
+  // (mean/sd/n per metric key), findings, drills, the mobility screen, shot outcomes, and
+  // the representative clip's key-frame landmarks.
+  metrics      Json
+  findings     Json
+  drills       Json
+  screen       Json     @default("{}")
+  outcomes     Json     @default("[]")
+  keyFrames    Json
+  // Width / height of the representative clip, so its landmarks redraw undistorted.
+  aspect       Float
+  note         String?
+  recordedAt   DateTime @default(now())
+  createdAt    DateTime @default(now())
+
+  user    User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  patient ClinicalPatient? @relation(fields: [patientId], references: [id], onDelete: SetNull)
+
+  @@index([userId, recordedAt])
+  @@index([patientId, movement, recordedAt])
 }

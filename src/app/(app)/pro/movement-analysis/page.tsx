@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import { getCurrentUser } from "@/lib/session";
 import { ProGate } from "@/components/pro/ProGate";
+import { getActivePatients } from "@/app/actions/clinician-dashboard";
 import { MovementAnalysisWorkspace } from "@/components/pro/movement-analysis/MovementAnalysisWorkspace";
 
 export const metadata: Metadata = {
   title: "Movement Analysis",
 };
 
-/** Movement Analysis (/pro/movement-analysis): golf swing video analysis for LimbicPRO.
+/** Movement Analysis (/pro/movement-analysis): golf swing, squat and single-leg squat video
+ *  analysis for LimbicPRO.
  *
- *  Gated like Force Lab. Everything past the gate happens in the reader's browser (see
- *  components/pro/movement-analysis/MovementAnalysisWorkspace.tsx): the clip is never
- *  uploaded and nothing is stored, so this page needs no server data and no Server Action. */
+ *  Gated like Force Lab. The analysis happens in the reader's browser (see
+ *  components/pro/movement-analysis/MovementAnalysisWorkspace.tsx) and the clips are never
+ *  uploaded; this page only supplies the clinician's active patients, so a session can be
+ *  saved to one (app/actions/movement-analysis.ts). */
 export default async function MovementAnalysisPage() {
   const user = await getCurrentUser();
   if (!user) return null;
@@ -21,16 +24,21 @@ export default async function MovementAnalysisPage() {
       <div className="screen-pad">
         <h1 style={{ fontSize: 24, margin: "0 0 4px" }}>Movement Analysis</h1>
         <p style={{ fontSize: 13, color: "var(--color-neutral-700)", margin: "0 0 16px" }}>
-          Golf swing video analysis: pose tracking, key positions, and one fix with drills. Available with LimbicPRO.
+          Golf swing and squat video analysis: pose tracking, key positions, one fix with drills, and progress over
+          time. Available with LimbicPRO.
         </p>
         <ProGate toolName="Movement Analysis" />
       </div>
     );
   }
 
+  const patients = await getActivePatients();
+
   return (
     <div className="screen-pad mova-page page-enter">
-      <MovementAnalysisWorkspace />
+      <MovementAnalysisWorkspace
+        patients={patients.map((p) => ({ id: p.id, patientCode: p.patientCode, condition: p.condition }))}
+      />
     </div>
   );
 }

@@ -6,6 +6,8 @@ import { parseIntakeAnswers } from "@/lib/intake";
 import { buildPatientProgress } from "@/lib/patient-progress";
 import { PatientBriefTopbar } from "@/components/pro/dashboard/PatientBriefTopbar";
 import { PatientBriefProgress } from "@/components/pro/dashboard/PatientBriefProgress";
+import { sessionFromRow } from "@/lib/movement-session";
+import { MOVEMENTS } from "@/lib/movement-report";
 
 interface HEPExercise {
   name: string;
@@ -60,6 +62,7 @@ export default async function PatientBriefPage({
       goals: { orderBy: { createdAt: "asc" } },
       visitLogs: { orderBy: { loggedAt: "asc" } },
       intakeSubmissions: { where: { status: "accepted" }, orderBy: { submittedAt: "desc" }, take: 1 },
+      movementSessions: { orderBy: { recordedAt: "desc" }, take: 20 },
     },
   });
   if (!patient || patient.userId !== user.id) notFound();
@@ -73,6 +76,12 @@ export default async function PatientBriefPage({
   const summary = patient.preBriefs[0]?.brief ?? null;
   const hep = includeHep ? patient.hepAssignments[0] ?? null : null;
   const exercises = hep && isExerciseArray(hep.exercises) ? hep.exercises : null;
+
+  // Movement Analysis: the latest saved session of each movement (see
+  // app/actions/movement-analysis.ts), newest first. Numbers and drills only; no images.
+  const movementSessions = patient.movementSessions
+    .map(sessionFromRow)
+    .filter((s, i, all) => all.findIndex((x) => x.movement === s.movement) === i);
 
   const generatedOn = new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 
@@ -183,6 +192,52 @@ export default async function PatientBriefPage({
             ) : (
               <p className="patient-brief-summary-text">See your printed or digital handout for full exercise details.</p>
             )}
+          </div>
+        )}
+
+        {movementSessions.length > 0 && (
+          <div className="patient-brief-section">
+            <div className="patient-brief-section-title">Movement Analysis</div>
+            {movementSessions.map((s) => (
+              <div key={s.id} className="patient-brief-movement">
+                <div className="patient-brief-hep-name">
+                  {MOVEMENTS[s.movement].label} ·{" "}
+                  {new Date(s.recordedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
+                  {s.clipCount > 1 ? ` · ${s.clipCount} clips` : ""}
+                </div>
+                <ul className="patient-brief-movement-findings">
+                  {s.findings.map((f) => (
+                    <li key={f.id}>
+                      {f.label}: <strong>{f.value}</strong>
+                      {f.ok === false ? " (to work on)" : f.ok === true ? " (on target)" : ""}
+                    </li>
+                  ))}
+                </ul>
+                <p className="patient-brief-summary-text">
+                  <strong>Focus: {s.fixTitle}.</strong>
+                </p>
+                {s.drills.length > 0 && (
+                  <table className="patient-brief-hep-table">
+                    <thead>
+                      <tr>
+                        <th>Drill</th>
+                        <th>Dose</th>
+                        <th>How</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {s.drills.map((d) => (
+                        <tr className="patient-brief-hep-row" key={d.name}>
+                          <td>{d.name}</td>
+                          <td>{d.dose}</td>
+                          <td>{d.how}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+              </div>
+            ))}
           </div>
         )}
 
