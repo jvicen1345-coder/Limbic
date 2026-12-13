@@ -91,7 +91,7 @@ export const CLINICIAN_TOOLBOX: ToolboxGroup[] = [
         icon: "video",
         href: "/pro/movement-analysis",
         description:
-          "Golf swing video analysis: pose tracking, spine tilt, head and heel movement, and one fix with drills. The clip never leaves your device.",
+          "Video analysis for golf swings, squats, deadlifts, cable rows and bench press: pose tracking, one fix with drills, and progress per patient. The clip never leaves your device.",
         pro: true,
       },
       {

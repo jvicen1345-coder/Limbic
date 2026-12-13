@@ -37,7 +37,7 @@ const PRO_FEATURES: { name: string; description: string; href: string }[] = [
   },
   {
     name: "Movement Analysis",
-    description: "Golf swing video analysis that runs on your device: pose tracking, key positions, spine tilt, head and heel movement, and one fix with drills.",
+    description: "Video analysis that runs on your device for golf swings, squats, deadlifts, cable rows and bench press: pose tracking, key positions, one fix with drills, and progress per patient.",
     href: "/pro/movement-analysis",
   },
   {

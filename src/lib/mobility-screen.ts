@@ -96,7 +96,7 @@ export interface ScreenContext {
   movement: MovementKind;
   fixId: string;
   /** Golf: handedness (a right-handed golfer leads with the left side). Single-leg squat:
-   *  the stance leg. Ignored for a squat. */
+   *  the stance leg. Ignored for the others. */
   side?: "left" | "right";
 }
 
@@ -128,6 +128,20 @@ export function relevantScreens(ctx: ScreenContext): { key: ScreenKey; why: stri
         return [];
     }
   }
+  if (ctx.movement === "deadlift") {
+    return ctx.fixId === "dl-hips"
+      ? [
+          ...both("ake", "tight hamstrings pull the hips up early, before the bar moves"),
+          ...both("df", "limited dorsiflexion keeps the shins back and the hips high at the start"),
+        ]
+      : [];
+  }
+  if (ctx.movement === "cable-row") {
+    return ctx.fixId === "row-trunk"
+      ? both("ake", "seated with straight legs, tight hamstrings tip the pelvis back and the trunk rocks to make up for it")
+      : [];
+  }
+  if (ctx.movement === "bench-press") return [];
   if (ctx.movement === "single-leg-squat") {
     const stance = ctx.side ?? "right";
     if (ctx.fixId === "none") return [];
@@ -164,6 +178,13 @@ function describe(k: ScreenKey) {
 /** Whether the measurements suggest the fault has a mobility cause. */
 export function readScreen(ctx: ScreenContext, screen: MobilityScreen): ScreenRead {
   const relevant = relevantScreens(ctx);
+  if (relevant.length === 0 && ctx.fixId !== "none") {
+    return {
+      verdict: "technique",
+      summary: "None of these screens bears on this fault, so coach it as technique and control. Record them anyway as a baseline.",
+      limited: [],
+    };
+  }
   if (relevant.length === 0) {
     return {
       verdict: "not-applicable",

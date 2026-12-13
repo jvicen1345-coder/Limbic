@@ -127,18 +127,18 @@ const DRILLS = {
   },
 } satisfies Record<string, ReportDrill>;
 
-interface Pt {
+export interface Pt {
   x: number;
   y: number;
 }
 
 const fmt = (n: number, digits = 0) => (Number.isFinite(n) ? n.toFixed(digits) : "–");
 
-function px(lm: Landmark, w: number, h: number): Pt {
+export function px(lm: Landmark, w: number, h: number): Pt {
   return { x: lm.x * w, y: lm.y * h };
 }
 
-function mid(a: Pt, b: Pt): Pt {
+export function mid(a: Pt, b: Pt): Pt {
   return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
 }
 
@@ -179,7 +179,7 @@ export function fppa(hip: Pt, knee: Pt, ankle: Pt, midlineX: number): number {
 
 /** The side of the body nearer a side camera: whichever hip, knee and ankle the model is
  *  more sure of across the clip. */
-function visibleSide(frames: PoseFrame[]): LegSide {
+export function visibleSide(frames: PoseFrame[]): LegSide {
   let left = 0;
   let right = 0;
   for (const f of frames) {
@@ -196,7 +196,7 @@ function visibleSide(frames: PoseFrame[]): LegSide {
   return left >= right ? "left" : "right";
 }
 
-const sideIdx = (s: LegSide) =>
+export const sideIdx = (s: LegSide) =>
   s === "left"
     ? { shoulder: LM.leftShoulder, hip: LM.leftHip, knee: LM.leftKnee, ankle: LM.leftAnkle, heel: LM.leftHeel, toe: LM.leftFootIndex }
     : {
@@ -216,7 +216,7 @@ function slots(kf: SquatKeyFrames) {
   ];
 }
 
-function coverageOf(frames: PoseFrame[]) {
+export function coverageOf(frames: PoseFrame[]) {
   return frames.length ? frames.filter((f) => f.landmarks).length / frames.length : 0;
 }
 

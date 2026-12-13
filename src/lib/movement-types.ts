@@ -1,8 +1,8 @@
 /** Shared shapes for Movement Analysis (/pro/movement-analysis): what every movement's
  *  analyzer returns, so the page, the saved sessions and the Patient Brief can treat a golf
- *  swing, a squat and a single-leg squat the same way. Types only, no logic. */
+ *  swing, a squat or a lift the same way. Types only, no logic. */
 
-export type MovementKind = "golf" | "squat" | "single-leg-squat";
+export type MovementKind = "golf" | "squat" | "single-leg-squat" | "deadlift" | "cable-row" | "bench-press";
 
 /** A reference shown with a finding or fix: a knowledge-bank item, or a squat reference. */
 export interface ReferenceNote {
