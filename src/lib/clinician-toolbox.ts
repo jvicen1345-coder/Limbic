@@ -6,7 +6,7 @@
  *  list of links rather than a set of tools, and gives no answer to "what is in here" short
  *  of clicking every row. Grouping them by *when you'd reach for them* does.
  *
- *  This list stays complete as the sidebar shrinks around it. The sidebar is now four rows
+ *  This list stays complete as the sidebar shrinks around it. The sidebar is now five rows
  *  (see the note in components/AppShell.tsx's LimbicPRO section) and everything else reaches
  *  the reader through here. Most of what left kept another way in — Special Tests and Outcome
  *  Measures from the dashboard's Quick Tools, Force Lab from each patient's Force Lab card,

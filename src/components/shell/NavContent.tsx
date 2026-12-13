@@ -33,6 +33,7 @@ import {
   BodyIcon,
   LockIcon,
   DiamondIcon,
+  VideoIcon,
 } from "@/components/icons";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { StudentVerifiedBadge } from "@/components/StudentVerifiedBadge";
@@ -225,7 +226,7 @@ export function NavContent({ profileName, specialtyLabel, practiceState, school,
         />
         {proExpanded && (
           <>
-            {/* Four rows, in the order you would reach for them. The first three are the
+            {/* Five rows, in the order you would reach for them. The first three are the
                 ones you can open without already knowing what you want — your caseload, the
                 index of everything, and the one you can just ask. Exercise Programs follows
                 because it is the one workspace with no other way in: Special Tests, Outcome
@@ -248,6 +249,9 @@ export function NavContent({ profileName, specialtyLabel, practiceState, school,
             <NavLink href="/pro/toolbox" icon={<ListIcon />} label="Toolbox" bold={false} onNavigate={onNavigate} />
             <NavLink href="/agent" icon={<NetworkIcon />} label="Limbic Agent" locked={!isPro} bold={false} onNavigate={onNavigate} />
             <NavLink href="/hep" icon={<BandageIcon />} label="Exercise Programs" locked={!isPro} bold={false} onNavigate={onNavigate} />
+            {/* Movement Analysis: swing video analysis. Its own row because a clip-based tool
+                has no natural home on the Dashboard the way Force Lab or Special Tests do. */}
+            <NavLink href="/pro/movement-analysis" icon={<VideoIcon />} label="Movement Analysis" locked={!isPro} bold={false} onNavigate={onNavigate} />
           </>
         )}
       </>
