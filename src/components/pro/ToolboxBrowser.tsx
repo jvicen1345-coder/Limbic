@@ -13,7 +13,6 @@ import {
   ChevronRightIcon,
   DumbbellIcon,
   FileTextIcon,
-  FilmIcon,
   GridIcon,
   LayoutDashboardIcon,
   ListIcon,
@@ -21,6 +20,7 @@ import {
   NetworkIcon,
   SearchIcon,
   UsersIcon,
+  VideoIcon,
   ZapIcon,
   XIcon,
 } from "@/components/icons";
@@ -41,7 +41,7 @@ import {
 const ICONS: Record<ToolboxIcon, (props: { size?: number }) => React.ReactElement> = {
   dashboard: LayoutDashboardIcon,
   force: ZapIcon,
-  video: FilmIcon,
+  video: VideoIcon,
   agent: NetworkIcon,
   team: UsersIcon,
   report: FileTextIcon,

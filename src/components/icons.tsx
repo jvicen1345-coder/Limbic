@@ -298,6 +298,17 @@ export function ExternalLinkIcon(props: IconProps) {
   );
 }
 
+/** A video camera: Movement Analysis (clip-based swing analysis), kept distinct from FilmIcon,
+ *  which the sidebar already uses for Clips. */
+export function VideoIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11" />
+      <rect x="2" y="6" width="14" height="12" rx="2" />
+    </Svg>
+  );
+}
+
 export function FilmIcon(props: IconProps) {
   return (
     <Svg {...props}>
