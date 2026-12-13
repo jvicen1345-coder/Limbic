@@ -101,17 +101,6 @@ export const BUNDLED_TOPIC_PHOTOS: BundledTopicPhoto[] = [
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dr._Jesus_Olmo_Isokinetic_ACL_Injury.jpg"
   },
   {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Yoga_Class_-_Nisana_Foundation_-_Chamrail_-_Howrah_2013-08-24_1989.JPG/1280px-Yoga_Class_-_Nisana_Foundation_-_Chamrail_-_Howrah_2013-08-24_1989.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "width": 1280,
-    "height": 851,
-    "tags": [
-      "pediatric",
-      "balance"
-    ],
-    "credit": "Biswarup Ganguly — CC BY 3.0, via Wikimedia Commons",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yoga_Class_-_Nisana_Foundation_-_Chamrail_-_Howrah_2013-08-24_1989.JPG"
-  },
-  {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Team_U_S_competes_in_wheelchair_basketball_during_2025_Invictus_Games_%288863262%29.jpg/1280px-Team_U_S_competes_in_wheelchair_basketball_during_2025_Invictus_Games_%288863262%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "width": 1280,
     "height": 853,

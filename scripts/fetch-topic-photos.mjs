@@ -52,7 +52,6 @@ const TITLES = [
   { title: "File:Meaning beyond movement- JTF-Bravo physical therapist provides hope to Honduran communities (9352736).jpg", tags: ["gait", "geriatric"] },
   { title: "File:Strength in numbers- group physical therapy (7652217).jpg", tags: ["equipment", "general"] },
   { title: "File:Dr. Jesus Olmo Isokinetic ACL Injury.jpg", tags: ["acl", "knee", "sports injury"] },
-  { title: "File:Yoga Class - Nisana Foundation - Chamrail - Howrah 2013-08-24 1989.JPG", tags: ["pediatric", "balance"] },
   { title: "File:Team U S competes in wheelchair basketball during 2025 Invictus Games (8863262).jpg", tags: ["sports", "sports injury", "post-surgical"] },
   { title: "File:Gait Analysis Clinic helps improve running, prevent injuries 130108-F-GE255-011.jpg", tags: ["gait", "sports"] },
   { title: "File:Strength in numbers- group physical therapy (7652210).jpg", tags: ["equipment", "balance"] },
