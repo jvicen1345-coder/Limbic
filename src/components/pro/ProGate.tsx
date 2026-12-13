@@ -4,13 +4,14 @@ import { LockIcon, CheckIcon } from "@/components/icons";
 const PRO_INCLUDES = [
   "Limbic Agent — AI-powered clinical decision support at the point of care",
   "Force Lab — import and analyze handheld dynamometer data",
+  "Movement Analysis — golf swing video analysis with drills",
   "Your Clinician Dashboard — caseload, outcome tracking, and pre-visit briefs",
   "The HEP Builder — build and assign home exercise programs",
   "CE Tracker — continuing education hours toward license renewal",
 ];
 
-/** Shared locked state for the five tools that still require LimbicPRO (HEP Builder, CE
- *  Tracker, the Clinician Dashboard, Force Lab, Limbic Agent — see each page's own gate).
+/** Shared locked state for the tools that still require LimbicPRO (HEP Builder, CE
+ *  Tracker, the Clinician Dashboard, Force Lab, Movement Analysis, Limbic Agent — see each page's own gate).
  *  Same shell as .wellness-agent-paywall (Limbic Agent's own paywall). The clinical
  *  reference toolbox (calculators, decision rules, special tests, lab values, medications,
  *  documentation, guidelines) no longer renders this — it's free to any signed-in user now
