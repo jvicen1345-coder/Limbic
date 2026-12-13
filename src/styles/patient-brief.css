@@ -311,3 +311,8 @@
 .patient-brief-strength-bar-row { gap: 8px; }
 .patient-brief-progress-table { font-size: 12px; }
 }
+
+/* Movement Analysis section (see app/pro/patient-brief/[patientId]/page.tsx): the latest
+   saved session per movement. */
+.patient-brief-movement + .patient-brief-movement { margin-top: 14px; }
+.patient-brief-movement-findings { margin: 6px 0 8px; padding-left: 18px; font-size: 13px; line-height: 1.5; }

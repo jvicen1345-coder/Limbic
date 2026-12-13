@@ -89,16 +89,96 @@
 .mova-kb-card ul { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; line-height: 1.5; }
 .mova-kb-tag { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 1px 6px; border-radius: 999px; background: var(--color-surface-secondary); color: var(--color-neutral-700); }
 
+/* — Movement picker, clips, export — */
+.mova-movements { display: flex; flex-wrap: wrap; gap: 8px; }
+.mova-chip { border: 1px solid var(--color-divider); background: var(--color-surface); color: inherit; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; min-height: 40px; }
+.mova-chip.is-on { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-bg); }
+.mova-chip:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.mova-clips { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.mova-clip { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--color-divider); border-radius: 12px; padding: 8px; background: var(--color-surface); }
+.mova-clip.is-active { border-color: var(--color-accent); box-shadow: 0 0 0 1px var(--color-accent); }
+.mova-clip.is-error { border-color: var(--color-danger); }
+.mova-clip-main { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; background: none; border: 0; padding: 2px; color: inherit; font: inherit; text-align: left; cursor: pointer; min-width: 0; }
+.mova-clip-main:disabled { cursor: default; }
+.mova-clip-main b { font-size: 14px; }
+.mova-clip-main span { font-size: 13px; font-weight: 700; color: var(--color-accent); }
+.mova-clip-main small { font-size: 11.5px; color: var(--color-neutral-700); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mova-clip .mova-error { margin: 0; font-size: 12px; }
+.mova-outcome { font-size: 12.5px; padding: 6px 8px; }
+.mova-export { margin-top: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.mova-flagged { font-size: 12px !important; font-weight: 600; color: var(--color-text) !important; }
+.mova-ok { font-size: 13px; color: var(--color-success); margin: 10px 0 0; }
+.mova-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* — Tables: session summary, comparison, progress — */
+.mova-table-wrap { overflow-x: auto; margin-top: 10px; }
+.mova-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.mova-table th, .mova-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--color-divider); vertical-align: top; }
+.mova-table thead th { font-size: 12px; color: var(--color-neutral-700); font-weight: 600; white-space: nowrap; }
+.mova-table tbody th { font-weight: 600; }
+.mova-table tbody th small { display: block; font-weight: 400; color: var(--color-neutral-700); font-size: 11.5px; }
+.mova-table td { font-variant-numeric: tabular-nums; }
+.mova-table .is-better { color: var(--color-success); font-weight: 700; }
+.mova-table .is-worse { color: var(--color-danger); font-weight: 700; }
+.mova-progress-change th, .mova-progress-change td { border-bottom: 0; background: var(--color-surface-secondary); }
+.mova-del { padding: 4px 10px; font-size: 12px; min-height: 30px; }
+.mova-flags { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.mova-flags li { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--color-divider); background: var(--color-surface); }
+.mova-flags li.is-ok { border-color: var(--color-success); }
+.mova-flags li.is-mixed { border-color: var(--color-warn); }
+.mova-flags li.is-bad { border-color: var(--color-danger); }
+
+/* — Compare: stick figures overlaid — */
+.mova-compare { margin-top: 12px; }
+.mova-compare-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+.mova-swatch { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-left: 6px; }
+.mova-swatch.is-a { background: var(--color-accent); }
+.mova-swatch.is-b { background: var(--color-warn); }
+.mova-compare-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+.mova-compare-figs figure { margin: 0; background: var(--color-surface); border: 1px solid var(--color-divider); border-radius: 12px; padding: 8px; }
+.mova-compare-figs svg { display: block; width: 100%; height: auto; }
+.mova-compare-figs figcaption { text-align: center; font-size: 13px; font-weight: 600; }
+.mova-fig path { fill: none; stroke-width: 3; stroke-linecap: round; }
+.mova-fig.is-a path, .mova-fig.is-a circle { stroke: var(--color-accent); }
+.mova-fig.is-b path, .mova-fig.is-b circle { stroke: var(--color-warn); }
+.mova-fig circle { fill: var(--color-surface); stroke-width: 2.5; }
+.mova-fig .mova-fig-spine { stroke-width: 4.5; opacity: 0.55; }
+
+/* — Mobility screen — */
+.mova-screen-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.mova-screen-test { border: 1px solid var(--color-divider); border-radius: 10px; padding: 8px 12px 12px; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; background: var(--color-surface); }
+.mova-screen-test legend { font-size: 13px; font-weight: 700; padding: 0 4px; }
+.mova-screen-test legend small { display: block; font-weight: 400; font-size: 11.5px; color: var(--color-neutral-700); }
+.mova-screen-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--color-neutral-700); }
+.mova-screen-field.is-relevant { color: var(--color-text); font-weight: 600; }
+.mova-screen-field em { font-style: normal; color: var(--color-accent); }
+.mova-screen-input { display: flex; align-items: center; gap: 6px; }
+.mova-screen-input .input { width: 72px; }
+.mova-screen-input small { font-size: 11.5px; color: var(--color-neutral-700); font-weight: 400; }
+.mova-screen-input .input.is-limited { border-color: var(--color-danger); }
+.mova-screen-read { margin-top: 12px; padding: 12px 14px; border-radius: 10px; border-left: 4px solid var(--color-neutral-700); background: var(--color-surface); font-size: 13px; }
+.mova-screen-read.is-mobility { border-left-color: var(--color-warn); }
+.mova-screen-read.is-technique { border-left-color: var(--color-success); }
+.mova-screen-read p { margin: 4px 0 0; line-height: 1.5; }
+.mova-screen-read ul { margin: 8px 0 0; padding-left: 18px; color: var(--color-neutral-700); line-height: 1.5; }
+
+/* — Save — */
+.mova-save-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.mova-save-row .input { width: 100%; }
+
 @media (max-width: 860px) {
   .mova-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mova-hero { grid-template-columns: minmax(0, 1fr); }
   .mova-player { order: -1; }
   .mova-findings { grid-template-columns: minmax(0, 1fr); }
   .mova-kb-grid { grid-template-columns: minmax(0, 1fr); }
+  .mova-screen-grid { grid-template-columns: minmax(0, 1fr); }
+  .mova-save-row { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 560px) {
   .mova-frames { grid-template-columns: minmax(0, 1fr); }
+  .mova-compare-figs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .mova-stat { padding: 10px; }
   .mova-stat b { font-size: 21px; }
   .mova-head { flex-direction: column; }
@@ -113,3 +193,5 @@
   .mova-hero { grid-template-columns: minmax(0, 1fr); }
   .mova-frame { break-inside: avoid; }
 }
+.mova-progress td:nth-last-child(2) { min-width: 180px; }
+.mova-progress td:last-child { white-space: nowrap; }

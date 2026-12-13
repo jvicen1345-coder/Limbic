@@ -2,61 +2,75 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { PoseLandmarker } from "@mediapipe/tasks-vision";
+import { LM, type PoseFrame } from "@/lib/movement-analysis";
 import {
-  analyzeSwing,
-  detectKeyFrames,
-  SKELETON,
-  LM,
-  type AnalysisResult,
-  type CameraView,
-  type Handedness,
-  type KeyFrameName,
-  type KeyFrames,
-  type Landmark,
-  type PoseFrame,
-} from "@/lib/movement-analysis";
-import { GOLF_KNOWLEDGE, LECTURE_SOURCE, knowledge, type KnowledgeItem } from "@/lib/golf-knowledge";
+  buildReport,
+  detectKeyFramesFor,
+  flagCounts,
+  metricDefs,
+  MOVEMENTS,
+  sessionFix,
+  summarizeMetrics,
+  type MovementSettings,
+} from "@/lib/movement-report";
+import type { MovementKind, MovementReport } from "@/lib/movement-types";
+import type { MobilityScreen } from "@/lib/mobility-screen";
+import type { SavedKeyFrame, SavedMovementSession } from "@/lib/movement-session";
+import {
+  assignMovementDrills,
+  deleteMovementSession,
+  getMovementSessions,
+  saveMovementSession,
+} from "@/app/actions/movement-analysis";
+import { canExportVideo, drawPose, exportOverlayVideo, frameAt } from "./pose-draw";
+import { FindingsList, FixSection, ReferenceLibrary } from "./ReportSections";
+import { MobilityScreenCard } from "./MobilityScreenCard";
+import { CompareView, ProgressTable, SessionSummary, sessionLabel, type Comparable } from "./SessionPanels";
 
-/** Movement Analysis (/pro/movement-analysis): golf swing analysis that runs entirely in the
- *  reader's browser.
+/** Movement Analysis (/pro/movement-analysis): golf swings, squats and single-leg squats,
+ *  analyzed in the clinician's browser.
  *
- *  The clip is read from the clinician's device into an object URL and never sent anywhere:
- *  pose tracking is MediaPipe's WebAssembly build, loaded from its CDN, and the only network
- *  traffic is that runtime and its model file. That is the point of doing it here rather than
- *  on a server: clips are of clients, often minors, and nothing about a swing report needs the
- *  video to leave the room it was filmed in. The flip side is that nothing is saved either.
- *  Reloading the page clears the report, and the page says so.
+ *  Clips are read from the device into object URLs and never uploaded: pose tracking is
+ *  MediaPipe's WebAssembly build, loaded from its CDN with its model. What can be saved (to a
+ *  patient, through app/actions/movement-analysis.ts) is the numbers, the findings, the
+ *  mobility screen and the pose landmarks at the key positions, never video or photos.
  *
- *  The measurements and key-frame picks are plain functions in lib/movement-analysis.ts. This
- *  file only samples frames, draws the overlay, and lays out the report. */
+ *  Several clips make one session: each is analyzed on its own, the session summary averages
+ *  them, and the session's fix is the fault flagged in the most clips (lib/movement-report.ts).
+ *  The measurements live in lib/movement-analysis.ts (golf) and lib/squat-analysis.ts. */
 
 // Pinned to the installed package so the runtime and its JS bindings always match.
 const WASM_BASE = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/wasm";
 const MODEL_URL =
   "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task";
 
-/** Most frames analyzed per clip; longer clips are sampled more sparsely to stay under it. */
 const MAX_FRAMES = 600;
 const MAX_FPS = 30;
 const MAX_SECONDS = 60;
+const MAX_CLIPS = 10;
 
-type Stage =
-  | { kind: "idle" }
-  | { kind: "loading-model" }
-  | { kind: "analyzing"; done: number; total: number }
-  | { kind: "done" }
-  | { kind: "error"; message: string };
+export interface PatientOption {
+  id: string;
+  patientCode: string;
+  condition: string;
+}
 
-const KEY_LABELS: Record<Exclude<KeyFrameName, "finish">, string> = {
-  address: "Address",
-  top: "Top",
-  impact: "Impact",
-};
+interface Clip {
+  id: string;
+  name: string;
+  url: string;
+  status: "queued" | "analyzing" | "done" | "error";
+  error?: string;
+  frames: PoseFrame[];
+  size: { w: number; h: number };
+  keyFrames: Record<string, number>;
+  outcome: string;
+}
 
 let landmarkerPromise: Promise<PoseLandmarker> | null = null;
 
-/** One landmarker per page load. Creating it downloads the runtime and model (~10 MB), so
- *  a second clip reuses the first one's. GPU first, CPU if the browser can't give it WebGL. */
+/** One landmarker per page load (the runtime and model are about 10 MB). GPU first, CPU if
+ *  the browser can't give it WebGL. */
 function getLandmarker(): Promise<PoseLandmarker> {
   if (!landmarkerPromise) {
     landmarkerPromise = (async () => {
@@ -100,6 +114,7 @@ function seek(video: HTMLVideoElement, t: number): Promise<void> {
 }
 
 function loadVideo(video: HTMLVideoElement, url: string): Promise<void> {
+  if (video.src === url && video.readyState >= 2) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const ok = () => {
       cleanup();
@@ -120,148 +135,260 @@ function loadVideo(video: HTMLVideoElement, url: string): Promise<void> {
   });
 }
 
-function drawPose(ctx: CanvasRenderingContext2D, lms: Landmark[], w: number, h: number, handedness: Handedness) {
-  const line = Math.max(2, Math.round(Math.min(w, h) / 220));
-  ctx.lineCap = "round";
-  ctx.lineWidth = line;
-  ctx.strokeStyle = "rgba(255, 209, 42, 0.95)";
-  for (const [a, b] of SKELETON) {
-    ctx.beginPath();
-    ctx.moveTo(lms[a].x * w, lms[a].y * h);
-    ctx.lineTo(lms[b].x * w, lms[b].y * h);
-    ctx.stroke();
-  }
-  // Spine line, hip midpoint to shoulder midpoint: the tilt the report measures.
-  const hip = { x: ((lms[LM.leftHip].x + lms[LM.rightHip].x) / 2) * w, y: ((lms[LM.leftHip].y + lms[LM.rightHip].y) / 2) * h };
-  const sh = {
-    x: ((lms[LM.leftShoulder].x + lms[LM.rightShoulder].x) / 2) * w,
-    y: ((lms[LM.leftShoulder].y + lms[LM.rightShoulder].y) / 2) * h,
-  };
-  ctx.strokeStyle = "rgba(95, 214, 138, 0.95)";
-  ctx.lineWidth = line * 1.5;
-  ctx.beginPath();
-  ctx.moveTo(hip.x, hip.y);
-  ctx.lineTo(sh.x, sh.y);
-  ctx.stroke();
-
-  const trailHeel = handedness === "right" ? LM.rightHeel : LM.leftHeel;
-  const dots = [LM.nose, 11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28, 29, 30];
-  for (const i of dots) {
-    ctx.beginPath();
-    ctx.fillStyle = i === LM.nose || i === trailHeel ? "#ff6a5c" : "#ffffff";
-    ctx.arc(lms[i].x * w, lms[i].y * h, line * 1.8, 0, Math.PI * 2);
-    ctx.fill();
-  }
+/** The landmarks each movement's report measures, drawn in red. */
+function highlightFor(s: MovementSettings): number[] {
+  if (s.movement === "golf") return [LM.nose, s.side === "left" ? LM.leftHeel : LM.rightHeel];
+  if (s.movement === "single-leg-squat")
+    return s.side === "left" ? [LM.leftKnee, LM.leftHip, LM.rightHip] : [LM.rightKnee, LM.rightHip, LM.leftHip];
+  return [LM.leftKnee, LM.rightKnee, LM.leftHeel, LM.rightHeel];
 }
 
-/** Index of the sampled frame nearest to time t. Frames are in time order. */
-function frameAt(frames: PoseFrame[], t: number): number {
-  let lo = 0;
-  let hi = frames.length - 1;
-  while (lo < hi) {
-    const m = (lo + hi) >> 1;
-    if (frames[m].t < t) lo = m + 1;
-    else hi = m;
-  }
-  if (lo > 0 && Math.abs(frames[lo - 1].t - t) < Math.abs(frames[lo].t - t)) return lo - 1;
-  return lo;
+function comparableFromClip(clip: Clip, report: MovementReport, label: string): Comparable {
+  const keyFrames: SavedKeyFrame[] = report.keyFrames.flatMap((k) => {
+    const lms = clip.frames[k.index]?.landmarks;
+    return lms ? [{ key: k.key, label: k.label, points: lms.map((p) => [p.x, p.y] as [number, number]) }] : [];
+  });
+  return { id: `clip:${clip.id}`, label, keyFrames, aspect: clip.size.w / clip.size.h, metrics: report.metrics };
 }
 
-const KNOWLEDGE_GROUPS = ["Phases", "Sequencing", "Load and injury"] as const;
-
-function KnowledgeNote({ item }: { item: KnowledgeItem }) {
-  return (
-    <details className="mova-kb-note">
-      <summary>From the lecture: {item.title}</summary>
-      <ul>
-        {item.points.map((pt) => (
-          <li key={pt}>{pt}</li>
-        ))}
-      </ul>
-      {item.cite && <p className="mova-kb-cite">{item.cite}</p>}
-    </details>
-  );
+function comparableFromSaved(s: SavedMovementSession): Comparable {
+  const metrics: Record<string, number | null> = {};
+  for (const [k, v] of Object.entries(s.metrics)) metrics[k] = v?.mean ?? null;
+  return { id: `saved:${s.id}`, label: sessionLabel(s), keyFrames: s.keyFrames, aspect: s.aspect, metrics };
 }
 
 const fmt = (n: number | undefined | null, digits = 1) => (n != null && Number.isFinite(n) ? n.toFixed(digits) : "–");
+const today = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+let clipSeq = 0;
 
-export function MovementAnalysisWorkspace() {
-  const [name, setName] = useState("");
+export function MovementAnalysisWorkspace({ patients }: { patients: PatientOption[] }) {
+  const [movement, setMovementState] = useState<MovementKind>("golf");
+  const [view, setView] = useState("down-the-line");
+  const [side, setSide] = useState<"left" | "right">("right");
   const [feet, setFeet] = useState("5");
   const [inches, setInches] = useState("8");
-  const [handedness, setHandedness] = useState<Handedness>("right");
-  const [view, setView] = useState<CameraView>("down-the-line");
   const [slowMotion, setSlowMotion] = useState(false);
-  const [url, setUrl] = useState<string | null>(null);
-  const [stage, setStage] = useState<Stage>({ kind: "idle" });
-  const [frames, setFrames] = useState<PoseFrame[]>([]);
-  const [size, setSize] = useState({ w: 0, h: 0 });
-  const [keyFrames, setKeyFrames] = useState<KeyFrames | null>(null);
-  const [stills, setStills] = useState<Partial<Record<KeyFrameName, string>>>({});
+
+  const [clips, setClips] = useState<Clip[]>([]);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [progress, setProgress] = useState<{ clip: number; of: number; done: number; total: number } | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [stills, setStills] = useState<Record<string, string>>({});
+
+  const [screen, setScreen] = useState<MobilityScreen>({});
+  const [patientId, setPatientId] = useState("");
+  const [label, setLabel] = useState("");
   const [note, setNote] = useState("");
+  const [recordedOn, setRecordedOn] = useState(today);
+  const [saved, setSaved] = useState<SavedMovementSession[]>([]);
+  const [status, setStatus] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
+  const [pending, setPending] = useState<"save" | "assign" | null>(null);
+  const [compareA, setCompareA] = useState("");
+  const [compareB, setCompareB] = useState("");
+  const [exporting, setExporting] = useState<number | null>(null);
+  const [exportError, setExportError] = useState<string | null>(null);
 
   const playerRef = useRef<HTMLVideoElement>(null);
   const overlayRef = useRef<HTMLCanvasElement>(null);
   const workerVideoRef = useRef<HTMLVideoElement>(null);
   const cancelRef = useRef(false);
+  const clipsRef = useRef<Clip[]>([]);
+  useEffect(() => {
+    clipsRef.current = clips;
+  }, [clips]);
 
+  const def = MOVEMENTS[movement];
   const heightInches = Number(feet) * 12 + Number(inches);
   const heightValid = Number.isFinite(heightInches) && heightInches >= 36 && heightInches <= 90;
+  const settings: MovementSettings = useMemo(
+    () => ({ movement, view, side, heightInches, slowMotion }),
+    [movement, view, side, heightInches, slowMotion],
+  );
+  const defs = useMemo(() => metricDefs(movement, view), [movement, view]);
+  const highlight = useMemo(() => highlightFor(settings), [settings]);
 
-  // The object URL for the chosen clip is released when another clip replaces it and when
-  // the page unmounts.
+  // Release every clip's object URL when the page unmounts.
+  useEffect(() => () => clipsRef.current.forEach((c) => URL.revokeObjectURL(c.url)), []);
+
+  const analyzed = useMemo(() => {
+    if (!heightValid) return [];
+    return clips
+      .filter((c) => c.status === "done")
+      .map((clip) => ({ clip, report: buildReport(settings, clip.frames, clip.size, clip.keyFrames) }));
+  }, [clips, settings, heightValid]);
+
+  const active = analyzed.find((a) => a.clip.id === activeId) ?? analyzed[0] ?? null;
+  const reports = useMemo(() => analyzed.map((a) => a.report), [analyzed]);
+  const summary = useMemo(() => summarizeMetrics(reports, defs), [reports, defs]);
+  const flags = useMemo(() => flagCounts(reports), [reports]);
+  const fix = sessionFix(reports);
+  const multi = analyzed.length > 1;
+  const flaggedIn: Record<string, string> = {};
+  if (multi) for (const f of flags) flaggedIn[f.id] = `${f.flagged} of ${f.n}`;
+
+  // Saved sessions for the chosen patient (or the unlinked ones) and this movement.
   useEffect(() => {
-    if (!url) return;
-    return () => URL.revokeObjectURL(url);
-  }, [url]);
+    let cancelled = false;
+    getMovementSessions(patientId || "unlinked", movement).then((rows) => {
+      if (!cancelled) setSaved(rows);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [patientId, movement]);
+  const savedThisView = saved.filter((s) => s.view === view);
 
-  const result: AnalysisResult | null = useMemo(() => {
-    if (!keyFrames || frames.length === 0 || !heightValid) return null;
-    return analyzeSwing(
-      { frames, width: size.w, height: size.h, heightInches, handedness, view, slowMotion },
-      keyFrames,
-    );
-  }, [frames, keyFrames, size, heightInches, heightValid, handedness, view, slowMotion]);
+  function setMovement(next: MovementKind) {
+    clips.forEach((c) => URL.revokeObjectURL(c.url));
+    setClips([]);
+    setActiveId(null);
+    setStills({});
+    setCompareA("");
+    setCompareB("");
+    setMovementState(next);
+    setView(MOVEMENTS[next].views[0].value);
+    setSide("right");
+  }
+
+  function addFiles(files: FileList | null) {
+    clips.forEach((c) => URL.revokeObjectURL(c.url));
+    const list = Array.from(files ?? []).slice(0, MAX_CLIPS);
+    const next: Clip[] = list.map((f) => ({
+      id: `c${++clipSeq}`,
+      name: f.name,
+      url: URL.createObjectURL(f),
+      status: "queued",
+      frames: [],
+      size: { w: 0, h: 0 },
+      keyFrames: {},
+      outcome: "",
+    }));
+    setClips(next);
+    setActiveId(next[0]?.id ?? null);
+    setStills({});
+    setCompareA("");
+    setCompareB("");
+    setStatus(null);
+  }
+
+  const patchClip = (id: string, patch: Partial<Clip>) =>
+    setClips((cs) => cs.map((c) => (c.id === id ? { ...c, ...patch } : c)));
+
+  async function analyzeAll() {
+    const video = workerVideoRef.current;
+    if (!video) return;
+    cancelRef.current = false;
+    const queue = clipsRef.current.filter((c) => c.status !== "done");
+    setLoading(true);
+    let landmarker: PoseLandmarker;
+    try {
+      landmarker = await getLandmarker();
+    } catch {
+      setLoading(false);
+      queue.forEach((c) =>
+        patchClip(c.id, { status: "error", error: "Couldn't load the pose-tracking model. Check the connection and try again." }),
+      );
+      return;
+    }
+    setLoading(false);
+    for (let q = 0; q < queue.length; q++) {
+      const clip = queue[q];
+      if (cancelRef.current) break;
+      patchClip(clip.id, { status: "analyzing", error: undefined });
+      try {
+        try {
+          await loadVideo(video, clip.url);
+        } catch {
+          throw new Error(
+            "This browser can't play this file. iPhone clips are often HEVC: try Safari, or set the camera to Most Compatible.",
+          );
+        }
+        const duration = video.duration;
+        if (!Number.isFinite(duration) || duration <= 0) throw new Error("Couldn't read the clip's length.");
+        if (duration > MAX_SECONDS) throw new Error(`Trim the clip to ${MAX_SECONDS} seconds or less.`);
+        const fps = Math.min(MAX_FPS, MAX_FRAMES / duration);
+        const total = Math.max(2, Math.floor(duration * fps));
+        const out: PoseFrame[] = [];
+        // VIDEO mode needs strictly increasing timestamps across every clip, hence the clock.
+        const base = performance.now();
+        for (let i = 0; i < total; i++) {
+          if (cancelRef.current) break;
+          const t = Math.min(duration - 0.001, i / fps);
+          await seek(video, t);
+          const res = landmarker.detectForVideo(video, base + i * (1000 / fps));
+          const lms = res.landmarks[0];
+          out.push({ t, landmarks: lms ? lms.map((p) => ({ x: p.x, y: p.y, visibility: p.visibility })) : null });
+          if (i % 5 === 0) setProgress({ clip: q + 1, of: queue.length, done: i + 1, total });
+        }
+        if (cancelRef.current) {
+          patchClip(clip.id, { status: "queued" });
+          break;
+        }
+        if (out.filter((f) => f.landmarks).length < 8) {
+          throw new Error("No one was found. Film the whole body, alone in frame, in good light.");
+        }
+        patchClip(clip.id, {
+          status: "done",
+          frames: out,
+          size: { w: video.videoWidth, h: video.videoHeight },
+          keyFrames: detectKeyFramesFor(settings, out, video.videoHeight),
+        });
+      } catch (e) {
+        patchClip(clip.id, { status: "error", error: e instanceof Error ? e.message : "Analysis failed." });
+      }
+    }
+    setProgress(null);
+  }
 
   const renderStill = useCallback(
-    async (which: KeyFrameName, index: number) => {
+    async (clip: Clip, index: number): Promise<string | null> => {
       const video = workerVideoRef.current;
-      const f = frames[index];
-      if (!video || !f) return;
+      const f = clip.frames[index];
+      if (!video || !f) return null;
+      await loadVideo(video, clip.url);
       await seek(video, f.t);
       const canvas = document.createElement("canvas");
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
+      const scale = Math.min(1, 720 / Math.max(video.videoWidth, video.videoHeight));
+      canvas.width = Math.round(video.videoWidth * scale);
+      canvas.height = Math.round(video.videoHeight * scale);
       const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-      ctx.drawImage(video, 0, 0);
-      if (f.landmarks) drawPose(ctx, f.landmarks, canvas.width, canvas.height, handedness);
-      const data = canvas.toDataURL("image/jpeg", 0.85);
-      setStills((s) => ({ ...s, [which]: data }));
+      if (!ctx) return null;
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      if (f.landmarks) drawPose(ctx, f.landmarks, canvas.width, canvas.height, highlight);
+      return canvas.toDataURL("image/jpeg", 0.85);
     },
-    [frames, handedness],
+    [highlight],
   );
 
-  // Re-render the three stills whenever a key frame moves (or the analysis finishes).
+  // Stills for the active clip's key positions, rendered when a position moves.
+  const busy = progress !== null || loading;
   useEffect(() => {
-    if (!keyFrames || stage.kind !== "done") return;
+    if (!active || busy) return;
     let cancelled = false;
     (async () => {
-      for (const k of ["address", "top", "impact"] as const) {
+      for (const k of active.report.keyFrames) {
+        const id = `${active.clip.id}|${k.key}|${k.index}|${highlight.join(",")}`;
         if (cancelled) return;
-        await renderStill(k, keyFrames[k]);
+        if (stills[id]) continue;
+        const data = await renderStill(active.clip, k.index);
+        if (cancelled || !data) return;
+        setStills((s) => ({ ...s, [id]: data }));
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [keyFrames, stage.kind, renderStill]);
+  }, [active, busy, stills, renderStill, highlight]);
 
-  // Live overlay while the clip plays or is scrubbed.
+  // Live overlay on the active clip while it plays or is scrubbed.
+  const activeClip = active?.clip ?? null;
   useEffect(() => {
     const video = playerRef.current;
     const canvas = overlayRef.current;
-    if (!video || !canvas || frames.length === 0) return;
+    if (!video || !canvas || !activeClip) return;
     let raf = 0;
     const tick = () => {
       const ctx = canvas.getContext("2d");
@@ -269,92 +396,116 @@ export function MovementAnalysisWorkspace() {
         if (canvas.width !== video.videoWidth) canvas.width = video.videoWidth;
         if (canvas.height !== video.videoHeight) canvas.height = video.videoHeight;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        const f = frames[frameAt(frames, video.currentTime)];
-        if (f?.landmarks) drawPose(ctx, f.landmarks, canvas.width, canvas.height, handedness);
+        const f = activeClip.frames[frameAt(activeClip.frames, video.currentTime)];
+        if (f?.landmarks) drawPose(ctx, f.landmarks, canvas.width, canvas.height, highlight);
       }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [frames, handedness, url]);
+  }, [activeClip, highlight]);
 
-  async function run() {
-    const video = workerVideoRef.current;
-    if (!video || !url) return;
-    cancelRef.current = false;
-    setFrames([]);
-    setKeyFrames(null);
-    setStills({});
-    try {
-      setStage({ kind: "loading-model" });
-      try {
-        await loadVideo(video, url);
-      } catch {
-        throw new Error(
-          "This browser can't play that video file. iPhone clips are often HEVC: try Safari, or set the iPhone camera to Most Compatible and film again.",
-        );
-      }
-      const duration = video.duration;
-      if (!Number.isFinite(duration) || duration <= 0) throw new Error("Couldn't read the clip's length.");
-      if (duration > MAX_SECONDS) throw new Error(`Trim the clip to ${MAX_SECONDS} seconds or less around the swing.`);
-
-      let landmarker: PoseLandmarker;
-      try {
-        landmarker = await getLandmarker();
-      } catch {
-        throw new Error("Couldn't load the pose-tracking model. Check the connection and try again.");
-      }
-
-      const fps = Math.min(MAX_FPS, MAX_FRAMES / duration);
-      const total = Math.max(2, Math.floor(duration * fps));
-      const out: PoseFrame[] = [];
-      setStage({ kind: "analyzing", done: 0, total });
-      // MediaPipe's VIDEO mode needs strictly increasing timestamps, including across a second
-      // clip analyzed by the same landmarker, so they are offset from the wall clock.
-      const base = performance.now();
-      for (let i = 0; i < total; i++) {
-        if (cancelRef.current) {
-          setStage({ kind: "idle" });
-          return;
-        }
-        const t = Math.min(duration - 0.001, i / fps);
-        await seek(video, t);
-        const res = landmarker.detectForVideo(video, base + i * (1000 / fps));
-        const lms = res.landmarks[0];
-        out.push({ t, landmarks: lms ? lms.map((p) => ({ x: p.x, y: p.y, visibility: p.visibility })) : null });
-        if (i % 5 === 0) setStage({ kind: "analyzing", done: i + 1, total });
-      }
-
-      const found = out.filter((f) => f.landmarks).length;
-      if (found < 8) {
-        throw new Error("No one was found in this clip. Film the whole body, alone in frame, in good light.");
-      }
-      setSize({ w: video.videoWidth, h: video.videoHeight });
-      setFrames(out);
-      setKeyFrames(detectKeyFrames(out, video.videoHeight));
-      setStage({ kind: "done" });
-    } catch (e) {
-      setStage({ kind: "error", message: e instanceof Error ? e.message : "Analysis failed." });
-    }
+  function moveKey(clip: Clip, key: string, index: number) {
+    patchClip(clip.id, { keyFrames: { ...clip.keyFrames, [key]: Math.max(0, Math.min(clip.frames.length - 1, index)) } });
   }
 
-  function moveKey(which: KeyFrameName, index: number) {
-    if (!keyFrames) return;
-    setKeyFrames({ ...keyFrames, [which]: Math.max(0, Math.min(frames.length - 1, index)) });
-  }
-
-  function jumpTo(index: number) {
+  function jumpTo(clip: Clip, index: number) {
     const v = playerRef.current;
-    if (v && frames[index]) {
+    if (v && clip.frames[index]) {
       v.pause();
-      v.currentTime = frames[index].t;
+      v.currentTime = clip.frames[index].t;
     }
   }
 
-  const busy = stage.kind === "loading-model" || stage.kind === "analyzing";
-  const impact = result?.positions.impact;
-  const address = result?.positions.address;
-  const top = result?.positions.top;
+  async function exportVideo() {
+    if (!active) return;
+    setExportError(null);
+    setExporting(0);
+    try {
+      const { blob, ext } = await exportOverlayVideo(active.clip.url, active.clip.frames, highlight, (p) => setExporting(p));
+      const a = document.createElement("a");
+      const href = URL.createObjectURL(blob);
+      a.href = href;
+      a.download = `${movement}-${active.clip.name.replace(/\.[^.]+$/, "")}-overlay.${ext}`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(href), 10_000);
+    } catch (e) {
+      setExportError(e instanceof Error ? e.message : "Export failed.");
+    } finally {
+      setExporting(null);
+    }
+  }
+
+  async function save() {
+    if (!active || !fix) return;
+    setPending("save");
+    setStatus(null);
+    const keyFrames = comparableFromClip(active.clip, active.report, "").keyFrames;
+    const res = await saveMovementSession({
+      patientId: patientId || null,
+      label,
+      movement,
+      view,
+      side: movement === "squat" ? null : side,
+      heightInches,
+      clipCount: analyzed.length,
+      headline: active.report.stats.map((s) => `${s.value} ${s.label}`).join(" · "),
+      fixTitle: fix.title,
+      metrics: summary,
+      findings: active.report.findings.map((f) => ({
+        id: f.id,
+        label: f.label,
+        value: f.value,
+        ok: f.ok,
+        ...(multi && flaggedIn[f.id] ? { flaggedIn: flaggedIn[f.id] } : {}),
+      })),
+      drills: fix.drills,
+      screen,
+      outcomes: analyzed.map((a) => a.clip.outcome),
+      keyFrames,
+      aspect: active.clip.size.w / active.clip.size.h,
+      note,
+      recordedOn,
+    });
+    setPending(null);
+    if (!res.ok) {
+      setStatus({ kind: "error", text: res.error });
+      return;
+    }
+    setSaved((s) => [...s, res.session].sort((a, b) => a.recordedAt.localeCompare(b.recordedAt)));
+    const who = patients.find((p) => p.id === patientId)?.patientCode;
+    setStatus({ kind: "ok", text: `Saved${who ? ` to ${who}` : ""}. It's in the progress table below.` });
+  }
+
+  async function assign() {
+    if (!fix || !patientId) return;
+    setPending("assign");
+    setStatus(null);
+    const res = await assignMovementDrills(patientId, `${def.label}: ${fix.title}`, fix.drills);
+    setPending(null);
+    const who = patients.find((p) => p.id === patientId)?.patientCode;
+    setStatus(
+      res.ok
+        ? { kind: "ok", text: `The ${fix.drills.length} drills are assigned to ${who} as a home program.` }
+        : { kind: "error", text: res.error },
+    );
+  }
+
+  async function remove(id: string) {
+    const res = await deleteMovementSession(id);
+    if (res.ok) setSaved((s) => s.filter((x) => x.id !== id));
+    else setStatus({ kind: "error", text: res.error });
+  }
+
+  const comparables: Comparable[] = [
+    ...analyzed.map((a, i) => comparableFromClip(a.clip, a.report, `Clip ${i + 1}${a.clip.outcome ? ` (${a.clip.outcome})` : ""}`)),
+    ...savedThisView.map(comparableFromSaved),
+  ];
+  const cA = comparables.find((c) => c.id === compareA);
+  const cB = comparables.find((c) => c.id === compareB);
+  const activeIndex = active ? analyzed.findIndex((a) => a.clip.id === active.clip.id) : -1;
+  const viewLabel = def.views.find((v) => v.value === view)?.label ?? view;
+  const patientCode = patients.find((p) => p.id === patientId)?.patientCode;
 
   return (
     <div className="mova">
@@ -362,11 +513,11 @@ export function MovementAnalysisWorkspace() {
         <div>
           <h1 className="mova-title">Movement Analysis</h1>
           <p className="mova-subtitle">
-            Golf swing: pose tracking, key positions, and one fix with drills. The clip is analyzed on this device and
-            never uploaded.
+            Golf swings, squats and single-leg squats: pose tracking, key positions, one fix with drills, and progress
+            over time. Clips are analyzed on this device and never uploaded.
           </p>
         </div>
-        {result && (
+        {active && (
           <button type="button" className="btn btn-secondary mova-noprint" onClick={() => window.print()}>
             Print report
           </button>
@@ -377,11 +528,21 @@ export function MovementAnalysisWorkspace() {
         <h2 id="mova-setup-h" className="mova-h2">
           New analysis
         </h2>
+        <div className="mova-movements" role="radiogroup" aria-label="Movement">
+          {(Object.keys(MOVEMENTS) as MovementKind[]).map((m) => (
+            <button
+              key={m}
+              type="button"
+              role="radio"
+              aria-checked={movement === m}
+              className={`mova-chip${movement === m ? " is-on" : ""}`}
+              onClick={() => movement !== m && setMovement(m)}
+            >
+              {MOVEMENTS[m].label}
+            </button>
+          ))}
+        </div>
         <div className="mova-fields">
-          <label className="mova-field">
-            <span>Player</span>
-            <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Name (optional)" />
-          </label>
           <div className="mova-field">
             <span id="mova-height-l">Height</span>
             <div className="mova-height" role="group" aria-labelledby="mova-height-l">
@@ -403,40 +564,44 @@ export function MovementAnalysisWorkspace() {
               <span>in</span>
             </div>
           </div>
-          <label className="mova-field">
-            <span>Swings</span>
-            <select className="input" value={handedness} onChange={(e) => setHandedness(e.target.value as Handedness)}>
-              <option value="right">Right-handed</option>
-              <option value="left">Left-handed</option>
-            </select>
-          </label>
+          {def.side && (
+            <label className="mova-field">
+              <span>{def.side.label}</span>
+              <select className="input" value={side} onChange={(e) => setSide(e.target.value as "left" | "right")}>
+                {def.side.options.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <label className="mova-field">
             <span>Camera</span>
-            <select className="input" value={view} onChange={(e) => setView(e.target.value as CameraView)}>
-              <option value="down-the-line">Down the line</option>
-              <option value="face-on">Face on</option>
+            <select className="input" value={view} onChange={(e) => setView(e.target.value)} disabled={def.views.length === 1}>
+              {def.views.map((v) => (
+                <option key={v.value} value={v.value}>
+                  {v.label}
+                </option>
+              ))}
             </select>
           </label>
         </div>
-        <label className="mova-check">
-          <input type="checkbox" checked={slowMotion} onChange={(e) => setSlowMotion(e.target.checked)} />
-          Slo-mo clip (tempo can&rsquo;t be timed from slo-mo)
-        </label>
+        {movement === "golf" && (
+          <label className="mova-check">
+            <input type="checkbox" checked={slowMotion} onChange={(e) => setSlowMotion(e.target.checked)} />
+            Slo-mo clips (tempo can&rsquo;t be timed from slo-mo)
+          </label>
+        )}
         <div className="mova-file-row">
-          <input
-            type="file"
-            accept="video/*"
-            aria-label="Swing video"
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              setUrl(f ? URL.createObjectURL(f) : null);
-              setStage({ kind: "idle" });
-              setFrames([]);
-              setKeyFrames(null);
-            }}
-          />
-          <button type="button" className="btn btn-primary" disabled={!url || busy || !heightValid} onClick={run}>
-            {busy ? "Analyzing…" : "Analyze swing"}
+          <input type="file" accept="video/*" multiple aria-label="Videos" onChange={(e) => addFiles(e.target.files)} />
+          <button
+            type="button"
+            className="btn btn-primary"
+            disabled={clips.length === 0 || busy || !heightValid || clips.every((c) => c.status === "done")}
+            onClick={analyzeAll}
+          >
+            {busy ? "Analyzing…" : clips.length > 1 ? `Analyze ${clips.length} clips` : "Analyze"}
           </button>
           {busy && (
             <button type="button" className="btn btn-secondary" onClick={() => (cancelRef.current = true)}>
@@ -444,102 +609,150 @@ export function MovementAnalysisWorkspace() {
             </button>
           )}
         </div>
+        <p className="mova-fine">Pick up to {MAX_CLIPS} clips filmed from the same spot: together they make one session.</p>
         {!heightValid && <p className="mova-error">Enter a height between 3 and 7½ feet.</p>}
-        {stage.kind === "loading-model" && <p className="mova-status">Loading the pose-tracking model…</p>}
-        {stage.kind === "analyzing" && (
+        {loading && <p className="mova-status">Loading the pose-tracking model…</p>}
+        {progress && (
           <div className="mova-status">
-            <progress max={stage.total} value={stage.done} />
+            <progress max={progress.total} value={progress.done} />
             <span>
-              Tracking frame {stage.done} of {stage.total}
+              {progress.of > 1 ? `Clip ${progress.clip} of ${progress.of}: ` : ""}frame {progress.done} of {progress.total}
             </span>
           </div>
         )}
-        {stage.kind === "error" && (
-          <p className="mova-error" role="alert">
-            {stage.message}
-          </p>
-        )}
         <p className="mova-fine">
-          Nothing is saved: reloading the page clears the report. For players under 18, have a parent&rsquo;s written
-          OK to film them.
+          For players under 18, have a parent&rsquo;s written OK to film them. Saving keeps numbers and stick-figure
+          positions only, never the video.
         </p>
       </section>
 
-      {/* The worker video samples frames and renders stills; the reader never sees it. */}
       <video ref={workerVideoRef} className="mova-hidden" muted playsInline preload="auto" aria-hidden="true" />
 
-      {result && keyFrames && url && (
+      {clips.length > 0 && (
+        <section className="mova-clips mova-noprint" aria-label="Clips">
+          {clips.map((c, i) => (
+            <div key={c.id} className={`mova-clip${active?.clip.id === c.id ? " is-active" : ""} is-${c.status}`}>
+              <button
+                type="button"
+                className="mova-clip-main"
+                disabled={c.status !== "done"}
+                onClick={() => setActiveId(c.id)}
+                aria-pressed={active?.clip.id === c.id}
+              >
+                <b>Clip {i + 1}</b>
+                <span>
+                  {c.status === "done"
+                    ? (analyzed.find((a) => a.clip.id === c.id)?.report.stats[0].value ?? "")
+                    : c.status === "analyzing"
+                      ? "Analyzing…"
+                      : c.status === "error"
+                        ? "Failed"
+                        : "Waiting"}
+                </span>
+                <small>{c.name}</small>
+              </button>
+              {c.status === "done" && (
+                <select
+                  className="input mova-outcome"
+                  aria-label={`Clip ${i + 1} result`}
+                  value={c.outcome}
+                  onChange={(e) => patchClip(c.id, { outcome: e.target.value })}
+                >
+                  <option value="">Result…</option>
+                  {def.outcomes.map((o) => (
+                    <option key={o} value={o}>
+                      {o}
+                    </option>
+                  ))}
+                </select>
+              )}
+              {c.status === "error" && <p className="mova-error">{c.error}</p>}
+            </div>
+          ))}
+        </section>
+      )}
+
+      {active && fix && (
         <>
           <section className="mova-hero">
             <div className="mova-hero-text">
               <div className="mova-kicker">
-                {name.trim() || "Swing report"} · {handedness === "right" ? "Right-handed" : "Left-handed"} ·{" "}
-                {view === "down-the-line" ? "Down the line" : "Face on"}
+                {label.trim() || def.label} · {viewLabel}
+                {def.side ? ` · ${def.side.options.find((o) => o.value === side)?.label}` : ""}
               </div>
-              <h2 className="mova-headline">{result.fix.title}</h2>
-              <p className="mova-why">{result.fix.why}</p>
+              <h2 className="mova-headline">{fix.title}</h2>
+              <p className="mova-why">{fix.why}</p>
               <div className="mova-stats">
-                <div className="mova-stat">
-                  <b>{fmt(address && impact ? address.spineTilt - impact.spineTilt : null, 0)}°</b>
-                  <small>spine tilt lost by impact</small>
-                </div>
-                <div className="mova-stat">
-                  <b>{fmt(top?.headTotal)}&quot;</b>
-                  <small>head movement at the top</small>
-                </div>
-                <div className="mova-stat">
-                  <b>{fmt(impact?.trailHeelLift)}&quot;</b>
-                  <small>trail heel lift at impact</small>
-                </div>
+                {active.report.stats.map((s) => (
+                  <div key={s.label} className="mova-stat">
+                    <b>{s.value}</b>
+                    <small>{s.label}</small>
+                  </div>
+                ))}
               </div>
               <p className="mova-fine">
+                {multi ? `Clip ${activeIndex + 1} of ${analyzed.length} shown. ` : ""}
                 Distances scaled to {Math.floor(heightInches / 12)}&prime;{heightInches % 12}&Prime;. Pose found in{" "}
-                {Math.round(result.coverage * 100)}% of frames.
+                {Math.round(active.report.coverage * 100)}% of frames.
               </p>
+              <div className="mova-export mova-noprint">
+                {canExportVideo() && (
+                  <button type="button" className="btn btn-secondary" disabled={exporting !== null} onClick={exportVideo}>
+                    {exporting !== null ? `Recording… ${Math.round(exporting * 100)}%` : "Download overlay video"}
+                  </button>
+                )}
+                {exportError && <p className="mova-error">{exportError}</p>}
+              </div>
             </div>
             <div
               className="mova-player"
-              style={{ aspectRatio: `${size.w} / ${size.h}`, maxWidth: `calc(70vh * ${size.w / size.h})` }}
+              style={{
+                aspectRatio: `${active.clip.size.w} / ${active.clip.size.h}`,
+                maxWidth: `calc(70vh * ${active.clip.size.w / active.clip.size.h})`,
+              }}
             >
-              <video ref={playerRef} src={url} controls playsInline muted loop />
+              <video ref={playerRef} key={active.clip.id} src={active.clip.url} controls playsInline muted loop />
               <canvas ref={overlayRef} aria-hidden="true" />
             </div>
           </section>
 
+          {multi && (
+            <SessionSummary
+              defs={defs}
+              summary={summary}
+              flags={flags}
+              outcomes={analyzed.map((a) => a.clip.outcome)}
+              clipCount={analyzed.length}
+            />
+          )}
+
           <section className="mova-section">
-            <h2 className="mova-h2">Key positions</h2>
-            <p className="mova-fine mova-noprint">
-              Picked automatically. If one is off (a waggle or practice swing can fool it), nudge it with the slider.
-            </p>
+            <h2 className="mova-h2">Key positions{multi ? `: clip ${activeIndex + 1}` : ""}</h2>
+            <p className="mova-fine mova-noprint">Picked automatically. If one is off, nudge it with the slider.</p>
             <div className="mova-frames">
-              {(Object.keys(KEY_LABELS) as (keyof typeof KEY_LABELS)[]).map((k) => {
-                const p = result.positions[k];
+              {active.report.keyFrames.map((k) => {
+                const still = stills[`${active.clip.id}|${k.key}|${k.index}|${highlight.join(",")}`];
                 return (
-                  <figure key={k} className="mova-frame">
-                    {stills[k] ? (
+                  <figure key={k.key} className="mova-frame">
+                    {still ? (
                       // eslint-disable-next-line @next/next/no-img-element -- a local data URL, nothing to optimize
-                      <img src={stills[k]} alt={`${KEY_LABELS[k]} with pose lines drawn on`} />
+                      <img src={still} alt={`${k.label} with pose lines drawn on`} />
                     ) : (
-                      <div className="mova-frame-ph" style={{ aspectRatio: `${size.w} / ${size.h}` }} />
+                      <div className="mova-frame-ph" style={{ aspectRatio: `${active.clip.size.w} / ${active.clip.size.h}` }} />
                     )}
                     <figcaption>
-                      <b>{KEY_LABELS[k]}</b>
-                      <span>
-                        Spine {fmt(p?.spineTilt, 0)}° · trail knee {fmt(p?.trailKneeFlex, 0)}°
-                        {k !== "address" && <> · head {fmt(p?.headTotal)}&quot;</>}
-                        {k === "impact" && <> · heel {fmt(p?.trailHeelLift)}&quot;</>}
-                      </span>
+                      <b>{k.label}</b>
                       <span className="mova-adjust mova-noprint">
                         <input
                           type="range"
                           min={0}
-                          max={frames.length - 1}
-                          value={keyFrames[k]}
-                          aria-label={`${KEY_LABELS[k]} frame`}
-                          onChange={(e) => moveKey(k, Number(e.target.value))}
+                          max={active.clip.frames.length - 1}
+                          value={k.index}
+                          aria-label={`${k.label} frame`}
+                          onChange={(e) => moveKey(active.clip, k.key, Number(e.target.value))}
                         />
-                        <button type="button" className="btn btn-secondary" onClick={() => jumpTo(keyFrames[k])}>
-                          {fmt(frames[keyFrames[k]]?.t, 2)}s
+                        <button type="button" className="btn btn-secondary" onClick={() => jumpTo(active.clip, k.index)}>
+                          {fmt(active.clip.frames[k.index]?.t, 2)}s
                         </button>
                       </span>
                     </figcaption>
@@ -550,60 +763,24 @@ export function MovementAnalysisWorkspace() {
           </section>
 
           <section className="mova-section">
-            <h2 className="mova-h2">What the numbers show</h2>
-            <ul className="mova-findings">
-              {result.findings.map((f) => (
-                <li key={f.id} className={f.ok === null ? "is-neutral" : f.ok ? "is-ok" : "is-bad"}>
-                  <div className="mova-finding-top">
-                    <b>{f.label}</b>
-                    <span>{f.value}</span>
-                  </div>
-                  <p>{f.detail}</p>
-                  <KnowledgeNote item={knowledge(f.knowledge)} />
-                </li>
-              ))}
-              <li className="is-neutral">
-                <div className="mova-finding-top">
-                  <b>Tempo</b>
-                  <span>{result.tempo ? `${fmt(result.tempo.ratio)} : 1` : "–"}</span>
-                </div>
-                <p>
-                  {result.tempo
-                    ? `Backswing ${fmt(result.tempo.backswing, 2)}s, downswing ${fmt(result.tempo.downswing, 2)}s. Tour players average about 3 : 1.`
-                    : "Not timed: film at normal speed (not slo-mo) to measure it."}
-                </p>
-              </li>
-            </ul>
+            <h2 className="mova-h2">What the numbers show{multi ? `: clip ${activeIndex + 1}` : ""}</h2>
+            <FindingsList findings={active.report.findings} movement={movement} flagged={multi ? flaggedIn : undefined} />
           </section>
 
-          <section className="mova-section">
-            <h2 className="mova-h2">The one fix: drills</h2>
-            <ol className="mova-drills">
-              {result.fix.drills.map((d) => (
-                <li key={d.name}>
-                  <b>{d.name}</b> <span className="mova-dose">{d.dose}</span>
-                  <p>{d.how}</p>
-                </li>
-              ))}
-            </ol>
-            {result.fix.screen && (
-              <div className="mova-screen">
-                <b>Before coaching it as technique</b>
-                <p>{result.fix.screen}</p>
-              </div>
-            )}
-            <div className="mova-kb-related">
-              {result.fix.knowledge.map((id) => (
-                <KnowledgeNote key={id} item={knowledge(id)} />
-              ))}
-            </div>
-          </section>
+          <FixSection
+            fix={fix}
+            movement={movement}
+            clipNote={multi ? "The session's fix: the fault flagged in the most clips." : undefined}
+          />
 
-          <section className="mova-section">
-            <h2 className="mova-h2">Your read</h2>
-            <p className="mova-fine mova-noprint">
-              Add your own read before this goes to the player. It prints with the report.
-            </p>
+          <MobilityScreenCard
+            ctx={{ movement, fixId: fix.id, side: movement === "squat" ? undefined : side }}
+            screen={screen}
+            onChange={setScreen}
+          />
+
+          <section className="card mova-section mova-save">
+            <h2 className="mova-h2">Your read, and save</h2>
             <textarea
               className="input mova-note"
               rows={4}
@@ -613,80 +790,108 @@ export function MovementAnalysisWorkspace() {
               aria-label="Clinician note"
             />
             {note.trim() && <p className="mova-print-only mova-note-print">{note}</p>}
-          </section>
-
-          <section className="mova-section mova-trust">
-            <h2 className="mova-h2">How much to trust these numbers</h2>
-            <ul>
-              <li>
-                <b>Angles are 2D.</b> Spine tilt and knee flex change with camera angle. Compare clips only when they
-                were filmed from the same spot.
-              </li>
-              <li>
-                <b>Inches are estimates,</b> scaled from the player&rsquo;s height and leg and trunk lengths at address,
-                not measured.
-              </li>
-              <li>
-                <b>Hands, not the club.</b> The clubhead blurs at 30–60 fps, so the hands stand in for it when picking
-                the top and impact.
-              </li>
-              <li>
-                <b>Coaching, not a diagnosis.</b> A movement pattern here is a reason to screen, not a finding on its
-                own.
-              </li>
-            </ul>
+            <div className="mova-save-row mova-noprint">
+              <label className="mova-field">
+                <span>Patient</span>
+                <select className="input" value={patientId} onChange={(e) => setPatientId(e.target.value)}>
+                  <option value="">No patient (saved unlinked)</option>
+                  {patients.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.patientCode} · {p.condition}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="mova-field">
+                <span>Label</span>
+                <input
+                  className="input"
+                  value={label}
+                  maxLength={60}
+                  onChange={(e) => setLabel(e.target.value)}
+                  placeholder="e.g. Driver, range"
+                />
+              </label>
+              <label className="mova-field">
+                <span>Filmed on</span>
+                <input className="input" type="date" value={recordedOn} onChange={(e) => setRecordedOn(e.target.value)} />
+              </label>
+            </div>
+            <p className="mova-fine mova-noprint">
+              Use a patient code or a short label, not a name. Patients come from your Clinician Dashboard.
+            </p>
+            <div className="mova-file-row mova-noprint">
+              <button type="button" className="btn btn-primary" disabled={pending !== null} onClick={save}>
+                {pending === "save" ? "Saving…" : "Save session"}
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                disabled={pending !== null || !patientId || fix.drills.length === 0}
+                onClick={assign}
+                title={patientId ? undefined : "Pick a patient first"}
+              >
+                {pending === "assign" ? "Assigning…" : "Assign drills as home program"}
+              </button>
+            </div>
+            {status && (
+              <p className={status.kind === "ok" ? "mova-ok" : "mova-error"} role="status">
+                {status.text}
+              </p>
+            )}
           </section>
         </>
       )}
 
-      <details className="card mova-section mova-kb mova-noprint">
-        <summary>Knowledge bank: the golf swing</summary>
-        <p className="mova-fine">
-          Reference values and clinical points used in this analysis, for a right-handed golfer (swap sides for a
-          left-handed one). Items marked &ldquo;not measured&rdquo; need more than one phone camera.
-        </p>
-        {KNOWLEDGE_GROUPS.map((g) => (
-          <div key={g} className="mova-kb-group">
-            <h3>{g}</h3>
-            <div className="mova-kb-grid">
-              {GOLF_KNOWLEDGE.filter((k) => k.group === g).map((k) => (
-                <div key={k.id} className="mova-kb-card">
-                  <b>
-                    {k.title}
-                    {k.notMeasured && <span className="mova-kb-tag">not measured</span>}
-                  </b>
-                  <ul>
-                    {k.points.map((pt) => (
-                      <li key={pt}>{pt}</li>
-                    ))}
-                  </ul>
-                  {k.cite && <p className="mova-kb-cite">{k.cite}</p>}
-                </div>
-              ))}
-            </div>
+      {(comparables.length >= 2 || savedThisView.length > 0) && (
+        <section className="card mova-section mova-noprint">
+          <h2 className="mova-h2">Compare</h2>
+          <p className="mova-fine">
+            Two clips from this session, or saved sessions ({patientCode ?? "unlinked"}, {viewLabel.toLowerCase()} view),
+            overlaid as stick figures at each key position.
+          </p>
+          <div className="mova-save-row">
+            {[
+              { value: compareA, set: setCompareA, label: "First" },
+              { value: compareB, set: setCompareB, label: "Second" },
+            ].map((s) => (
+              <label key={s.label} className="mova-field">
+                <span>{s.label}</span>
+                <select className="input" value={s.value} onChange={(e) => s.set(e.target.value)}>
+                  <option value="">Choose…</option>
+                  {comparables.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ))}
           </div>
-        ))}
-        <p className="mova-kb-cite">Source: {LECTURE_SOURCE}</p>
-      </details>
+          {cA && cB && cA.id !== cB.id && <CompareView a={cA} b={cB} defs={defs} />}
+        </section>
+      )}
 
-      <details className="card mova-section mova-checklist mova-noprint" open={!result}>
-        <summary>Filming checklist</summary>
+      <section className="card mova-section mova-noprint">
+        <h2 className="mova-h2">Progress: {patientCode ?? "unlinked sessions"}</h2>
+        {savedThisView.length === 0 ? (
+          <p className="mova-fine">
+            No saved {def.label.toLowerCase()} sessions here yet ({viewLabel.toLowerCase()} view). Pick a patient in the
+            save panel to see theirs.
+          </p>
+        ) : (
+          <ProgressTable sessions={savedThisView} defs={defs} onDelete={remove} />
+        )}
+      </section>
+
+      <ReferenceLibrary movement={movement} />
+
+      <details className="card mova-section mova-checklist mova-noprint" open={!active}>
+        <summary>Filming checklist: {def.label.toLowerCase()}</summary>
         <ul>
-          <li>
-            <b>Tripod at hip height,</b> phone not moving. Down the line: behind the hands, pointed at the target. Face
-            on: square to the chest.
-          </li>
-          <li>
-            <b>Alone in frame,</b> whole body and club in shot, in good light. Fitted clothes help the knee and hip
-            points.
-          </li>
-          <li>
-            <b>Normal speed for tempo,</b> 240 fps slo-mo for positions. Trim to 3–10 seconds around the swing.
-          </li>
-          <li>
-            <b>Several swings</b> from the same spot, with a note of what each ball did, so habits stand out from
-            one-offs.
-          </li>
+          {def.checklist.map((c) => (
+            <li key={c}>{c}</li>
+          ))}
         </ul>
       </details>
     </div>

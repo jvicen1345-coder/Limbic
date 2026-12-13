@@ -94,6 +94,8 @@ export interface Drill {
 }
 
 export interface Fix {
+  /** Which fault the fix addresses: "posture", "heel", "head", or "none". */
+  id: "posture" | "heel" | "head" | "none";
   title: string;
   why: string;
   drills: Drill[];
@@ -228,7 +230,7 @@ function handSeries(frames: PoseFrame[], height: number): (number | null)[] {
   return smooth(raw, 2);
 }
 
-function smooth(values: (number | null)[], radius: number): (number | null)[] {
+export function smooth(values: (number | null)[], radius: number): (number | null)[] {
   return values.map((v, i) => {
     if (v === null) return null;
     let sum = 0;
@@ -415,6 +417,7 @@ function chooseFix(findings: Finding[]): Fix {
   const failed = (id: Finding["id"]) => findings.some((f) => f.id === id && f.ok === false);
   if (failed("posture")) {
     return {
+      id: "posture",
       title: "Keep your hips back and your tilt through impact",
       why: "The trunk stands up coming into the ball (early extension). The hips move toward the ball, the arms lose room, and strikes go thin or out to the right.",
       drills: [DRILLS.wall, DRILLS.heelDown, DRILLS.pump],
@@ -425,6 +428,7 @@ function chooseFix(findings: Finding[]): Fix {
   }
   if (failed("heel")) {
     return {
+      id: "heel",
       title: "Keep the trail heel down longer",
       why: "The trail heel comes up early, which tends to push the hips toward the ball and the swing out of balance.",
       drills: [DRILLS.heelDown, DRILLS.feetTogether, DRILLS.wall],
@@ -435,6 +439,7 @@ function chooseFix(findings: Finding[]): Fix {
   }
   if (failed("head")) {
     return {
+      id: "head",
       title: "Keep your head quiet going back",
       why: "The head moves well over 2 inches in the backswing, so the low point of the swing moves and contact gets inconsistent.",
       drills: [DRILLS.headWall, DRILLS.feetTogether, DRILLS.mirror],
@@ -444,6 +449,7 @@ function chooseFix(findings: Finding[]): Fix {
     };
   }
   return {
+    id: "none",
     title: "No major fault flagged",
     why: "Posture, head and heel are all within the usual ranges on this clip. Film several swings to see whether that holds.",
     drills: [DRILLS.mirror, DRILLS.pump],
