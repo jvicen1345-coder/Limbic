@@ -32,6 +32,7 @@
 export type ToolboxIcon =
   | "dashboard"
   | "force"
+  | "video"
   | "agent"
   | "team"
   | "report"
@@ -83,6 +84,14 @@ export const CLINICIAN_TOOLBOX: ToolboxGroup[] = [
         icon: "force",
         href: "/pro/force-lab",
         description: "Import and analyze handheld dynamometer data. Track patient strength over time.",
+        pro: true,
+      },
+      {
+        name: "Movement Analysis",
+        icon: "video",
+        href: "/pro/movement-analysis",
+        description:
+          "Golf swing video analysis: pose tracking, spine tilt, head and heel movement, and one fix with drills. The clip never leaves your device.",
         pro: true,
       },
       {
