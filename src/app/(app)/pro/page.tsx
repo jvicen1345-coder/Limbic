@@ -14,7 +14,7 @@ import { PRO_TABS } from "@/lib/section-nav";
 import { SubTabs } from "@/components/SubTabs";
 import { AutoRenewalTerms } from "@/components/AutoRenewalTerms";
 
-/** The six tools that still require a LimbicPRO subscription — everything else in the old
+/** The seven tools that still require a LimbicPRO subscription — everything else in the old
  *  ten-tool toolbox (Outcome Measures, Screening & Decision Support, Special Tests,
  *  Clinical Reference, Documentation, Guidelines) is free to any signed-in user now (see
  *  lib/session.ts hasClinicalReferenceAccess and each /pro/* page's own gate), so this
@@ -34,6 +34,11 @@ const PRO_FEATURES: { name: string; description: string; href: string }[] = [
     name: "Force Lab",
     description: "Import handheld dynamometer data directly from ActiveForce. Track LSI, compare to normative values, and generate patient-friendly strength reports.",
     href: "/pro/force-lab",
+  },
+  {
+    name: "Movement Analysis",
+    description: "Golf swing video analysis that runs on your device: pose tracking, key positions, spine tilt, head and heel movement, and one fix with drills.",
+    href: "/pro/movement-analysis",
   },
   {
     name: "Clinician Dashboard",
