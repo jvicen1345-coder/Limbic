@@ -75,11 +75,26 @@
 .mova-checklist ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.5; }
 .mova-checklist summary { cursor: pointer; font-family: var(--font-heading); font-size: 17px; margin-bottom: 8px; }
 
+/* — Knowledge bank (lib/golf-knowledge.ts) — */
+.mova-kb-note { margin-top: 8px; font-size: 12.5px; }
+.mova-kb-note summary { cursor: pointer; color: var(--color-accent); font-weight: 600; }
+.mova-kb-note ul { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; line-height: 1.5; }
+.mova-kb-related { margin-top: 10px; }
+.mova-kb-cite { font-size: 11.5px; font-style: italic; color: var(--color-neutral-700); margin: 6px 0 0; }
+.mova-kb summary { cursor: pointer; font-family: var(--font-heading); font-size: 17px; margin-bottom: 4px; }
+.mova-kb-group h3 { font-family: var(--font-heading); font-size: 15px; margin: 16px 0 8px; }
+.mova-kb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mova-kb-card { border: 1px solid var(--color-divider); border-radius: 10px; padding: 10px 12px; background: var(--color-surface); font-size: 13px; }
+.mova-kb-card b { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mova-kb-card ul { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; line-height: 1.5; }
+.mova-kb-tag { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 1px 6px; border-radius: 999px; background: var(--color-surface-secondary); color: var(--color-neutral-700); }
+
 @media (max-width: 860px) {
   .mova-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mova-hero { grid-template-columns: minmax(0, 1fr); }
   .mova-player { order: -1; }
   .mova-findings { grid-template-columns: minmax(0, 1fr); }
+  .mova-kb-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 560px) {

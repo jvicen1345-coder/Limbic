@@ -15,6 +15,7 @@ import {
   type Landmark,
   type PoseFrame,
 } from "@/lib/movement-analysis";
+import { GOLF_KNOWLEDGE, LECTURE_SOURCE, knowledge, type KnowledgeItem } from "@/lib/golf-knowledge";
 
 /** Movement Analysis (/pro/movement-analysis): golf swing analysis that runs entirely in the
  *  reader's browser.
@@ -164,6 +165,22 @@ function frameAt(frames: PoseFrame[], t: number): number {
   }
   if (lo > 0 && Math.abs(frames[lo - 1].t - t) < Math.abs(frames[lo].t - t)) return lo - 1;
   return lo;
+}
+
+const KNOWLEDGE_GROUPS = ["Phases", "Sequencing", "Load and injury"] as const;
+
+function KnowledgeNote({ item }: { item: KnowledgeItem }) {
+  return (
+    <details className="mova-kb-note">
+      <summary>From the lecture: {item.title}</summary>
+      <ul>
+        {item.points.map((pt) => (
+          <li key={pt}>{pt}</li>
+        ))}
+      </ul>
+      {item.cite && <p className="mova-kb-cite">{item.cite}</p>}
+    </details>
+  );
 }
 
 const fmt = (n: number | undefined | null, digits = 1) => (n != null && Number.isFinite(n) ? n.toFixed(digits) : "–");
@@ -536,12 +553,13 @@ export function MovementAnalysisWorkspace() {
             <h2 className="mova-h2">What the numbers show</h2>
             <ul className="mova-findings">
               {result.findings.map((f) => (
-                <li key={f.id} className={f.ok ? "is-ok" : "is-bad"}>
+                <li key={f.id} className={f.ok === null ? "is-neutral" : f.ok ? "is-ok" : "is-bad"}>
                   <div className="mova-finding-top">
                     <b>{f.label}</b>
                     <span>{f.value}</span>
                   </div>
                   <p>{f.detail}</p>
+                  <KnowledgeNote item={knowledge(f.knowledge)} />
                 </li>
               ))}
               <li className="is-neutral">
@@ -574,6 +592,11 @@ export function MovementAnalysisWorkspace() {
                 <p>{result.fix.screen}</p>
               </div>
             )}
+            <div className="mova-kb-related">
+              {result.fix.knowledge.map((id) => (
+                <KnowledgeNote key={id} item={knowledge(id)} />
+              ))}
+            </div>
           </section>
 
           <section className="mova-section">
@@ -615,6 +638,36 @@ export function MovementAnalysisWorkspace() {
           </section>
         </>
       )}
+
+      <details className="card mova-section mova-kb mova-noprint">
+        <summary>Knowledge bank: the golf swing</summary>
+        <p className="mova-fine">
+          Reference values and clinical points used in this analysis, for a right-handed golfer (swap sides for a
+          left-handed one). Items marked &ldquo;not measured&rdquo; need more than one phone camera.
+        </p>
+        {KNOWLEDGE_GROUPS.map((g) => (
+          <div key={g} className="mova-kb-group">
+            <h3>{g}</h3>
+            <div className="mova-kb-grid">
+              {GOLF_KNOWLEDGE.filter((k) => k.group === g).map((k) => (
+                <div key={k.id} className="mova-kb-card">
+                  <b>
+                    {k.title}
+                    {k.notMeasured && <span className="mova-kb-tag">not measured</span>}
+                  </b>
+                  <ul>
+                    {k.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                  {k.cite && <p className="mova-kb-cite">{k.cite}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+        <p className="mova-kb-cite">Source: {LECTURE_SOURCE}</p>
+      </details>
 
       <details className="card mova-section mova-checklist mova-noprint" open={!result}>
         <summary>Filming checklist</summary>

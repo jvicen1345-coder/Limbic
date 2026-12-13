@@ -8,7 +8,18 @@
  *  The numbers are 2D, from one camera. Spine tilt, knee flex and heel lift are only
  *  comparable between clips filmed from the same spot, and the distances in inches are scaled
  *  from the player's height rather than measured. The page says this next to every number;
- *  keep it true here too: nothing in this file should claim more than one camera can see. */
+ *  keep it true here too: nothing in this file should claim more than one camera can see.
+ *
+ *  Reference ranges come from the golf knowledge bank (lib/golf-knowledge.ts), and each
+ *  finding names the knowledge item the report shows beside it. */
+
+import {
+  ADDRESS_HIP_FLEX_DEG,
+  ADDRESS_KNEE_FLEX_DEG,
+  IMPACT_SIDE_BEND_DEG,
+  IMPACT_SIDE_BEND_TOLERANCE_DEG,
+  type KnowledgeId,
+} from "./golf-knowledge";
 
 /** One MediaPipe landmark, in normalized image coordinates (0..1, y down). */
 export interface Landmark {
@@ -53,6 +64,9 @@ export interface PositionMetrics {
   spineTilt: number;
   /** Trail knee flexion, degrees: 0 is a straight leg. */
   trailKneeFlex: number;
+  /** Hip flexion, degrees: the angle between trunk and thigh lines (mid-shoulder, mid-hip,
+   *  mid-knee), 0 when standing tall. Only meaningful down the line. */
+  hipFlex: number;
   /** Nose movement from address, inches. Positive dx is toward the right of the frame,
    *  positive dy is down. */
   headDx: number;
@@ -63,11 +77,14 @@ export interface PositionMetrics {
 }
 
 export interface Finding {
-  id: "posture" | "head" | "heel";
+  id: "setup" | "posture" | "side-bend" | "head" | "heel";
   label: string;
   value: string;
-  ok: boolean;
+  /** Within the reference, outside it, or null where there is no pass or fail. */
+  ok: boolean | null;
   detail: string;
+  /** The knowledge-bank item the report shows with this finding. */
+  knowledge: KnowledgeId;
 }
 
 export interface Drill {
@@ -83,6 +100,8 @@ export interface Fix {
   /** For a clinician: what to screen when this pattern shows up, since it is often a
    *  mobility limit rather than a technique choice. */
   screen?: string;
+  /** Knowledge-bank items behind this fix, shown with it. */
+  knowledge: KnowledgeId[];
 }
 
 export interface AnalysisResult {
@@ -340,6 +359,7 @@ export function measurePosition(
 
   const hipMid = mid(p(at, LM.leftHip), p(at, LM.rightHip));
   const shoulderMid = mid(p(at, LM.leftShoulder), p(at, LM.rightShoulder));
+  const kneeMid = mid(p(at, LM.leftKnee), p(at, LM.rightKnee));
   const nose = rel(at, LM.nose);
   const nose0 = rel(address, LM.nose);
   const heel = rel(at, s.trailHeel);
@@ -350,6 +370,7 @@ export function measurePosition(
   return {
     spineTilt: trunkTilt(hipMid, shoulderMid),
     trailKneeFlex: 180 - jointAngle(p(at, s.trailHip), p(at, s.trailKnee), p(at, s.trailAnkle)),
+    hipFlex: 180 - jointAngle(shoulderMid, hipMid, kneeMid),
     headDx,
     headDy,
     headTotal: Math.hypot(headDx, headDy),
@@ -391,14 +412,15 @@ const DRILLS = {
 } satisfies Record<string, Drill>;
 
 function chooseFix(findings: Finding[]): Fix {
-  const failed = (id: Finding["id"]) => findings.some((f) => f.id === id && !f.ok);
+  const failed = (id: Finding["id"]) => findings.some((f) => f.id === id && f.ok === false);
   if (failed("posture")) {
     return {
       title: "Keep your hips back and your tilt through impact",
       why: "The trunk stands up coming into the ball (early extension). The hips move toward the ball, the arms lose room, and strikes go thin or out to the right.",
       drills: [DRILLS.wall, DRILLS.heelDown, DRILLS.pump],
       screen:
-        "Early extension is often a mobility limit rather than a choice. Screen lead hip internal rotation, thoracic rotation, hamstring length and a single-leg squat before coaching it as technique.",
+        "Early extension is often a mobility limit rather than a choice. Screen lead hip internal rotation (the finish needs it at end range), trail hip internal rotation (the backswing loads into it), thoracic rotation, hamstring length and a single-leg squat before coaching it as technique. Ask about low back pain: it is the most common golf injury, and L4–L5 compression peaks near impact at about 6 times body weight.",
+      knowledge: ["downswing", "sequence", "low-back"],
     };
   }
   if (failed("heel")) {
@@ -406,7 +428,9 @@ function chooseFix(findings: Finding[]): Fix {
       title: "Keep the trail heel down longer",
       why: "The trail heel comes up early, which tends to push the hips toward the ball and the swing out of balance.",
       drills: [DRILLS.heelDown, DRILLS.feetTogether, DRILLS.wall],
-      screen: "Check ankle dorsiflexion and trail hip internal rotation: when either is limited, the heel lifts to make room.",
+      screen:
+        "Check ankle dorsiflexion and trail hip internal rotation: when either is limited, the heel lifts to make room. The trail hip has to unload from internal to external rotation in the downswing, and it can't do that from a foot that has already let go.",
+      knowledge: ["heel", "downswing"],
     };
   }
   if (failed("head")) {
@@ -414,13 +438,16 @@ function chooseFix(findings: Finding[]): Fix {
       title: "Keep your head quiet going back",
       why: "The head moves well over 2 inches in the backswing, so the low point of the swing moves and contact gets inconsistent.",
       drills: [DRILLS.headWall, DRILLS.feetTogether, DRILLS.mirror],
-      screen: "Check thoracic rotation and cervical rotation: when the trunk can't turn, the head often sways instead.",
+      screen:
+        "Check thoracic rotation and cervical rotation. The lower thoracic spine should do most of the turn while the neck counter-rotates to keep the head still; when either is limited, the head often sways instead.",
+      knowledge: ["backswing", "top"],
     };
   }
   return {
     title: "No major fault flagged",
     why: "Posture, head and heel are all within the usual ranges on this clip. Film several swings to see whether that holds.",
     drills: [DRILLS.mirror, DRILLS.pump],
+    knowledge: ["sequence", "finish"],
   };
 }
 
@@ -454,7 +481,26 @@ export function analyzeSwing(input: AnalysisInput, keyFrames?: KeyFrames): Analy
 
   const findings: Finding[] = [];
   const { address, top, impact } = positions;
-  if (address && impact) {
+  const downTheLine = input.view === "down-the-line";
+
+  // Set-up and forward tilt are sagittal-plane angles, which only a down-the-line camera
+  // sees. Face on, the same trunk line is side-bend, so it gets its own check instead.
+  if (downTheLine && address) {
+    const knee = address.trailKneeFlex;
+    findings.push({
+      id: "setup",
+      label: "Knee flex at address",
+      value: `${fmt(knee, 0)}°`,
+      ok: knee >= ADDRESS_KNEE_FLEX_DEG.min && knee <= ADDRESS_KNEE_FLEX_DEG.max,
+      detail: `Trail knee ${fmt(knee, 0)}° and hips ${fmt(address.hipFlex, 0)}° at address, against a reference of ${
+        ADDRESS_KNEE_FLEX_DEG.min
+      }–${ADDRESS_KNEE_FLEX_DEG.max}° at the knees and ${ADDRESS_HIP_FLEX_DEG.min}–${
+        ADDRESS_HIP_FLEX_DEG.max
+      }° at the hips. Knee angles read low in loose trousers.`,
+      knowledge: "address",
+    });
+  }
+  if (downTheLine && address && impact) {
     const lost = address.spineTilt - impact.spineTilt;
     findings.push({
       id: "posture",
@@ -464,7 +510,21 @@ export function analyzeSwing(input: AnalysisInput, keyFrames?: KeyFrames): Analy
       detail: `Spine tilt ${fmt(address.spineTilt, 0)}° at address, ${fmt(top?.spineTilt ?? NaN, 0)}° at the top, ${fmt(
         impact.spineTilt,
         0,
-      )}° at impact. Good players hold their address tilt, or close to it, through impact.`,
+      )}° at impact. Good players hold their address tilt, or close to it, through impact, with the pelvis tilting posteriorly as the trunk unwinds.`,
+      knowledge: "downswing",
+    });
+  }
+  if (!downTheLine && impact) {
+    const bend = impact.spineTilt;
+    findings.push({
+      id: "side-bend",
+      label: "Trunk side-bend at impact",
+      value: `${fmt(bend, 0)}°`,
+      ok: Math.abs(bend - IMPACT_SIDE_BEND_DEG) <= IMPACT_SIDE_BEND_TOLERANCE_DEG,
+      detail: `The trunk is side-bent ${fmt(bend, 0)}° at impact${
+        address ? `, from ${fmt(address.spineTilt, 0)}° at address` : ""
+      }. The reference is about ${IMPACT_SIDE_BEND_DEG}° toward the trail side. Well past it usually means hanging back; well short of it, a trunk that slid toward the target.`,
+      knowledge: "downswing",
     });
   }
   if (top) {
@@ -475,7 +535,8 @@ export function analyzeSwing(input: AnalysisInput, keyFrames?: KeyFrames): Analy
       ok: !(top.headTotal > THRESHOLDS.headAtTopIn),
       detail: `The head moved ${fmt(top.headTotal)}" by the top${
         impact ? ` and ${fmt(impact.headTotal)}" by impact` : ""
-      }. Within about 2" going back is a quiet head.`,
+      }. Within about 2" going back is a quiet head: the neck counter-rotates while the trunk turns.`,
+      knowledge: "backswing",
     });
   }
   if (impact) {
@@ -484,10 +545,11 @@ export function analyzeSwing(input: AnalysisInput, keyFrames?: KeyFrames): Analy
       label: "Trail heel at impact",
       value: `${fmt(impact.trailHeelLift)}" up`,
       ok: !(impact.trailHeelLift > THRESHOLDS.heelAtImpactIn),
-      detail: `Trail knee flex ${fmt(address?.trailKneeFlex ?? NaN, 0)}° at address and ${fmt(
-        impact.trailKneeFlex,
+      detail: `The trail heel should stay down until trunk unwinding pulls it off after impact. Trail knee flex ${fmt(
+        address?.trailKneeFlex ?? NaN,
         0,
-      )}° at impact. An early heel usually comes with the knee driving in.`,
+      )}° at address and ${fmt(impact.trailKneeFlex, 0)}° at impact: an early heel usually comes with the knee driving in.`,
+      knowledge: "heel",
     });
   }
 

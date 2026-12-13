@@ -8,6 +8,7 @@ import {
   type Landmark,
   type PoseFrame,
 } from "../src/lib/movement-analysis";
+import { GOLF_KNOWLEDGE } from "../src/lib/golf-knowledge";
 
 /** Pure-function checks for lib/movement-analysis.ts, the math behind /pro/movement-analysis.
  *  No browser or model: a synthetic right-handed swing on a 1000×1000 frame, built so the
@@ -137,7 +138,56 @@ test.describe("movement analysis math", () => {
       view: "down-the-line",
       slowMotion: false,
     });
-    expect(r.findings.every((f) => f.ok)).toBe(true);
+    for (const id of ["posture", "head", "heel"]) {
+      expect(r.findings.find((f) => f.id === id)!.ok, id).toBe(true);
+    }
     expect(r.fix.title).toMatch(/no major fault/i);
+  });
+
+  test("down the line checks set-up knee flex against the lecture's 15–30°", () => {
+    const r = analyzeSwing({
+      frames,
+      width: W,
+      height: H,
+      heightInches: 68,
+      handedness: "right",
+      view: "down-the-line",
+      slowMotion: false,
+    });
+    const setup = r.findings.find((f) => f.id === "setup")!;
+    // The synthetic legs are nearly straight, so the knees sit below the range.
+    expect(setup.ok).toBe(false);
+    expect(setup.detail).toContain("15–30°");
+    expect(setup.knowledge).toBe("address");
+    // A set-up finding alone never becomes the one fix.
+    expect(r.fix.title).toMatch(/hips back/i);
+  });
+
+  test("face on swaps forward tilt for side-bend at impact", () => {
+    const r = analyzeSwing({
+      frames,
+      width: W,
+      height: H,
+      heightInches: 68,
+      handedness: "right",
+      view: "face-on",
+      slowMotion: false,
+    });
+    const ids = r.findings.map((f) => f.id);
+    expect(ids).not.toContain("posture");
+    expect(ids).not.toContain("setup");
+    const bend = r.findings.find((f) => f.id === "side-bend")!;
+    expect(bend.detail).toContain("23°");
+    // 18° at impact is within 8° of the 23° reference.
+    expect(bend.ok).toBe(true);
+  });
+
+  test("every finding and fix points at a real knowledge-bank item", () => {
+    const ids = new Set(GOLF_KNOWLEDGE.map((k) => k.id));
+    for (const view of ["down-the-line", "face-on"] as const) {
+      const r = analyzeSwing({ frames, width: W, height: H, heightInches: 68, handedness: "right", view, slowMotion: false });
+      for (const f of r.findings) expect(ids.has(f.knowledge), f.knowledge).toBe(true);
+      for (const k of r.fix.knowledge) expect(ids.has(k), k).toBe(true);
+    }
   });
 });
