@@ -4,7 +4,7 @@ import { LockIcon, CheckIcon } from "@/components/icons";
 const PRO_INCLUDES = [
   "Limbic Agent — AI-powered clinical decision support at the point of care",
   "Force Lab — import and analyze handheld dynamometer data",
-  "Movement Analysis — golf swing video analysis with drills",
+  "Movement Analysis — golf, squat and lift video analysis with drills",
   "Your Clinician Dashboard — caseload, outcome tracking, and pre-visit briefs",
   "The HEP Builder — build and assign home exercise programs",
   "CE Tracker — continuing education hours toward license renewal",

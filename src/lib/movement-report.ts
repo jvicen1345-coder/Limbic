@@ -1,7 +1,7 @@
 /** Movement Analysis across movements: which movements exist, what each measures, and one
  *  report shape for all of them (lib/movement-types.ts). The golf swing keeps its own
  *  analyzer (lib/movement-analysis.ts) and is adapted here; squats come from
- *  lib/squat-analysis.ts already in the shared shape.
+ *  lib/squat-analysis.ts and the lifts from lib/lift-analysis.ts, already in the shared shape.
  *
  *  Also the multi-clip pieces: summarizing several clips of one session, picking the
  *  session's fix, and turning drills into home-program exercises. Client-safe. */
@@ -14,13 +14,21 @@ import {
   analyzeSquatSide,
   detectSquatKeyFrames,
 } from "./squat-analysis";
+import {
+  analyzeBenchPress,
+  analyzeCableRow,
+  analyzeDeadlift,
+  detectBenchKeyFrames,
+  detectDeadliftKeyFrames,
+  detectRowKeyFrames,
+} from "./lift-analysis";
 import type { HepTemplateExercise } from "./hep-templates";
 import type { MetricDef, MovementKind, MovementReport, ReferenceNote, ReportDrill, ReportFix } from "./movement-types";
 
 export interface MovementSettings {
   movement: MovementKind;
   view: string;
-  /** Golf: handedness. Single-leg squat: stance leg. Unused for a squat. */
+  /** Golf: handedness. Single-leg squat: stance leg. Unused for the others. */
   side: "left" | "right";
   heightInches: number;
   slowMotion: boolean;
@@ -89,6 +97,39 @@ export const MOVEMENTS: Record<MovementKind, MovementDef> = {
       "Pick the stance leg above before analyzing.",
     ],
   },
+  deadlift: {
+    label: "Deadlift",
+    views: [{ value: "side", label: "Side" }],
+    outcomes: ["Smooth", "Grindy", "Painful"],
+    checklist: [
+      "Side view only: tripod at hip height, square to the bar, 3–4 metres away, the whole body and the plates in frame.",
+      "Film the side nearer the camera with nothing in front of it, in good light. Fitted clothes help the hip and knee points.",
+      "One to three reps per clip, normal speed; the highest lockout and the pull before it are analyzed.",
+      "Look at the start still yourself for back rounding: it isn't measured.",
+    ],
+  },
+  "cable-row": {
+    label: "Cable row",
+    views: [{ value: "side", label: "Side" }],
+    outcomes: ["Smooth", "Grindy", "Painful"],
+    checklist: [
+      "Side view only: tripod at shoulder height when seated, square to the machine, the whole body and the handle in frame.",
+      "Film the arm nearer the camera; the far arm is hidden behind the body.",
+      "Three to five reps per clip at a steady pace; the rep with the hands closest to the body is analyzed.",
+      "Same seat, foot position and weight between sessions so the numbers compare.",
+    ],
+  },
+  "bench-press": {
+    label: "Bench press",
+    views: [{ value: "side", label: "Side" }],
+    outcomes: ["Smooth", "Grindy", "Painful"],
+    checklist: [
+      "Side view only: tripod at bench height, square to the bench, 2–3 metres away, from the head to the feet in frame.",
+      "Film the arm nearer the camera, with the rack uprights not hiding the shoulder or the bar.",
+      "Three to five reps per clip; the deepest rep is analyzed.",
+      "Elbow flare and grip width need a camera at the head end; they are not measured from the side.",
+    ],
+  },
 };
 
 const DEG = "°";
@@ -124,6 +165,32 @@ export function metricDefs(movement: MovementKind, view: string): MetricDef[] {
           { key: "heelLift", label: "Heel lift", unit: IN, digits: 1, lowerIsBetter: true },
         ];
   }
+  if (movement === "deadlift") {
+    return [
+      { key: "hipShoot", label: "Hips rise ahead of shoulders", unit: IN, digits: 1, lowerIsBetter: true },
+      { key: "barDrift", label: "Bar drift from mid-foot", unit: IN, digits: 1, lowerIsBetter: true },
+      { key: "lockoutLean", label: "Lean back at lockout", unit: DEG, digits: 0, lowerIsBetter: true },
+      { key: "lockoutHip", label: "Hip angle at lockout", unit: DEG, digits: 0 },
+      { key: "startBack", label: "Back angle at the start", unit: DEG, digits: 0 },
+    ];
+  }
+  if (movement === "cable-row") {
+    return [
+      { key: "trunkSwing", label: "Trunk swing", unit: DEG, digits: 0, lowerIsBetter: true },
+      { key: "leanBack", label: "Lean back at the pull", unit: DEG, digits: 0, lowerIsBetter: true },
+      { key: "shrug", label: "Shoulder shrug", unit: IN, digits: 1, lowerIsBetter: true },
+      { key: "elbowTravel", label: "Elbow behind the shoulder", unit: IN, digits: 1 },
+    ];
+  }
+  if (movement === "bench-press") {
+    return [
+      { key: "touchPoint", label: "Touch point below the shoulder", unit: IN, digits: 1 },
+      { key: "forearm", label: "Forearm off vertical", unit: DEG, digits: 0, lowerIsBetter: true },
+      { key: "lockoutOffset", label: "Lockout from over the shoulder", unit: IN, digits: 1 },
+      { key: "hipLift", label: "Hip lift", unit: IN, digits: 1, lowerIsBetter: true },
+      { key: "elbowBottom", label: "Elbow angle at the bottom", unit: DEG, digits: 0 },
+    ];
+  }
   return [
     { key: "valgus", label: "Stance knee angle (FPPA)", unit: DEG, digits: 0, lowerIsBetter: true },
     { key: "pelvicDrop", label: "Pelvic drop", unit: DEG, digits: 0, lowerIsBetter: true },
@@ -131,8 +198,16 @@ export function metricDefs(movement: MovementKind, view: string): MetricDef[] {
   ];
 }
 
-export function detectKeyFramesFor(settings: MovementSettings, frames: PoseFrame[], height: number): Record<string, number> {
+export function detectKeyFramesFor(
+  settings: MovementSettings,
+  frames: PoseFrame[],
+  height: number,
+  width: number,
+): Record<string, number> {
   if (settings.movement === "golf") return { ...detectGolfKeyFrames(frames, height) };
+  if (settings.movement === "deadlift") return { ...detectDeadliftKeyFrames(frames, width, height) };
+  if (settings.movement === "cable-row") return { ...detectRowKeyFrames(frames, width, height) };
+  if (settings.movement === "bench-press") return { ...detectBenchKeyFrames(frames, width, height) };
   return { ...detectSquatKeyFrames(frames, height) };
 }
 
@@ -150,6 +225,15 @@ export function buildReport(
   if (settings.movement === "squat") {
     const kf = { start: keyFrames.start, bottom: keyFrames.bottom, finish: keyFrames.finish };
     return settings.view === "front" ? analyzeSquatFront(base, kf) : analyzeSquatSide(base, kf);
+  }
+  if (settings.movement === "deadlift") {
+    return analyzeDeadlift(base, { start: keyFrames.start, knee: keyFrames.knee, lockout: keyFrames.lockout });
+  }
+  if (settings.movement === "cable-row") {
+    return analyzeCableRow(base, { reach: keyFrames.reach, pull: keyFrames.pull, return: keyFrames.return });
+  }
+  if (settings.movement === "bench-press") {
+    return analyzeBenchPress(base, { start: keyFrames.start, bottom: keyFrames.bottom, lockout: keyFrames.lockout });
   }
   if (settings.movement === "single-leg-squat") {
     return analyzeSingleLegSquat(

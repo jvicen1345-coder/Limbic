@@ -27,7 +27,7 @@ import { FindingsList, FixSection, ReferenceLibrary } from "./ReportSections";
 import { MobilityScreenCard } from "./MobilityScreenCard";
 import { CompareView, ProgressTable, SessionSummary, sessionLabel, type Comparable } from "./SessionPanels";
 
-/** Movement Analysis (/pro/movement-analysis): golf swings, squats and single-leg squats,
+/** Movement Analysis (/pro/movement-analysis): golf swings, squats, deadlifts, rows and bench,
  *  analyzed in the clinician's browser.
  *
  *  Clips are read from the device into object URLs and never uploaded: pose tracking is
@@ -37,7 +37,8 @@ import { CompareView, ProgressTable, SessionSummary, sessionLabel, type Comparab
  *
  *  Several clips make one session: each is analyzed on its own, the session summary averages
  *  them, and the session's fix is the fault flagged in the most clips (lib/movement-report.ts).
- *  The measurements live in lib/movement-analysis.ts (golf) and lib/squat-analysis.ts. */
+ *  The measurements live in lib/movement-analysis.ts (golf), lib/squat-analysis.ts and
+ *  lib/lift-analysis.ts. */
 
 // Pinned to the installed package so the runtime and its JS bindings always match.
 const WASM_BASE = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/wasm";
@@ -140,6 +141,9 @@ function highlightFor(s: MovementSettings): number[] {
   if (s.movement === "golf") return [LM.nose, s.side === "left" ? LM.leftHeel : LM.rightHeel];
   if (s.movement === "single-leg-squat")
     return s.side === "left" ? [LM.leftKnee, LM.leftHip, LM.rightHip] : [LM.rightKnee, LM.rightHip, LM.leftHip];
+  if (s.movement === "deadlift") return [LM.leftHip, LM.rightHip, LM.leftWrist, LM.rightWrist];
+  if (s.movement === "cable-row") return [LM.leftShoulder, LM.rightShoulder, LM.leftWrist, LM.rightWrist];
+  if (s.movement === "bench-press") return [LM.leftWrist, LM.rightWrist, LM.leftElbow, LM.rightElbow];
   return [LM.leftKnee, LM.rightKnee, LM.leftHeel, LM.rightHeel];
 }
 
@@ -334,7 +338,7 @@ export function MovementAnalysisWorkspace({ patients }: { patients: PatientOptio
           status: "done",
           frames: out,
           size: { w: video.videoWidth, h: video.videoHeight },
-          keyFrames: detectKeyFramesFor(settings, out, video.videoHeight),
+          keyFrames: detectKeyFramesFor(settings, out, video.videoHeight, video.videoWidth),
         });
       } catch (e) {
         patchClip(clip.id, { status: "error", error: e instanceof Error ? e.message : "Analysis failed." });
@@ -446,7 +450,7 @@ export function MovementAnalysisWorkspace({ patients }: { patients: PatientOptio
       label,
       movement,
       view,
-      side: movement === "squat" ? null : side,
+      side: def.side ? side : null,
       heightInches,
       clipCount: analyzed.length,
       headline: active.report.stats.map((s) => `${s.value} ${s.label}`).join(" · "),
@@ -513,7 +517,7 @@ export function MovementAnalysisWorkspace({ patients }: { patients: PatientOptio
         <div>
           <h1 className="mova-title">Movement Analysis</h1>
           <p className="mova-subtitle">
-            Golf swings, squats and single-leg squats: pose tracking, key positions, one fix with drills, and progress
+            Golf swings, squats and lifts: pose tracking, key positions, one fix with drills, and progress
             over time. Clips are analyzed on this device and never uploaded.
           </p>
         </div>
@@ -774,7 +778,7 @@ export function MovementAnalysisWorkspace({ patients }: { patients: PatientOptio
           />
 
           <MobilityScreenCard
-            ctx={{ movement, fixId: fix.id, side: movement === "squat" ? undefined : side }}
+            ctx={{ movement, fixId: fix.id, side: def.side ? side : undefined }}
             screen={screen}
             onChange={setScreen}
           />

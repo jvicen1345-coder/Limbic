@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Movement Analysis",
 };
 
-/** Movement Analysis (/pro/movement-analysis): golf swing, squat and single-leg squat video
+/** Movement Analysis (/pro/movement-analysis): golf swing, squat and lift video
  *  analysis for LimbicPRO.
  *
  *  Gated like Force Lab. The analysis happens in the reader's browser (see
@@ -24,7 +24,7 @@ export default async function MovementAnalysisPage() {
       <div className="screen-pad">
         <h1 style={{ fontSize: 24, margin: "0 0 4px" }}>Movement Analysis</h1>
         <p style={{ fontSize: 13, color: "var(--color-neutral-700)", margin: "0 0 16px" }}>
-          Golf swing and squat video analysis: pose tracking, key positions, one fix with drills, and progress over
+          Golf swing, squat, deadlift, row and bench video analysis: pose tracking, key positions, one fix with drills, and progress over
           time. Available with LimbicPRO.
         </p>
         <ProGate toolName="Movement Analysis" />

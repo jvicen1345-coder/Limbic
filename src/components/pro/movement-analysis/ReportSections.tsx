@@ -2,6 +2,8 @@
 
 import { GOLF_KNOWLEDGE, LECTURE_SOURCE } from "@/lib/golf-knowledge";
 import { SQUAT_REFERENCES } from "@/lib/squat-analysis";
+import { LIFT_REFERENCES } from "@/lib/lift-analysis";
+import { MOVEMENTS } from "@/lib/movement-report";
 import type { MovementKind, ReferenceNote, ReportFinding, ReportFix } from "@/lib/movement-types";
 
 /** The read-only parts of a Movement Analysis report: findings, the fix with its drills, and
@@ -84,15 +86,25 @@ const KNOWLEDGE_GROUPS = ["Phases", "Sequencing", "Load and injury"] as const;
 
 export function ReferenceLibrary({ movement }: { movement: MovementKind }) {
   if (movement !== "golf") {
+    const isSquat = movement === "squat" || movement === "single-leg-squat";
+    const refs: ReferenceNote[] = isSquat
+      ? Object.values(SQUAT_REFERENCES)
+      : [
+          movement === "deadlift"
+            ? LIFT_REFERENCES.deadlift
+            : movement === "cable-row"
+              ? LIFT_REFERENCES.row
+              : LIFT_REFERENCES.bench,
+        ];
     return (
       <details className="card mova-section mova-kb mova-noprint">
-        <summary>References: squats</summary>
+        <summary>References: {isSquat ? "squats" : MOVEMENTS[movement].label.toLowerCase()}</summary>
         <p className="mova-fine">
           The angles and flags this analysis uses. They are screening flags for one camera, best used to compare one
           person&rsquo;s sides and sessions.
         </p>
         <div className="mova-kb-grid">
-          {Object.values(SQUAT_REFERENCES).map((k) => (
+          {refs.map((k) => (
             <div key={k.title} className="mova-kb-card">
               <b>{k.title}</b>
               <ul>
@@ -100,7 +112,7 @@ export function ReferenceLibrary({ movement }: { movement: MovementKind }) {
                   <li key={pt}>{pt}</li>
                 ))}
               </ul>
-              {"cite" in k && k.cite && <p className="mova-kb-cite">{k.cite}</p>}
+              {k.cite && <p className="mova-kb-cite">{k.cite}</p>}
             </div>
           ))}
         </div>

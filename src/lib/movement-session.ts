@@ -9,11 +9,14 @@ import { cleanScreen, type MobilityScreen } from "./mobility-screen";
 import type { MetricSummary } from "./movement-report";
 import type { MovementKind, ReportDrill } from "./movement-types";
 
-export const MOVEMENT_KINDS: MovementKind[] = ["golf", "squat", "single-leg-squat"];
+export const MOVEMENT_KINDS: MovementKind[] = ["golf", "squat", "single-leg-squat", "deadlift", "cable-row", "bench-press"];
 const VIEWS: Record<MovementKind, string[]> = {
   golf: ["down-the-line", "face-on"],
   squat: ["side", "front"],
   "single-leg-squat": ["front"],
+  deadlift: ["side"],
+  "cable-row": ["side"],
+  "bench-press": ["side"],
 };
 
 /** One key position of the representative clip: 33 [x, y] points, normalized 0..1. */
